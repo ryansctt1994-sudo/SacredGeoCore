@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "computed": 14,
+        "literature": 14
+      },
+      "id": "Der(S).dim",
+      "passed": true
+    }
+  ],
+  "claim": {
+    "evidence": [
+      {
+        "kind": "exhaustive_computation",
+        "ref": "exact rank of the derivation linear system over Q"
+      },
+      {
+        "kind": "proof",
+        "ref": "Cartan 1914 (Der O = g2); Schafer 1954 (Der of Cayley-Dickson algebras)"
+      }
+    ],
+    "firewall": {
+      "accepted": true,
+      "reasons": []
+    },
+    "id": "EXM.DERIVATIONS.SEDENION",
+    "statement": "dim_Q Der(A) for the listed Cayley-Dickson algebras: Der(S)=14. (dim 14 = dim g2. Identification with g2 and with the group G2 is cited, not verified here.)",
+    "type": "MATH"
+  },
+  "domain": "exceptional",
+  "governance": {
+    "authority": "O0",
+    "production": "UNESTABLISHED",
+    "promotion": "HOLD"
+  },
+  "implementation": {
+    "name": "smc-primary",
+    "python": "3.13",
+    "source_digest": "fcf81e3e719c6aa90b94e3df6559baa828db3f1346c9da3a1f5f0829bf9cf246",
+    "version": "0.1.0"
+  },
+  "invariants": {
+    "derivation_dimensions": {
+      "S": 14
+    }
+  },
+  "invariants_digest": "b187d0af5c23cad5cdd1fdc56883580e863012286e53f7ef0bfda2dcf387b6e3",
+  "loom": [],
+  "notes": [
+    "no implementation-diverse witness exists for this object yet"
+  ],
+  "object_id": "EXM.DERIVATIONS.SEDENION",
+  "receipt_digest": "ce95ab4aaa74de0bd4aa18604f3c7a2c650a208c848a43440bba55fee644d335",
+  "receipt_version": "smc-receipt/0.1",
+  "spec": {
+    "method": "solve D(e_i e_j) = D(e_i) e_j + e_i D(e_j) for all i,j; nullity of exact system"
+  },
+  "status": "PASS"
+}

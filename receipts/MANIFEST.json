@@ -1,0 +1,78 @@
+{
+  "kernel": "SMC Reference Kernel",
+  "receipts": {
+    "EXM.DERIVATIONS": {
+      "claim_type": "MATH",
+      "firewall_accepted": true,
+      "invariants_digest": "63051131ea48e98d4d5f532e2e61e2f61e982cf6e2d796ccc5b225e8f3fc912a",
+      "receipt_digest": "112ca9d6aad38b0aed49c49e6217b94d4f90decfee24685612ab145d6dbc4927",
+      "status": "PASS"
+    },
+    "EXM.DERIVATIONS.SEDENION": {
+      "claim_type": "MATH",
+      "firewall_accepted": true,
+      "invariants_digest": "b187d0af5c23cad5cdd1fdc56883580e863012286e53f7ef0bfda2dcf387b6e3",
+      "receipt_digest": "ce95ab4aaa74de0bd4aa18604f3c7a2c650a208c848a43440bba55fee644d335",
+      "status": "PASS"
+    },
+    "EXM.HURWITZ_LADDER": {
+      "claim_type": "MATH",
+      "firewall_accepted": true,
+      "invariants_digest": "73090ff810f0e15ea6fcc55e5b72ffd75b30a0163efac3defc15b62639211cb6",
+      "receipt_digest": "9d012328ab03b9d70232283c5e9ebdcf938a718722482123754d305023171cbe",
+      "status": "PASS"
+    },
+    "FW.SELFTEST": {
+      "claim_type": "COMPUTATIONAL",
+      "firewall_accepted": true,
+      "invariants_digest": "e9bb9eea70fb7aa7210426ad05cc1daccbdfe903b29436103a0c15a70db079a5",
+      "receipt_digest": "2844bb67ebd275305dc5ea957140f34ef9586fde36a89122a49f44e458222923",
+      "status": "PASS"
+    },
+    "GEC.HEBREW.SYSTEMS": {
+      "claim_type": "COMPUTATIONAL",
+      "firewall_accepted": true,
+      "invariants_digest": "af60015c6a83a978b4bfa1fb3b1c8dc013bd7e7f373c3e69c12d62ede3691cc0",
+      "receipt_digest": "7479274fce581c507f0e002174ed51cc4f75ee062cc393197bd6708e8014adfc",
+      "status": "PASS"
+    },
+    "GEC.STATS.DEMO": {
+      "claim_type": "STATISTICAL",
+      "firewall_accepted": true,
+      "invariants_digest": "8f8feb6d2290df91b21130822602ca02409fcaf53e6dcc470e0ec05abb23482f",
+      "receipt_digest": "d337b84d30b510fda419133471f409dc2b021c3103acfd1b69ebd1ca60b9e5e8",
+      "status": "PASS"
+    },
+    "SGC.PENTAGRAM.PHI": {
+      "claim_type": "MATH",
+      "firewall_accepted": true,
+      "invariants_digest": "ee33dc4f495ff3c1ec4447e3f3be2177ec1077863f9277caf5cf1a84893e346f",
+      "receipt_digest": "fbe2b5bb83457363e20b6b561ae44de459e2888d14491314d26107448971c089",
+      "status": "PASS"
+    },
+    "SGC.PLATONIC": {
+      "claim_type": "MATH",
+      "firewall_accepted": true,
+      "invariants_digest": "be3dde297a061780fa864bc7c87b899d0139da0f82823ea564c5516e52cff95d",
+      "receipt_digest": "86217aa68bc609072c5622157fb8d29f79434a837a1301669da9e374b4d95ccc",
+      "status": "PASS"
+    },
+    "SGC.VESICA": {
+      "claim_type": "MATH",
+      "firewall_accepted": true,
+      "invariants_digest": "deb850bcca0f97e888d2489bdfdc3805fe32b41d0ecbfff01ec8d504c6bc6ef7",
+      "receipt_digest": "2365d71bd2f00d320d78bcf4266115a1de4edd9fb7d6d7dd39081aa532f34883",
+      "status": "PASS"
+    }
+  },
+  "status": {
+    "architecture": "STRONG",
+    "authority": "O0",
+    "formal_verification": "NOT ESTABLISHED (no machine-checked proofs in this kernel)",
+    "implementation": "PARTIAL (reference kernel v0.1)",
+    "independent_reproduction": "NOT ESTABLISHED (R1 implementation-diverse internal witness only)",
+    "production": "UNESTABLISHED",
+    "promotion": "HOLD"
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,408 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "computed": 26,
+        "expected": 26
+      },
+      "id": "vector.HECHRACHI.יהוה",
+      "passed": true
+    },
+    {
+      "detail": {
+        "computed": 13,
+        "expected": 13
+      },
+      "id": "vector.HECHRACHI.אחד",
+      "passed": true
+    },
+    {
+      "detail": {
+        "computed": 13,
+        "expected": 13
+      },
+      "id": "vector.HECHRACHI.אהבה",
+      "passed": true
+    },
+    {
+      "detail": {
+        "computed": 70,
+        "expected": 70
+      },
+      "id": "vector.HECHRACHI.יין",
+      "passed": true
+    },
+    {
+      "detail": {
+        "computed": 70,
+        "expected": 70
+      },
+      "id": "vector.HECHRACHI.סוד",
+      "passed": true
+    },
+    {
+      "detail": {
+        "computed": 376,
+        "expected": 376
+      },
+      "id": "vector.HECHRACHI.שלום",
+      "passed": true
+    },
+    {
+      "detail": {
+        "computed": 936,
+        "expected": 936
+      },
+      "id": "vector.GADOL.שלום",
+      "passed": true
+    },
+    {
+      "detail": {
+        "computed": 16,
+        "expected": 16
+      },
+      "id": "vector.KATAN.שלום",
+      "passed": true
+    },
+    {
+      "detail": {
+        "computed": 52,
+        "expected": 52
+      },
+      "id": "vector.SIDURI.שלום",
+      "passed": true
+    },
+    {
+      "detail": {
+        "computed": 10,
+        "expected": 10
+      },
+      "id": "vector.ATBASH>HECHRACHI.תשרק",
+      "passed": true
+    },
+    {
+      "id": "normalize.strips_points_and_cantillation",
+      "passed": true
+    },
+    {
+      "id": "normalize.presentation_forms",
+      "passed": true
+    },
+    {
+      "id": "normalize.keeps_finals",
+      "passed": true
+    },
+    {
+      "id": "system.atbash_involution",
+      "passed": true
+    },
+    {
+      "id": "system.albam_involution",
+      "passed": true
+    },
+    {
+      "id": "system.standard_total",
+      "passed": true
+    }
+  ],
+  "claim": {
+    "evidence": [
+      {
+        "kind": "receipt",
+        "ref": "this receipt"
+      }
+    ],
+    "firewall": {
+      "accepted": true,
+      "reasons": []
+    },
+    "id": "GEC.HEBREW.SYSTEMS",
+    "statement": "Under the named systems and normalization profile, the listed words have the listed values; in particular G_HECHRACHI(אחד) = G_HECHRACHI(אהבה) = 13 and G_HECHRACHI(יהוה) = 26.",
+    "type": "COMPUTATIONAL"
+  },
+  "domain": "gematria",
+  "governance": {
+    "authority": "O0",
+    "production": "UNESTABLISHED",
+    "promotion": "HOLD"
+  },
+  "implementation": {
+    "name": "smc-primary",
+    "python": "3.13",
+    "source_digest": "fcf81e3e719c6aa90b94e3df6559baa828db3f1346c9da3a1f5f0829bf9cf246",
+    "version": "0.1.0"
+  },
+  "invariants": {
+    "letter_tables": {
+      "ALBAM>HECHRACHI": {
+        "א": 30,
+        "ב": 40,
+        "ג": 50,
+        "ד": 60,
+        "ה": 70,
+        "ו": 80,
+        "ז": 90,
+        "ח": 100,
+        "ט": 200,
+        "י": 300,
+        "ך": 400,
+        "כ": 400,
+        "ל": 1,
+        "ם": 2,
+        "מ": 2,
+        "ן": 3,
+        "נ": 3,
+        "ס": 4,
+        "ע": 5,
+        "ף": 6,
+        "פ": 6,
+        "ץ": 7,
+        "צ": 7,
+        "ק": 8,
+        "ר": 9,
+        "ש": 10,
+        "ת": 20
+      },
+      "ATBASH>HECHRACHI": {
+        "א": 400,
+        "ב": 300,
+        "ג": 200,
+        "ד": 100,
+        "ה": 90,
+        "ו": 80,
+        "ז": 70,
+        "ח": 60,
+        "ט": 50,
+        "י": 40,
+        "ך": 30,
+        "כ": 30,
+        "ל": 20,
+        "ם": 10,
+        "מ": 10,
+        "ן": 9,
+        "נ": 9,
+        "ס": 8,
+        "ע": 7,
+        "ף": 6,
+        "פ": 6,
+        "ץ": 5,
+        "צ": 5,
+        "ק": 4,
+        "ר": 3,
+        "ש": 2,
+        "ת": 1
+      },
+      "GADOL": {
+        "א": 1,
+        "ב": 2,
+        "ג": 3,
+        "ד": 4,
+        "ה": 5,
+        "ו": 6,
+        "ז": 7,
+        "ח": 8,
+        "ט": 9,
+        "י": 10,
+        "ך": 500,
+        "כ": 20,
+        "ל": 30,
+        "ם": 600,
+        "מ": 40,
+        "ן": 700,
+        "נ": 50,
+        "ס": 60,
+        "ע": 70,
+        "ף": 800,
+        "פ": 80,
+        "ץ": 900,
+        "צ": 90,
+        "ק": 100,
+        "ר": 200,
+        "ש": 300,
+        "ת": 400
+      },
+      "HECHRACHI": {
+        "א": 1,
+        "ב": 2,
+        "ג": 3,
+        "ד": 4,
+        "ה": 5,
+        "ו": 6,
+        "ז": 7,
+        "ח": 8,
+        "ט": 9,
+        "י": 10,
+        "ך": 20,
+        "כ": 20,
+        "ל": 30,
+        "ם": 40,
+        "מ": 40,
+        "ן": 50,
+        "נ": 50,
+        "ס": 60,
+        "ע": 70,
+        "ף": 80,
+        "פ": 80,
+        "ץ": 90,
+        "צ": 90,
+        "ק": 100,
+        "ר": 200,
+        "ש": 300,
+        "ת": 400
+      },
+      "KATAN": {
+        "א": 1,
+        "ב": 2,
+        "ג": 3,
+        "ד": 4,
+        "ה": 5,
+        "ו": 6,
+        "ז": 7,
+        "ח": 8,
+        "ט": 9,
+        "י": 1,
+        "ך": 2,
+        "כ": 2,
+        "ל": 3,
+        "ם": 4,
+        "מ": 4,
+        "ן": 5,
+        "נ": 5,
+        "ס": 6,
+        "ע": 7,
+        "ף": 8,
+        "פ": 8,
+        "ץ": 9,
+        "צ": 9,
+        "ק": 1,
+        "ר": 2,
+        "ש": 3,
+        "ת": 4
+      },
+      "SIDURI": {
+        "א": 1,
+        "ב": 2,
+        "ג": 3,
+        "ד": 4,
+        "ה": 5,
+        "ו": 6,
+        "ז": 7,
+        "ח": 8,
+        "ט": 9,
+        "י": 10,
+        "ך": 11,
+        "כ": 11,
+        "ל": 12,
+        "ם": 13,
+        "מ": 13,
+        "ן": 14,
+        "נ": 14,
+        "ס": 15,
+        "ע": 16,
+        "ף": 17,
+        "פ": 17,
+        "ץ": 18,
+        "צ": 18,
+        "ק": 19,
+        "ר": 20,
+        "ש": 21,
+        "ת": 22
+      }
+    },
+    "normalization_profile": "HEB-NFKD-CONSONANTAL/1",
+    "normalized_sample": [
+      "בראשית",
+      "ברא",
+      "אלהים"
+    ],
+    "test_vectors": [
+      [
+        "יהוה",
+        "HECHRACHI",
+        26
+      ],
+      [
+        "אחד",
+        "HECHRACHI",
+        13
+      ],
+      [
+        "אהבה",
+        "HECHRACHI",
+        13
+      ],
+      [
+        "יין",
+        "HECHRACHI",
+        70
+      ],
+      [
+        "סוד",
+        "HECHRACHI",
+        70
+      ],
+      [
+        "שלום",
+        "HECHRACHI",
+        376
+      ],
+      [
+        "שלום",
+        "GADOL",
+        936
+      ],
+      [
+        "שלום",
+        "KATAN",
+        16
+      ],
+      [
+        "שלום",
+        "SIDURI",
+        52
+      ],
+      [
+        "תשרק",
+        "ATBASH>HECHRACHI",
+        10
+      ]
+    ]
+  },
+  "invariants_digest": "af60015c6a83a978b4bfa1fb3b1c8dc013bd7e7f373c3e69c12d62ede3691cc0",
+  "loom": [
+    {
+      "evidentiary": false,
+      "provenance": "tradition; citation not verified in-kernel",
+      "text": "אחד ('one') = אהבה ('love') = 13 is a frequently cited homiletic pairing.",
+      "type": "SYMBOLIC"
+    },
+    {
+      "evidentiary": false,
+      "provenance": "rabbinic dictum, attributed to bEruvin 65a; citation not verified in-kernel",
+      "text": "נכנס יין יצא סוד ('wine enters, secret [sod] exits'; both = 70).",
+      "type": "SYMBOLIC"
+    },
+    {
+      "evidentiary": false,
+      "provenance": "SMC doctrine",
+      "text": "Firewall: an arithmetic equality establishes neither a semantic relation nor intent; that requires an independent interpretive basis.",
+      "type": "SYMBOLIC"
+    }
+  ],
+  "notes": [],
+  "object_id": "GEC.HEBREW.SYSTEMS",
+  "receipt_digest": "7479274fce581c507f0e002174ed51cc4f75ee062cc393197bd6708e8014adfc",
+  "receipt_version": "smc-receipt/0.1",
+  "spec": {
+    "normalization": "HEB-NFKD-CONSONANTAL/1",
+    "systems": {
+      "ALBAM>HECHRACHI": "albam substitution (shift by 11) then HECHRACHI",
+      "ATBASH>HECHRACHI": "atbash substitution (א<->ת, ב<->ש, ...) then HECHRACHI",
+      "GADOL": "standard value, except finals = 500..900 (ך ם ן ף ץ)",
+      "HECHRACHI": "standard (absolute) value; finals take the value of the base letter",
+      "KATAN": "reduced value: standard value with trailing zeros removed (1..9)",
+      "SIDURI": "ordinal position 1..22; finals take the base letter's position"
+    }
+  },
+  "status": "PASS"
+}

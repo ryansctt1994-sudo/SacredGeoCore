@@ -1,0 +1,222 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "x": "e1",
+        "y": "e2"
+      },
+      "id": "H.commutative.counterexample_found",
+      "passed": true
+    },
+    {
+      "detail": {
+        "x": "e1",
+        "y": "e2"
+      },
+      "id": "O.commutative.counterexample_found",
+      "passed": true
+    },
+    {
+      "detail": {
+        "x": "e1",
+        "y": "e2",
+        "z": "e4"
+      },
+      "id": "O.associative.counterexample_found",
+      "passed": true
+    },
+    {
+      "detail": {
+        "x": "e1",
+        "y": "e2"
+      },
+      "id": "S.commutative.counterexample_found",
+      "passed": true
+    },
+    {
+      "detail": {
+        "x": "e1",
+        "y": "e2",
+        "z": "e4"
+      },
+      "id": "S.associative.counterexample_found",
+      "passed": true
+    },
+    {
+      "detail": {
+        "law": "(xx)y = x(xy)",
+        "x": "e1+e10",
+        "y": "e4"
+      },
+      "id": "S.alternative.counterexample_found",
+      "passed": true
+    },
+    {
+      "detail": {
+        "indices": [
+          1,
+          10,
+          4,
+          15
+        ]
+      },
+      "id": "S.composition.counterexample_found",
+      "passed": true
+    },
+    {
+      "detail": {
+        "x": "e1+e10",
+        "xy": "0",
+        "y": "e4-e15"
+      },
+      "id": "S.zero_divisor",
+      "passed": true
+    },
+    {
+      "id": "R.profile_matches_theory",
+      "passed": true
+    },
+    {
+      "id": "C.profile_matches_theory",
+      "passed": true
+    },
+    {
+      "id": "H.profile_matches_theory",
+      "passed": true
+    },
+    {
+      "id": "O.profile_matches_theory",
+      "passed": true
+    },
+    {
+      "id": "S.profile_matches_theory",
+      "passed": true
+    },
+    {
+      "detail": "within this Cayley-Dickson ladder; Hurwitz's theorem (all normed division algebras) is cited, not re-proved",
+      "id": "ladder.normed_dimensions_1_2_4_8",
+      "passed": true
+    },
+    {
+      "id": "O.inverse_sample",
+      "passed": true
+    },
+    {
+      "id": "O.conjugation_antiautomorphism_sample",
+      "passed": true
+    },
+    {
+      "detail": "(zx)(yz) = (z(xy))z on exact rational samples (sampled, not exhaustive)",
+      "id": "O.moufang_sample",
+      "passed": true
+    },
+    {
+      "id": "O.flexible_sample",
+      "passed": true
+    },
+    {
+      "detail": "imaginary-unit triples form a Steiner triple system S(2,3,7)",
+      "id": "O.fano_plane",
+      "passed": true
+    }
+  ],
+  "claim": {
+    "evidence": [
+      {
+        "kind": "exhaustive_computation",
+        "ref": "multilinear basis checks, exact rationals"
+      },
+      {
+        "kind": "proof",
+        "ref": "Hurwitz 1898; Baez, 'The Octonions', Bull. AMS 39 (2002)"
+      }
+    ],
+    "firewall": {
+      "accepted": true,
+      "reasons": []
+    },
+    "id": "EXM.HURWITZ_LADDER",
+    "statement": "In the Cayley-Dickson ladder over Q: C commutative/associative; H loses commutativity; O loses associativity but is alternative and a composition algebra; S is neither and has zero divisors.",
+    "type": "MATH"
+  },
+  "domain": "exceptional",
+  "governance": {
+    "authority": "O0",
+    "production": "UNESTABLISHED",
+    "promotion": "HOLD"
+  },
+  "implementation": {
+    "name": "smc-primary",
+    "python": "3.13",
+    "source_digest": "fcf81e3e719c6aa90b94e3df6559baa828db3f1346c9da3a1f5f0829bf9cf246",
+    "version": "0.1.0"
+  },
+  "invariants": {
+    "fano": {
+      "lines": 7,
+      "points": 7,
+      "steiner_2_3_7": true
+    },
+    "properties": {
+      "C": {
+        "alternative": true,
+        "associative": true,
+        "commutative": true,
+        "composition": true,
+        "dim": 2,
+        "zero_divisor_of_form_ei+ej_found": false
+      },
+      "H": {
+        "alternative": true,
+        "associative": true,
+        "commutative": false,
+        "composition": true,
+        "dim": 4,
+        "zero_divisor_of_form_ei+ej_found": false
+      },
+      "O": {
+        "alternative": true,
+        "associative": false,
+        "commutative": false,
+        "composition": true,
+        "dim": 8,
+        "zero_divisor_of_form_ei+ej_found": false
+      },
+      "R": {
+        "alternative": true,
+        "associative": true,
+        "commutative": true,
+        "composition": true,
+        "dim": 1,
+        "zero_divisor_of_form_ei+ej_found": false
+      },
+      "S": {
+        "alternative": false,
+        "associative": false,
+        "commutative": false,
+        "composition": false,
+        "dim": 16,
+        "zero_divisor_of_form_ei+ej_found": true
+      }
+    }
+  },
+  "invariants_digest": "73090ff810f0e15ea6fcc55e5b72ffd75b30a0163efac3defc15b62639211cb6",
+  "loom": [
+    {
+      "evidentiary": false,
+      "provenance": "firewall note",
+      "text": "Octonions appear in research programmes in particle physics; this kernel makes no PHYSICAL claim.",
+      "type": "SPECULATIVE"
+    }
+  ],
+  "notes": [],
+  "object_id": "EXM.HURWITZ_LADDER",
+  "receipt_digest": "9d012328ab03b9d70232283c5e9ebdcf938a718722482123754d305023171cbe",
+  "receipt_version": "smc-receipt/0.1",
+  "spec": {
+    "convention": "(a,b)(c,d) = (ac - d* b, d a + b c*), (a,b)* = (a*, -b)",
+    "method": "exhaustive multilinear/polarized basis checks",
+    "scalars": "Q (fractions.Fraction)"
+  },
+  "status": "PASS"
+}

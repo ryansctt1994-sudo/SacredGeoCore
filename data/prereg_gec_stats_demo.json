@@ -1,0 +1,20 @@
+{
+  "id": "GEC.STATS.DEMO/prereg-1",
+  "corpus": "DEMO-CORPUS/0",
+  "hypothesis": "H1: the corpus contains more equal-value word pairs than expected under the null model.",
+  "statistic": "collision_pairs = sum_v C(n_v, 2)",
+  "tests": [
+    "null_A_letter_shuffle[HECHRACHI]",
+    "null_A_letter_shuffle[GADOL]",
+    "null_A_letter_shuffle[KATAN]",
+    "null_A_letter_shuffle[SIDURI]",
+    "null_A_letter_shuffle[ATBASH>HECHRACHI]",
+    "null_A_letter_shuffle[ALBAM>HECHRACHI]",
+    "null_B_value_permutation[HECHRACHI]"
+  ],
+  "trials": 2000,
+  "seed": 20261129,
+  "alpha": "1/20",
+  "correction": "Benjamini-Hochberg (q=1/20) across all 7 tests; Bonferroni reported alongside",
+  "caveat": "pre-registered in source before results were inspected for this receipt version; the git history is the only timestamp. Not an external registry."
+}

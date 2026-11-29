@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 360" width="540" height="360" font-family="Georgia, serif">
+<title>SGC.VESICA</title>
+<rect width="100%" height="100%" fill="#fbf8f1"/>
+<circle cx="205.0" cy="195.0" r="130" fill="none" stroke="#2f4858" stroke-width="2"/>
+<circle cx="335.0" cy="195.0" r="130" fill="none" stroke="#2f4858" stroke-width="2"/>
+<polygon points="205.0,195.0 270.000,82.417 335.0,195.0 270.000,307.583" fill="#e7d9b8" fill-opacity="0.6" stroke="#b5452c" stroke-width="1.5"/>
+<line x1="270.000" y1="82.417" x2="270.000" y2="307.583" stroke="#d99a2b" stroke-width="3"/>
+<circle cx="205.000" cy="195.000" r="3.5" fill="#2f4858"/>
+<circle cx="335.000" cy="195.000" r="3.5" fill="#2f4858"/>
+<circle cx="270.000" cy="82.417" r="3.5" fill="#2f4858"/>
+<circle cx="270.000" cy="307.583" r="3.5" fill="#2f4858"/>
+<text x="270.0" y="22" text-anchor="middle" font-size="15" fill="#2f4858">height : width = √3 ; two equilateral triangles (exact, Q(√3))</text>
+<text x="270.0" y="348" text-anchor="middle" font-size="11" fill="#8a8172">L7 render: float view of exact receipt. Not evidence.</text>
+</svg>
