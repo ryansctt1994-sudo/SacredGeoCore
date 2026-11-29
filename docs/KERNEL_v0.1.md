@@ -2,7 +2,8 @@
 
 Each object goes through the same steps: **specification → exact construction →
 deterministic checks → receipt → witness**. All numbers below come from committed
-receipts in `receipts/`.
+receipts in `receipts/`. Witness coverage is recorded separately in
+`receipts/REPRODUCTION.json` so the original object receipts remain immutable.
 
 ## Geometry
 
@@ -94,19 +95,38 @@ Exact nullity of the linear system D(xy) = D(x)y + xD(y): **dim Der = 0, 0, 3, 1
 R, C, H, O. 14 = dim g₂. The kernel **does not** verify the isomorphism with g₂, or anything
 about the group G₂.
 
-### `EXM.DERIVATIONS.SEDENION` — MATH · UNWITNESSED
-dim Der(S) = 14, consistent with Der(S) ≅ Der(O) (Schafer 1954). No second implementation yet.
+### `EXM.DERIVATIONS.SEDENION` — MATH · witness AGREE
+dim Der(S) = 14, consistent with Der(S) ≅ Der(O) (Schafer 1954).
+
+*Witness:* independently derives the signed multiplication table from the witness package's
+Baez-convention sedenion product, builds the full derivation equations over Q, and computes
+their sparse exact row-echelon rank. No primary-kernel code is imported.
 
 ## Firewall
 
-### `FW.SELFTEST` — COMPUTATIONAL · 10/10 · UNWITNESSED
+### `FW.SELFTEST` — COMPUTATIONAL · 10/10 · witness AGREE
 Each of the six named forbidden promotions is rejected *by name*. Interpretation,
 speculation and warranted mathematics are accepted.
 
-## Not done (v0.2 candidates)
+*Witness:* a separate compact policy evaluator re-expresses the public firewall rules
+without importing the primary firewall implementation and reproduces the nine case outcomes.
+
+## Reproduction status
+
+The internal witness now reports:
+
+* **9 AGREE**
+* **0 DISAGREE**
+* **0 UNWITNESSED**
+* **0 WITNESS_SELF_CHECK_FAILED**
+
+This is still **R1**, not R2, because both implementations were produced within the same
+project/authoring process. CI runs the witness on Python 3.11, 3.12 and 3.13 and requires
+the regenerated `receipts/REPRODUCTION.json` to be byte-for-byte identical to the committed report.
+
+## Not done (next candidates)
 
 * **R2 reproduction**: someone outside this project implements against `docs/RECEIPTS.md`
 * Lean 4 artifacts for the pentagon ratio and the Platonic classification
-* a witness for sedenion derivations and for the firewall
 * a provenance-bearing corpus (an edition, a manuscript id) to replace DEMO-CORPUS/0
 * Penrose tilings (exact in Q(√5)), H₃(O) / Albert algebra, Spin(8) triality

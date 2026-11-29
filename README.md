@@ -30,8 +30,12 @@ Pure Python 3.11+ standard library. No dependencies, so the trusted base is this
 | `GEC.STATS.DEMO` — preregistered null models + BH correction + look-elsewhere | STATISTICAL | 5/5 | AGREE |
 | `EXM.HURWITZ_LADDER` — R→C→H→O→S properties, exhaustive; Fano plane; sedenion zero divisor | MATH | 19/19 | AGREE |
 | `EXM.DERIVATIONS` — dim Der = 0, 0, 3, **14** (= dim g₂) | MATH | 4/4 | AGREE |
-| `EXM.DERIVATIONS.SEDENION` — dim Der(S) = 14 | MATH | 1/1 | UNWITNESSED |
-| `FW.SELFTEST` — all six forbidden promotions rejected by name | COMPUTATIONAL | 10/10 | UNWITNESSED |
+| `EXM.DERIVATIONS.SEDENION` — dim Der(S) = 14 | MATH | 1/1 | AGREE |
+| `FW.SELFTEST` — all six forbidden promotions rejected by name | COMPUTATIONAL | 10/10 | AGREE |
+
+The internal implementation-diverse witness now covers **9/9 objects**. This remains **R1**:
+both implementations were produced inside the same project/authoring process. It is not R2
+independent reproduction.
 
 Two results worth noticing:
 
@@ -51,7 +55,7 @@ Two results worth noticing:
 ARCHITECTURE              STRONG
 IMPLEMENTATION            PARTIAL (reference kernel v0.1)
 FORMAL VERIFICATION       NOT ESTABLISHED (no machine-checked proofs)
-REPRODUCTION              R1 only: implementation-diverse internal witness
+REPRODUCTION              R1: 9/9 implementation-diverse internal witness
                           R2 (independent party): NOT ESTABLISHED
 AUTHORITY                 O0      PRODUCTION  UNESTABLISHED      PROMOTION  HOLD
 ```
@@ -61,6 +65,10 @@ fields, that covers every case of a stated multilinear or algebraic identity. It
 base is this code and CPython. It is **not** a formal proof. External theorems (Euclid
 XIII.8, Hurwitz 1898, Cartan 1914) are cited, not re-proved. LOOM notes (history,
 symbolism) are flagged non-evidentiary, and where a citation hasn't been verified here, it says so.
+
+The original per-object receipts are immutable build evidence. Witness coverage is recorded
+separately in `receipts/REPRODUCTION.json`; CI regenerates that report and requires it to
+match the committed file exactly.
 
 ## Layout
 

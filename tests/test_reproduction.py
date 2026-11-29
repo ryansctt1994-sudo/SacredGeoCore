@@ -22,7 +22,9 @@ class TestReproduction(unittest.TestCase):
                              capture_output=True, text=True, check=True)
         rep = compare(build_all(), json.loads(out.stdout))
         self.assertEqual(rep["summary"]["DISAGREE"], 0)
-        self.assertEqual(rep["summary"]["AGREE"], 7)
+        self.assertEqual(rep["summary"]["WITNESS_SELF_CHECK_FAILED"], 0)
+        self.assertEqual(rep["summary"]["UNWITNESSED"], 0)
+        self.assertEqual(rep["summary"]["AGREE"], 9)
         self.assertEqual(rep["R2_independent_party"], "NOT ESTABLISHED")
 
     def test_disagreement_is_detected(self):

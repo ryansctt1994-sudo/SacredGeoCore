@@ -8,5 +8,13 @@ import sys
 sys.modules["smc"] = None  # type: ignore[assignment]
 
 from .core import _canon, run_all  # noqa: E402
+from .extended import run_extended  # noqa: E402
 
-json.dump(_canon(run_all()), sys.stdout, ensure_ascii=False, sort_keys=True)
+results = run_all()
+extra = run_extended()
+overlap = set(results) & set(extra)
+if overlap:
+    raise RuntimeError(f"duplicate witness object ids: {sorted(overlap)}")
+results.update(extra)
+
+json.dump(_canon(results), sys.stdout, ensure_ascii=False, sort_keys=True)
