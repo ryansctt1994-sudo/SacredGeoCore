@@ -1,0 +1,82 @@
+{
+  "R2_independent_party": "NOT ESTABLISHED",
+  "level_achieved": "R1",
+  "levels": {
+    "R0": "single implementation",
+    "R1": "implementation-diverse internal witness (same project, same authoring process)",
+    "R2": "independent reproduction by a separate party"
+  },
+  "objects": [
+    {
+      "object_id": "SGC.PENTAGRAM.PHI",
+      "primary_invariants_digest": "ee33dc4f495ff3c1ec4447e3f3be2177ec1077863f9277caf5cf1a84893e346f",
+      "verdict": "AGREE",
+      "witness": "smc-witness-r1/0.1",
+      "witness_invariants_digest": "ee33dc4f495ff3c1ec4447e3f3be2177ec1077863f9277caf5cf1a84893e346f"
+    },
+    {
+      "object_id": "SGC.VESICA",
+      "primary_invariants_digest": "deb850bcca0f97e888d2489bdfdc3805fe32b41d0ecbfff01ec8d504c6bc6ef7",
+      "verdict": "AGREE",
+      "witness": "smc-witness-r1/0.1",
+      "witness_invariants_digest": "deb850bcca0f97e888d2489bdfdc3805fe32b41d0ecbfff01ec8d504c6bc6ef7"
+    },
+    {
+      "object_id": "SGC.PLATONIC",
+      "primary_invariants_digest": "be3dde297a061780fa864bc7c87b899d0139da0f82823ea564c5516e52cff95d",
+      "verdict": "AGREE",
+      "witness": "smc-witness-r1/0.1",
+      "witness_invariants_digest": "be3dde297a061780fa864bc7c87b899d0139da0f82823ea564c5516e52cff95d"
+    },
+    {
+      "object_id": "GEC.HEBREW.SYSTEMS",
+      "primary_invariants_digest": "af60015c6a83a978b4bfa1fb3b1c8dc013bd7e7f373c3e69c12d62ede3691cc0",
+      "verdict": "AGREE",
+      "witness": "smc-witness-r1/0.1",
+      "witness_invariants_digest": "af60015c6a83a978b4bfa1fb3b1c8dc013bd7e7f373c3e69c12d62ede3691cc0"
+    },
+    {
+      "object_id": "GEC.STATS.DEMO",
+      "primary_invariants_digest": "8f8feb6d2290df91b21130822602ca02409fcaf53e6dcc470e0ec05abb23482f",
+      "verdict": "AGREE",
+      "witness": "smc-witness-r1/0.1",
+      "witness_invariants_digest": "8f8feb6d2290df91b21130822602ca02409fcaf53e6dcc470e0ec05abb23482f"
+    },
+    {
+      "object_id": "EXM.HURWITZ_LADDER",
+      "primary_invariants_digest": "73090ff810f0e15ea6fcc55e5b72ffd75b30a0163efac3defc15b62639211cb6",
+      "verdict": "AGREE",
+      "witness": "smc-witness-r1/0.1",
+      "witness_invariants_digest": "73090ff810f0e15ea6fcc55e5b72ffd75b30a0163efac3defc15b62639211cb6"
+    },
+    {
+      "object_id": "EXM.DERIVATIONS",
+      "primary_invariants_digest": "63051131ea48e98d4d5f532e2e61e2f61e982cf6e2d796ccc5b225e8f3fc912a",
+      "verdict": "AGREE",
+      "witness": "smc-witness-r1/0.1",
+      "witness_invariants_digest": "63051131ea48e98d4d5f532e2e61e2f61e982cf6e2d796ccc5b225e8f3fc912a"
+    },
+    {
+      "object_id": "EXM.DERIVATIONS.SEDENION",
+      "primary_invariants_digest": "b187d0af5c23cad5cdd1fdc56883580e863012286e53f7ef0bfda2dcf387b6e3",
+      "verdict": "UNWITNESSED",
+      "witness": null,
+      "witness_invariants_digest": null
+    },
+    {
+      "object_id": "FW.SELFTEST",
+      "primary_invariants_digest": "e9bb9eea70fb7aa7210426ad05cc1daccbdfe903b29436103a0c15a70db079a5",
+      "verdict": "UNWITNESSED",
+      "witness": null,
+      "witness_invariants_digest": null
+    }
+  ],
+  "report": "SMC reproduction report",
+  "report_digest": "4b55f8001acc6515fd90b978927b5e32a274e757a4f39e801168a2782119ab21",
+  "summary": {
+    "AGREE": 7,
+    "DISAGREE": 0,
+    "UNWITNESSED": 2,
+    "WITNESS_SELF_CHECK_FAILED": 0
+  }
+}

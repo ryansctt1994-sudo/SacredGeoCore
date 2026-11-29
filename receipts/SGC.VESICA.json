@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "id": "centres_on_each_other",
+      "passed": true
+    },
+    {
+      "id": "intersections_on_both_circles",
+      "passed": true
+    },
+    {
+      "detail": "radical axis x=1/2, y^2=3/4: exactly two intersection points",
+      "id": "intersections_complete",
+      "passed": true
+    },
+    {
+      "id": "equilateral_triangles",
+      "passed": true
+    },
+    {
+      "detail": "(h/w)^2 = 3, both positive  =>  h/w = sqrt3",
+      "id": "lens.height_over_width_is_sqrt3",
+      "passed": true
+    },
+    {
+      "id": "rhombus.area",
+      "passed": true
+    }
+  ],
+  "claim": {
+    "evidence": [
+      {
+        "kind": "exhaustive_computation",
+        "ref": "exact construction in Q(sqrt3)"
+      },
+      {
+        "kind": "proof",
+        "ref": "Euclid, Elements I.1"
+      }
+    ],
+    "firewall": {
+      "accepted": true,
+      "reasons": []
+    },
+    "id": "SGC.VESICA",
+    "statement": "Two unit circles through each other's centres meet in exactly two points forming two equilateral triangles with the centres; lens height/width = sqrt3.",
+    "type": "MATH"
+  },
+  "domain": "geometry",
+  "governance": {
+    "authority": "O0",
+    "production": "UNESTABLISHED",
+    "promotion": "HOLD"
+  },
+  "implementation": {
+    "name": "smc-primary",
+    "runtime": "CPython>=3.11, stdlib only",
+    "source_digest": "cd87d449b54b46fe5aef21c79256fa3b11b1002918ba3aefd5d6a6fb345d1c5e",
+    "version": "0.1.0"
+  },
+  "invariants": {
+    "height_over_width_squared": {
+      "rational": "3",
+      "sqrt3": "0"
+    },
+    "height_squared_unit_radius": {
+      "rational": "3",
+      "sqrt3": "0"
+    },
+    "rhombus_area_unit_radius": {
+      "rational": "0",
+      "sqrt3": "1/2"
+    }
+  },
+  "invariants_digest": "deb850bcca0f97e888d2489bdfdc3805fe32b41d0ecbfff01ec8d504c6bc6ef7",
+  "loom": [],
+  "notes": [
+    "lens area (unit radius) = 2*pi/3 - sqrt3/2: transcendental, recorded as a formula only, NOT certified by this kernel and excluded from invariants"
+  ],
+  "object_id": "SGC.VESICA",
+  "receipt_digest": "78258044f77e35db09539397d2bc08804a043d4d7e67075f66fe3880ee5ffe3f",
+  "receipt_version": "smc-receipt/0.1",
+  "spec": {
+    "C1": [
+      0,
+      0
+    ],
+    "C2": [
+      1,
+      0
+    ],
+    "field": "Q(sqrt3)",
+    "radius": 1
+  },
+  "status": "PASS"
+}

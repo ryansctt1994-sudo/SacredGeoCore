@@ -1,0 +1,184 @@
+{
+  "checks": [
+    {
+      "detail": "8e86756f18dc751ef97fdd4cba12ac12a20b97eeb19c22a02ac4c5977705c3b0",
+      "id": "prereg.digest_bound",
+      "passed": true
+    },
+    {
+      "id": "corpus.no_duplicates",
+      "passed": true
+    },
+    {
+      "id": "search_space.pairs_at_10000",
+      "passed": true
+    },
+    {
+      "detail": "every additive system is permutation-invariant: anagrams always collide",
+      "id": "structure.anagram_invariance",
+      "passed": true
+    },
+    {
+      "id": "analysis.completed_as_preregistered",
+      "passed": true
+    }
+  ],
+  "claim": {
+    "evidence": [
+      {
+        "kind": "preregistration",
+        "ref": "GEC.STATS.DEMO/prereg-1"
+      },
+      {
+        "kind": "null_model",
+        "ref": "A letter-shuffle; B value-permutation"
+      },
+      {
+        "kind": "multiple_testing_correction",
+        "ref": "Benjamini-Hochberg q=1/20"
+      }
+    ],
+    "firewall": {
+      "accepted": true,
+      "reasons": []
+    },
+    "id": "GEC.STATS.DEMO",
+    "statement": "No test rejects H0 after BH correction: collisions in DEMO-CORPUS/0 are not unusual relative to either null model (scope: this demo corpus only).",
+    "type": "STATISTICAL"
+  },
+  "domain": "gematria-statistics",
+  "governance": {
+    "authority": "O0",
+    "production": "UNESTABLISHED",
+    "promotion": "HOLD"
+  },
+  "implementation": {
+    "name": "smc-primary",
+    "runtime": "CPython>=3.11, stdlib only",
+    "source_digest": "cd87d449b54b46fe5aef21c79256fa3b11b1002918ba3aefd5d6a6fb345d1c5e",
+    "version": "0.1.0"
+  },
+  "invariants": {
+    "anagram_pairs": 0,
+    "look_elsewhere": {
+      "13": {
+        "single_word_hits_over_all_systems": 14,
+        "two_word_phrase_hits_over_all_systems": 88
+      },
+      "26": {
+        "single_word_hits_over_all_systems": 2,
+        "two_word_phrase_hits_over_all_systems": 200
+      },
+      "70": {
+        "single_word_hits_over_all_systems": 5,
+        "two_word_phrase_hits_over_all_systems": 108
+      }
+    },
+    "observed_collision_pairs": {
+      "ALBAM>HECHRACHI": 7,
+      "ATBASH>HECHRACHI": 16,
+      "GADOL": 5,
+      "HECHRACHI": 10,
+      "KATAN": 253,
+      "SIDURI": 89
+    },
+    "rng_protocol": "random.Random(seed+i).shuffle over pooled base letters (A); random.Random(seed+100).shuffle of 22 standard values (B)",
+    "search_space": {
+      "pairs_at_N_10000": 49995000,
+      "systems": 6,
+      "two_word_phrases_times_systems": 23496,
+      "word_pairs": 3916,
+      "words": 89
+    },
+    "tests": [
+      {
+        "null_max": 30,
+        "null_mean": "13127/1000",
+        "p_empirical": "1678/2001",
+        "reject_BH": false,
+        "reject_bonferroni": false,
+        "test": "null_A_letter_shuffle[HECHRACHI]"
+      },
+      {
+        "null_max": 31,
+        "null_mean": "5201/400",
+        "p_empirical": "1996/2001",
+        "reject_BH": false,
+        "reject_bonferroni": false,
+        "test": "null_A_letter_shuffle[GADOL]"
+      },
+      {
+        "null_max": 360,
+        "null_mean": "19663/80",
+        "p_empirical": "237/667",
+        "reject_BH": false,
+        "reject_bonferroni": false,
+        "test": "null_A_letter_shuffle[KATAN]"
+      },
+      {
+        "null_max": 128,
+        "null_mean": "161847/2000",
+        "p_empirical": "433/2001",
+        "reject_BH": false,
+        "reject_bonferroni": false,
+        "test": "null_A_letter_shuffle[SIDURI]"
+      },
+      {
+        "null_max": 29,
+        "null_mean": "5283/400",
+        "p_empirical": "6/23",
+        "reject_BH": false,
+        "reject_bonferroni": false,
+        "test": "null_A_letter_shuffle[ATBASH>HECHRACHI]"
+      },
+      {
+        "null_max": 35,
+        "null_mean": "13923/1000",
+        "p_empirical": "1966/2001",
+        "reject_BH": false,
+        "reject_bonferroni": false,
+        "test": "null_A_letter_shuffle[ALBAM>HECHRACHI]"
+      },
+      {
+        "null_max": 30,
+        "null_mean": "23279/2000",
+        "p_empirical": "1331/2001",
+        "reject_BH": false,
+        "reject_bonferroni": false,
+        "test": "null_B_value_permutation[HECHRACHI]"
+      }
+    ]
+  },
+  "invariants_digest": "8f8feb6d2290df91b21130822602ca02409fcaf53e6dcc470e0ec05abb23482f",
+  "loom": [],
+  "notes": [
+    "DEMO-CORPUS/0 has no textual provenance; no historical or textual claim follows."
+  ],
+  "object_id": "GEC.STATS.DEMO",
+  "receipt_digest": "e828996d5fa1b1a14653770293a04b02c9f725c98241c76c45e31a0090cacbf7",
+  "receipt_version": "smc-receipt/0.1",
+  "spec": {
+    "preregistration": {
+      "alpha": "1/20",
+      "caveat": "pre-registered in source before results were inspected for this receipt version; the git history is the only timestamp. Not an external registry.",
+      "corpus": "DEMO-CORPUS/0",
+      "correction": "Benjamini-Hochberg (q=1/20) across all 7 tests; Bonferroni reported alongside",
+      "hypothesis": "H1: the corpus contains more equal-value word pairs than expected under the null model.",
+      "id": "GEC.STATS.DEMO/prereg-1",
+      "seed": 20261129,
+      "statistic": "collision_pairs = sum_v C(n_v, 2)",
+      "tests": [
+        "null_A_letter_shuffle[HECHRACHI]",
+        "null_A_letter_shuffle[GADOL]",
+        "null_A_letter_shuffle[KATAN]",
+        "null_A_letter_shuffle[SIDURI]",
+        "null_A_letter_shuffle[ATBASH>HECHRACHI]",
+        "null_A_letter_shuffle[ALBAM>HECHRACHI]",
+        "null_B_value_permutation[HECHRACHI]"
+      ],
+      "trials": 2000
+    },
+    "preregistration_digest": "8e86756f18dc751ef97fdd4cba12ac12a20b97eeb19c22a02ac4c5977705c3b0"
+  },
+  "status": "PASS"
+}

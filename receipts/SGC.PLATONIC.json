@@ -1,0 +1,467 @@
+{
+  "checks": [
+    {
+      "detail": "V-E+F = 4-6+4",
+      "id": "tetrahedron.euler_characteristic",
+      "passed": true
+    },
+    {
+      "id": "tetrahedron.uniform_faces",
+      "passed": true
+    },
+    {
+      "id": "tetrahedron.uniform_vertex_degree",
+      "passed": true
+    },
+    {
+      "id": "tetrahedron.equal_edges",
+      "passed": true
+    },
+    {
+      "id": "tetrahedron.vertices_on_sphere",
+      "passed": true
+    },
+    {
+      "detail": "faces cyclic + equal edges => regular polygons",
+      "id": "tetrahedron.faces_regular",
+      "passed": true
+    },
+    {
+      "id": "tetrahedron.all_points_are_vertices",
+      "passed": true
+    },
+    {
+      "id": "tetrahedron.dual_counts_swap",
+      "passed": true
+    },
+    {
+      "detail": "{3,3} -> {3,3} = tetrahedron",
+      "id": "tetrahedron.dual_schlafli_reversed",
+      "passed": true
+    },
+    {
+      "id": "tetrahedron.dual.equal_edges",
+      "passed": true
+    },
+    {
+      "id": "tetrahedron.dual.vertices_on_sphere",
+      "passed": true
+    },
+    {
+      "detail": "faces cyclic + equal edges => regular polygons",
+      "id": "tetrahedron.dual.faces_regular",
+      "passed": true
+    },
+    {
+      "id": "tetrahedron.dual.all_points_are_vertices",
+      "passed": true
+    },
+    {
+      "detail": "V-E+F = 8-12+6",
+      "id": "cube.euler_characteristic",
+      "passed": true
+    },
+    {
+      "id": "cube.uniform_faces",
+      "passed": true
+    },
+    {
+      "id": "cube.uniform_vertex_degree",
+      "passed": true
+    },
+    {
+      "id": "cube.equal_edges",
+      "passed": true
+    },
+    {
+      "id": "cube.vertices_on_sphere",
+      "passed": true
+    },
+    {
+      "detail": "faces cyclic + equal edges => regular polygons",
+      "id": "cube.faces_regular",
+      "passed": true
+    },
+    {
+      "id": "cube.all_points_are_vertices",
+      "passed": true
+    },
+    {
+      "id": "cube.dual_counts_swap",
+      "passed": true
+    },
+    {
+      "detail": "{4,3} -> {3,4} = octahedron",
+      "id": "cube.dual_schlafli_reversed",
+      "passed": true
+    },
+    {
+      "id": "cube.dual.equal_edges",
+      "passed": true
+    },
+    {
+      "id": "cube.dual.vertices_on_sphere",
+      "passed": true
+    },
+    {
+      "detail": "faces cyclic + equal edges => regular polygons",
+      "id": "cube.dual.faces_regular",
+      "passed": true
+    },
+    {
+      "id": "cube.dual.all_points_are_vertices",
+      "passed": true
+    },
+    {
+      "detail": "V-E+F = 6-12+8",
+      "id": "octahedron.euler_characteristic",
+      "passed": true
+    },
+    {
+      "id": "octahedron.uniform_faces",
+      "passed": true
+    },
+    {
+      "id": "octahedron.uniform_vertex_degree",
+      "passed": true
+    },
+    {
+      "id": "octahedron.equal_edges",
+      "passed": true
+    },
+    {
+      "id": "octahedron.vertices_on_sphere",
+      "passed": true
+    },
+    {
+      "detail": "faces cyclic + equal edges => regular polygons",
+      "id": "octahedron.faces_regular",
+      "passed": true
+    },
+    {
+      "id": "octahedron.all_points_are_vertices",
+      "passed": true
+    },
+    {
+      "id": "octahedron.dual_counts_swap",
+      "passed": true
+    },
+    {
+      "detail": "{3,4} -> {4,3} = cube",
+      "id": "octahedron.dual_schlafli_reversed",
+      "passed": true
+    },
+    {
+      "id": "octahedron.dual.equal_edges",
+      "passed": true
+    },
+    {
+      "id": "octahedron.dual.vertices_on_sphere",
+      "passed": true
+    },
+    {
+      "detail": "faces cyclic + equal edges => regular polygons",
+      "id": "octahedron.dual.faces_regular",
+      "passed": true
+    },
+    {
+      "id": "octahedron.dual.all_points_are_vertices",
+      "passed": true
+    },
+    {
+      "detail": "V-E+F = 20-30+12",
+      "id": "dodecahedron.euler_characteristic",
+      "passed": true
+    },
+    {
+      "id": "dodecahedron.uniform_faces",
+      "passed": true
+    },
+    {
+      "id": "dodecahedron.uniform_vertex_degree",
+      "passed": true
+    },
+    {
+      "id": "dodecahedron.equal_edges",
+      "passed": true
+    },
+    {
+      "id": "dodecahedron.vertices_on_sphere",
+      "passed": true
+    },
+    {
+      "detail": "faces cyclic + equal edges => regular polygons",
+      "id": "dodecahedron.faces_regular",
+      "passed": true
+    },
+    {
+      "id": "dodecahedron.all_points_are_vertices",
+      "passed": true
+    },
+    {
+      "id": "dodecahedron.dual_counts_swap",
+      "passed": true
+    },
+    {
+      "detail": "{5,3} -> {3,5} = icosahedron",
+      "id": "dodecahedron.dual_schlafli_reversed",
+      "passed": true
+    },
+    {
+      "id": "dodecahedron.dual.equal_edges",
+      "passed": true
+    },
+    {
+      "id": "dodecahedron.dual.vertices_on_sphere",
+      "passed": true
+    },
+    {
+      "detail": "faces cyclic + equal edges => regular polygons",
+      "id": "dodecahedron.dual.faces_regular",
+      "passed": true
+    },
+    {
+      "id": "dodecahedron.dual.all_points_are_vertices",
+      "passed": true
+    },
+    {
+      "detail": "V-E+F = 12-30+20",
+      "id": "icosahedron.euler_characteristic",
+      "passed": true
+    },
+    {
+      "id": "icosahedron.uniform_faces",
+      "passed": true
+    },
+    {
+      "id": "icosahedron.uniform_vertex_degree",
+      "passed": true
+    },
+    {
+      "id": "icosahedron.equal_edges",
+      "passed": true
+    },
+    {
+      "id": "icosahedron.vertices_on_sphere",
+      "passed": true
+    },
+    {
+      "detail": "faces cyclic + equal edges => regular polygons",
+      "id": "icosahedron.faces_regular",
+      "passed": true
+    },
+    {
+      "id": "icosahedron.all_points_are_vertices",
+      "passed": true
+    },
+    {
+      "id": "icosahedron.dual_counts_swap",
+      "passed": true
+    },
+    {
+      "detail": "{3,5} -> {5,3} = dodecahedron",
+      "id": "icosahedron.dual_schlafli_reversed",
+      "passed": true
+    },
+    {
+      "id": "icosahedron.dual.equal_edges",
+      "passed": true
+    },
+    {
+      "id": "icosahedron.dual.vertices_on_sphere",
+      "passed": true
+    },
+    {
+      "detail": "faces cyclic + equal edges => regular polygons",
+      "id": "icosahedron.dual.faces_regular",
+      "passed": true
+    },
+    {
+      "id": "icosahedron.dual.all_points_are_vertices",
+      "passed": true
+    },
+    {
+      "detail": "[(3, 3), (3, 4), (3, 5), (4, 3), (5, 3)]",
+      "id": "classification.exactly_five_schlafli",
+      "passed": true
+    }
+  ],
+  "claim": {
+    "evidence": [
+      {
+        "kind": "exhaustive_computation",
+        "ref": "exact hull enumeration over Q(sqrt5)"
+      },
+      {
+        "kind": "proof",
+        "ref": "Euclid, Elements XIII.18 and following remark"
+      }
+    ],
+    "firewall": {
+      "accepted": true,
+      "reasons": []
+    },
+    "id": "SGC.PLATONIC",
+    "statement": "The five given vertex sets are convex regular polyhedra satisfying V-E+F=2, dual in pairs (tetra self-dual, cube-octa, dodeca-icosa); exactly five Schlafli symbols satisfy the vertex angle-defect condition.",
+    "type": "MATH"
+  },
+  "domain": "geometry",
+  "governance": {
+    "authority": "O0",
+    "production": "UNESTABLISHED",
+    "promotion": "HOLD"
+  },
+  "implementation": {
+    "name": "smc-primary",
+    "runtime": "CPython>=3.11, stdlib only",
+    "source_digest": "cd87d449b54b46fe5aef21c79256fa3b11b1002918ba3aefd5d6a6fb345d1c5e",
+    "version": "0.1.0"
+  },
+  "invariants": {
+    "cube": {
+      "E": 12,
+      "F": 6,
+      "V": 8,
+      "dual": {
+        "E": 12,
+        "F": 8,
+        "V": 6,
+        "schlafli": [
+          3,
+          4
+        ]
+      },
+      "schlafli": [
+        4,
+        3
+      ]
+    },
+    "dodecahedron": {
+      "E": 30,
+      "F": 12,
+      "V": 20,
+      "dual": {
+        "E": 30,
+        "F": 20,
+        "V": 12,
+        "schlafli": [
+          3,
+          5
+        ]
+      },
+      "schlafli": [
+        5,
+        3
+      ]
+    },
+    "icosahedron": {
+      "E": 30,
+      "F": 20,
+      "V": 12,
+      "dual": {
+        "E": 30,
+        "F": 12,
+        "V": 20,
+        "schlafli": [
+          5,
+          3
+        ]
+      },
+      "schlafli": [
+        3,
+        5
+      ]
+    },
+    "octahedron": {
+      "E": 12,
+      "F": 8,
+      "V": 6,
+      "dual": {
+        "E": 12,
+        "F": 6,
+        "V": 8,
+        "schlafli": [
+          4,
+          3
+        ]
+      },
+      "schlafli": [
+        3,
+        4
+      ]
+    },
+    "schlafli_solutions": [
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    "tetrahedron": {
+      "E": 6,
+      "F": 4,
+      "V": 4,
+      "dual": {
+        "E": 6,
+        "F": 4,
+        "V": 4,
+        "schlafli": [
+          3,
+          3
+        ]
+      },
+      "schlafli": [
+        3,
+        3
+      ]
+    }
+  },
+  "invariants_digest": "be3dde297a061780fa864bc7c87b899d0139da0f82823ea564c5516e52cff95d",
+  "loom": [
+    {
+      "evidentiary": false,
+      "provenance": "Plato, Timaeus 53c-56c (citation not verified in-kernel)",
+      "text": "Plato's Timaeus associates four of the solids with the classical elements and the fifth with the cosmos as a whole.",
+      "type": "HISTORICAL"
+    },
+    {
+      "evidentiary": false,
+      "provenance": "firewall note",
+      "text": "Element associations are intellectual history; the kernel certifies only the geometry.",
+      "type": "SYMBOLIC"
+    }
+  ],
+  "notes": [],
+  "object_id": "SGC.PLATONIC",
+  "receipt_digest": "a6c69964f1f5a0ffc06abcc28bfbf3ff1c4166499a16e65e3dff4de34a6ab2e4",
+  "receipt_version": "smc-receipt/0.1",
+  "spec": {
+    "dual_method": "face centroids",
+    "edge_method": "vertex pairs shared by exactly two faces",
+    "face_method": "supporting planes through vertex triples",
+    "field": "Q(sqrt5)",
+    "solids": [
+      "tetrahedron",
+      "cube",
+      "octahedron",
+      "dodecahedron",
+      "icosahedron"
+    ]
+  },
+  "status": "PASS"
+}

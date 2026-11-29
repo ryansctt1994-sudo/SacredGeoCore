@@ -1,0 +1,142 @@
+{
+  "checks": [
+    {
+      "detail": "phi^2 - phi - 1 = 0",
+      "id": "phi.minimal_polynomial",
+      "passed": true
+    },
+    {
+      "id": "phi.positive",
+      "passed": true
+    },
+    {
+      "id": "pentagon.on_unit_circle",
+      "passed": true
+    },
+    {
+      "detail": "R_72(P_k) = P_{k+1} exactly",
+      "id": "pentagon.rotation_symmetry_72deg",
+      "passed": true
+    },
+    {
+      "id": "pentagon.convex_ccw",
+      "passed": true
+    },
+    {
+      "id": "pentagon.equal_sides",
+      "passed": true
+    },
+    {
+      "id": "pentagon.equal_diagonals",
+      "passed": true
+    },
+    {
+      "detail": "(d/s)^2 = phi^2 and d/s > 0, phi > 0  =>  d/s = phi",
+      "id": "golden.diagonal_over_side",
+      "passed": true
+    },
+    {
+      "id": "golden.order_on_diagonal",
+      "passed": true
+    },
+    {
+      "id": "golden.P0Y_over_P0X",
+      "passed": true
+    },
+    {
+      "id": "golden.P0X_over_XY",
+      "passed": true
+    },
+    {
+      "id": "golden.P0P2_over_P0Y",
+      "passed": true
+    },
+    {
+      "detail": "|P0Y| = |P0P1|: the long golden segment equals the pentagon side",
+      "id": "golden.chord_equals_side",
+      "passed": true
+    },
+    {
+      "id": "inner.regular",
+      "passed": true
+    },
+    {
+      "detail": "outer/inner side = phi^2 (squared: phi^4)",
+      "id": "inner.scale_phi_minus2",
+      "passed": true
+    }
+  ],
+  "claim": {
+    "evidence": [
+      {
+        "kind": "exhaustive_computation",
+        "ref": "exact construction in Q(sqrt5)(sqrt(10+2sqrt5))"
+      },
+      {
+        "kind": "proof",
+        "ref": "Euclid, Elements XIII.8"
+      }
+    ],
+    "firewall": {
+      "accepted": true,
+      "reasons": []
+    },
+    "id": "SGC.PENTAGRAM.PHI",
+    "statement": "In a regular pentagon, diagonal/side = phi; intersecting diagonals cut each other in extreme and mean ratio and the greater segment equals the side.",
+    "type": "MATH"
+  },
+  "domain": "geometry",
+  "governance": {
+    "authority": "O0",
+    "production": "UNESTABLISHED",
+    "promotion": "HOLD"
+  },
+  "implementation": {
+    "name": "smc-primary",
+    "runtime": "CPython>=3.11, stdlib only",
+    "source_digest": "cd87d449b54b46fe5aef21c79256fa3b11b1002918ba3aefd5d6a6fb345d1c5e",
+    "version": "0.1.0"
+  },
+  "invariants": {
+    "diagonal_over_side_squared": {
+      "rational": "3/2",
+      "sqrt5": "1/2"
+    },
+    "diagonal_squared_unit_circumradius": {
+      "rational": "5/2",
+      "sqrt5": "1/2"
+    },
+    "outer_over_inner_side_squared": {
+      "rational": "7/2",
+      "sqrt5": "3/2"
+    },
+    "segment_ratio_squared": {
+      "rational": "3/2",
+      "sqrt5": "1/2"
+    },
+    "side_squared_unit_circumradius": {
+      "rational": "5/2",
+      "sqrt5": "-1/2"
+    }
+  },
+  "invariants_digest": "ee33dc4f495ff3c1ec4447e3f3be2177ec1077863f9277caf5cf1a84893e346f",
+  "loom": [
+    {
+      "evidentiary": false,
+      "provenance": "commonly reported in secondary literature; citation not verified in-kernel",
+      "text": "The pentagram was used as an emblem by the Pythagorean school.",
+      "type": "HISTORICAL"
+    }
+  ],
+  "notes": [],
+  "object_id": "SGC.PENTAGRAM.PHI",
+  "receipt_digest": "2fb3d15368516d2eee13f949c9a0cde16d9b223f2bcdee116baafc6c345d9c9e",
+  "receipt_version": "smc-receipt/0.1",
+  "spec": {
+    "circumradius": 1,
+    "diagonal_under_test": "P0P2 crossed by P1P4 at X and P1P3 at Y",
+    "field": "Q(sqrt5)(sqrt(10+2sqrt5))",
+    "vertices": "P_k = (cos 72k deg, sin 72k deg), k=0..4"
+  },
+  "status": "PASS"
+}

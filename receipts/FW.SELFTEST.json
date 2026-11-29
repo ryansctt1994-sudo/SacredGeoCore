@@ -1,0 +1,158 @@
+{
+  "checks": [
+    {
+      "detail": [
+        "THEOLOGICAL claim may interpret but cannot assert proof",
+        "forbidden promotion: GEMATRIA_MATCH => DIVINE_INTENT"
+      ],
+      "id": "rejects:GEMATRIA_MATCH => DIVINE_INTENT",
+      "passed": true
+    },
+    {
+      "detail": [
+        "PHYSICAL claim lacks admissible evidence (needs physical_theory OR empirical_data)",
+        "forbidden promotion: GEOMETRIC_SIMILARITY => CAUSATION",
+        "forbidden promotion: MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH"
+      ],
+      "id": "rejects:GEOMETRIC_SIMILARITY => CAUSATION",
+      "passed": true
+    },
+    {
+      "detail": [
+        "PHYSICAL claim lacks admissible evidence (needs physical_theory OR empirical_data)",
+        "forbidden promotion: GEOMETRIC_SIMILARITY => CAUSATION",
+        "forbidden promotion: MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH"
+      ],
+      "id": "rejects:MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH",
+      "passed": true
+    },
+    {
+      "detail": [
+        "MATH claim lacks admissible evidence (needs proof OR formal_proof OR exhaustive_computation)",
+        "forbidden promotion: ANCIENT_SYMBOL => MODERN_MATHEMATICS"
+      ],
+      "id": "rejects:ANCIENT_SYMBOL => MODERN_MATHEMATICS",
+      "passed": true
+    },
+    {
+      "detail": [
+        "AI proposes; deterministic verification decides: AI suggestion alone warrants only SPECULATIVE",
+        "MATH claim lacks admissible evidence (needs proof OR formal_proof OR exhaustive_computation)",
+        "forbidden promotion: AI_DISCOVERY => PROOF"
+      ],
+      "id": "rejects:AI_DISCOVERY => PROOF",
+      "passed": true
+    },
+    {
+      "detail": [
+        "THEOLOGICAL claim may interpret but cannot assert proof",
+        "forbidden promotion: MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF"
+      ],
+      "id": "rejects:MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "id": "accepts:interpretation_permitted",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "id": "accepts:speculation_permitted",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "id": "accepts:math_with_exhaustive_computation",
+      "passed": true
+    },
+    {
+      "id": "all_named_rules_exercised",
+      "passed": true
+    }
+  ],
+  "claim": {
+    "evidence": [
+      {
+        "kind": "receipt",
+        "ref": "this receipt"
+      }
+    ],
+    "firewall": {
+      "accepted": true,
+      "reasons": []
+    },
+    "id": "FW.SELFTEST",
+    "statement": "The firewall rejects each named forbidden promotion and admits interpretation, speculation and warranted mathematics.",
+    "type": "COMPUTATIONAL"
+  },
+  "domain": "firewall",
+  "governance": {
+    "authority": "O0",
+    "production": "UNESTABLISHED",
+    "promotion": "HOLD"
+  },
+  "implementation": {
+    "name": "smc-primary",
+    "runtime": "CPython>=3.11, stdlib only",
+    "source_digest": "cd87d449b54b46fe5aef21c79256fa3b11b1002918ba3aefd5d6a6fb345d1c5e",
+    "version": "0.1.0"
+  },
+  "invariants": {
+    "cases": [
+      {
+        "accepted": false,
+        "case": "GEMATRIA_MATCH => DIVINE_INTENT"
+      },
+      {
+        "accepted": false,
+        "case": "GEOMETRIC_SIMILARITY => CAUSATION"
+      },
+      {
+        "accepted": false,
+        "case": "MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH"
+      },
+      {
+        "accepted": false,
+        "case": "ANCIENT_SYMBOL => MODERN_MATHEMATICS"
+      },
+      {
+        "accepted": false,
+        "case": "AI_DISCOVERY => PROOF"
+      },
+      {
+        "accepted": false,
+        "case": "MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF"
+      },
+      {
+        "accepted": true,
+        "case": "interpretation_permitted"
+      },
+      {
+        "accepted": true,
+        "case": "speculation_permitted"
+      },
+      {
+        "accepted": true,
+        "case": "math_with_exhaustive_computation"
+      }
+    ]
+  },
+  "invariants_digest": "e9bb9eea70fb7aa7210426ad05cc1daccbdfe903b29436103a0c15a70db079a5",
+  "loom": [],
+  "notes": [],
+  "object_id": "FW.SELFTEST",
+  "receipt_digest": "479659b044b7afdf2c4a693016c4fc84bb82257fb314b09f17231308ccf286b4",
+  "receipt_version": "smc-receipt/0.1",
+  "spec": {
+    "rules": [
+      "GEMATRIA_MATCH => DIVINE_INTENT",
+      "GEOMETRIC_SIMILARITY => CAUSATION",
+      "MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH",
+      "ANCIENT_SYMBOL => MODERN_MATHEMATICS",
+      "AI_DISCOVERY => PROOF",
+      "MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF"
+    ]
+  },
+  "status": "PASS"
+}

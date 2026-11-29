@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "computed": 0,
+        "literature": 0
+      },
+      "id": "Der(R).dim",
+      "passed": true
+    },
+    {
+      "detail": {
+        "computed": 0,
+        "literature": 0
+      },
+      "id": "Der(C).dim",
+      "passed": true
+    },
+    {
+      "detail": {
+        "computed": 3,
+        "literature": 3
+      },
+      "id": "Der(H).dim",
+      "passed": true
+    },
+    {
+      "detail": {
+        "computed": 14,
+        "literature": 14
+      },
+      "id": "Der(O).dim",
+      "passed": true
+    }
+  ],
+  "claim": {
+    "evidence": [
+      {
+        "kind": "exhaustive_computation",
+        "ref": "exact rank of the derivation linear system over Q"
+      },
+      {
+        "kind": "proof",
+        "ref": "Cartan 1914 (Der O = g2); Schafer 1954 (Der of Cayley-Dickson algebras)"
+      }
+    ],
+    "firewall": {
+      "accepted": true,
+      "reasons": []
+    },
+    "id": "EXM.DERIVATIONS",
+    "statement": "dim_Q Der(A) for the listed Cayley-Dickson algebras: Der(R)=0, Der(C)=0, Der(H)=3, Der(O)=14. (dim 14 = dim g2. Identification with g2 and with the group G2 is cited, not verified here.)",
+    "type": "MATH"
+  },
+  "domain": "exceptional",
+  "governance": {
+    "authority": "O0",
+    "production": "UNESTABLISHED",
+    "promotion": "HOLD"
+  },
+  "implementation": {
+    "name": "smc-primary",
+    "runtime": "CPython>=3.11, stdlib only",
+    "source_digest": "cd87d449b54b46fe5aef21c79256fa3b11b1002918ba3aefd5d6a6fb345d1c5e",
+    "version": "0.1.0"
+  },
+  "invariants": {
+    "derivation_dimensions": {
+      "C": 0,
+      "H": 3,
+      "O": 14,
+      "R": 0
+    }
+  },
+  "invariants_digest": "63051131ea48e98d4d5f532e2e61e2f61e982cf6e2d796ccc5b225e8f3fc912a",
+  "loom": [],
+  "notes": [],
+  "object_id": "EXM.DERIVATIONS",
+  "receipt_digest": "34c0f8a9a2391b50291381bdcc2ec43045620d632068eab44425a1c3c3061688",
+  "receipt_version": "smc-receipt/0.1",
+  "spec": {
+    "method": "solve D(e_i e_j) = D(e_i) e_j + e_i D(e_j) for all i,j; nullity of exact system"
+  },
+  "status": "PASS"
+}
