@@ -59,24 +59,24 @@
     {
       "object_id": "EXM.DERIVATIONS.SEDENION",
       "primary_invariants_digest": "b187d0af5c23cad5cdd1fdc56883580e863012286e53f7ef0bfda2dcf387b6e3",
-      "verdict": "UNWITNESSED",
-      "witness": null,
-      "witness_invariants_digest": null
+      "verdict": "AGREE",
+      "witness": "smc-witness-r1/0.2",
+      "witness_invariants_digest": "b187d0af5c23cad5cdd1fdc56883580e863012286e53f7ef0bfda2dcf387b6e3"
     },
     {
       "object_id": "FW.SELFTEST",
       "primary_invariants_digest": "e9bb9eea70fb7aa7210426ad05cc1daccbdfe903b29436103a0c15a70db079a5",
-      "verdict": "UNWITNESSED",
-      "witness": null,
-      "witness_invariants_digest": null
+      "verdict": "AGREE",
+      "witness": "smc-witness-r1/0.2",
+      "witness_invariants_digest": "e9bb9eea70fb7aa7210426ad05cc1daccbdfe903b29436103a0c15a70db079a5"
     }
   ],
   "report": "SMC reproduction report",
-  "report_digest": "4b55f8001acc6515fd90b978927b5e32a274e757a4f39e801168a2782119ab21",
+  "report_digest": "0d49e2680190c1b3d3f80188e74ad75f3a72cb5e48d82b99f64cac7ed5b3f63e",
   "summary": {
-    "AGREE": 7,
+    "AGREE": 9,
     "DISAGREE": 0,
-    "UNWITNESSED": 2,
+    "UNWITNESSED": 0,
     "WITNESS_SELF_CHECK_FAILED": 0
   }
 }
