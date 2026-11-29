@@ -39,13 +39,20 @@ Receipts contain no timestamps, hostnames or randomness that isn't seeded. Runni
 committed files. A receipt changes exactly when its code, spec or results change, and never with the
 CPython version: CI enforces byte identity on 3.11, 3.12 and 3.13.
 
+The object receipts are immutable evidence of the primary build. Witness status is recorded
+separately in `receipts/REPRODUCTION.json`. CI regenerates that report and requires the
+committed report to match exactly.
+
 ## Reproduction levels
 
 | level | meaning | status |
 |---|---|---|
 | R0 | single implementation | — |
-| R1 | implementation-diverse witness in the same project | **achieved for 7 of 9 objects** |
+| R1 | implementation-diverse witness in the same project | **achieved for 9 of 9 objects** |
 | R2 | independent reproduction by a separate party | **NOT ESTABLISHED** |
 
 A witness emits `{object_id: {invariants, invariants_digest, self_checks_passed}}`. The
 comparator returns `AGREE`, `DISAGREE`, `UNWITNESSED` or `WITNESS_SELF_CHECK_FAILED`.
+
+For R2 acceptance criteria and the required external attestation, see
+`docs/R2_REPRODUCTION_PROTOCOL.md`.
