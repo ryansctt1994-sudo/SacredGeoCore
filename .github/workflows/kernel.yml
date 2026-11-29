@@ -13,5 +13,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -t . -v
       - run: python -m smc reproduce
+      - name: Reproduction report must be committed exactly
+        run: git diff --exit-code -- receipts/REPRODUCTION.json
       - name: Receipts must regenerate byte-identically on every supported Python
         run: python -m smc verify
