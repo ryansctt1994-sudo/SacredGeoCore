@@ -114,6 +114,7 @@
     ],
     "firewall": {
       "accepted": true,
+      "reason_codes": [],
       "reasons": []
     },
     "id": "GEC.HEBREW.SYSTEMS",
@@ -129,7 +130,7 @@
   "implementation": {
     "name": "smc-primary",
     "runtime": "CPython>=3.11, stdlib only",
-    "source_digest": "cd87d449b54b46fe5aef21c79256fa3b11b1002918ba3aefd5d6a6fb345d1c5e",
+    "source_digest": "3ee027bee17903b31afebd03ac41056fb750d326a4b9f21c6feffbac6da1de78",
     "version": "0.1.0"
   },
   "invariants": {
@@ -391,7 +392,7 @@
   ],
   "notes": [],
   "object_id": "GEC.HEBREW.SYSTEMS",
-  "receipt_digest": "292b845ebd50d6702fed0a8b1385474e91c3a55889f269a2f01fd5f43fe6b0f2",
+  "receipt_digest": "754dedbd50be3f19cdcf2297ca9968360c47406048b0cab847dff918f962f1c9",
   "receipt_version": "smc-receipt/0.1",
   "spec": {
     "normalization": "HEB-NFKD-CONSONANTAL/1",

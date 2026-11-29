@@ -5,63 +5,63 @@
       "claim_type": "MATH",
       "firewall_accepted": true,
       "invariants_digest": "63051131ea48e98d4d5f532e2e61e2f61e982cf6e2d796ccc5b225e8f3fc912a",
-      "receipt_digest": "34c0f8a9a2391b50291381bdcc2ec43045620d632068eab44425a1c3c3061688",
+      "receipt_digest": "b9a016fffbb211b6aa5b3e1813b620150fcdad1a8125d743eb5f2493a7825365",
       "status": "PASS"
     },
     "EXM.DERIVATIONS.SEDENION": {
       "claim_type": "MATH",
       "firewall_accepted": true,
       "invariants_digest": "b187d0af5c23cad5cdd1fdc56883580e863012286e53f7ef0bfda2dcf387b6e3",
-      "receipt_digest": "7c62118bb1b51ac47937bcb722cbb7f4d44add116e0d613f6acc3dfa128a6c94",
+      "receipt_digest": "29ee48314e4245ba566597b8b3a9698245a6df71e0c5eb1b49c69b8c692a1550",
       "status": "PASS"
     },
     "EXM.HURWITZ_LADDER": {
       "claim_type": "MATH",
       "firewall_accepted": true,
       "invariants_digest": "73090ff810f0e15ea6fcc55e5b72ffd75b30a0163efac3defc15b62639211cb6",
-      "receipt_digest": "4030094c1684026613a58d07c2fe37ed125bfd8d9e24fd03f97a7d151cbef2ab",
+      "receipt_digest": "b75293913828de268da98dceda072a1fe2bf6935b975f4fae7505315353505b9",
       "status": "PASS"
     },
     "FW.SELFTEST": {
       "claim_type": "COMPUTATIONAL",
       "firewall_accepted": true,
-      "invariants_digest": "e9bb9eea70fb7aa7210426ad05cc1daccbdfe903b29436103a0c15a70db079a5",
-      "receipt_digest": "479659b044b7afdf2c4a693016c4fc84bb82257fb314b09f17231308ccf286b4",
+      "invariants_digest": "74167860d4e9633eefb384d0dd794f88552892ccb1bd797029ad104323d3012b",
+      "receipt_digest": "4bb90d1457de6adc92c6d76b2639e372cedc6321f5f0149533acea018505566b",
       "status": "PASS"
     },
     "GEC.HEBREW.SYSTEMS": {
       "claim_type": "COMPUTATIONAL",
       "firewall_accepted": true,
       "invariants_digest": "af60015c6a83a978b4bfa1fb3b1c8dc013bd7e7f373c3e69c12d62ede3691cc0",
-      "receipt_digest": "292b845ebd50d6702fed0a8b1385474e91c3a55889f269a2f01fd5f43fe6b0f2",
+      "receipt_digest": "754dedbd50be3f19cdcf2297ca9968360c47406048b0cab847dff918f962f1c9",
       "status": "PASS"
     },
     "GEC.STATS.DEMO": {
       "claim_type": "STATISTICAL",
       "firewall_accepted": true,
       "invariants_digest": "8f8feb6d2290df91b21130822602ca02409fcaf53e6dcc470e0ec05abb23482f",
-      "receipt_digest": "e828996d5fa1b1a14653770293a04b02c9f725c98241c76c45e31a0090cacbf7",
+      "receipt_digest": "7229ac0c0ec4e701a4b30ed52aaeeacec6fe32687cb485025125be268c27d21c",
       "status": "PASS"
     },
     "SGC.PENTAGRAM.PHI": {
       "claim_type": "MATH",
       "firewall_accepted": true,
       "invariants_digest": "ee33dc4f495ff3c1ec4447e3f3be2177ec1077863f9277caf5cf1a84893e346f",
-      "receipt_digest": "2fb3d15368516d2eee13f949c9a0cde16d9b223f2bcdee116baafc6c345d9c9e",
+      "receipt_digest": "c73bd59791bc50b5d2e4aa35553fae4db9562bb792c085b08e8ca753bc28f7e7",
       "status": "PASS"
     },
     "SGC.PLATONIC": {
       "claim_type": "MATH",
       "firewall_accepted": true,
       "invariants_digest": "be3dde297a061780fa864bc7c87b899d0139da0f82823ea564c5516e52cff95d",
-      "receipt_digest": "a6c69964f1f5a0ffc06abcc28bfbf3ff1c4166499a16e65e3dff4de34a6ab2e4",
+      "receipt_digest": "d81f3ab938cdb6fb662f8e7063f3f3414828d70599efb79bcef387e390bdaac0",
       "status": "PASS"
     },
     "SGC.VESICA": {
       "claim_type": "MATH",
       "firewall_accepted": true,
       "invariants_digest": "deb850bcca0f97e888d2489bdfdc3805fe32b41d0ecbfff01ec8d504c6bc6ef7",
-      "receipt_digest": "78258044f77e35db09539397d2bc08804a043d4d7e67075f66fe3880ee5ffe3f",
+      "receipt_digest": "e3236888a46e4993a2b45abdda2e8295f23ebde33dd582d62f33c999a2dd2603",
       "status": "PASS"
     }
   },

@@ -31,11 +31,14 @@ Pure Python 3.11+ standard library. No dependencies, so the trusted base is this
 | `EXM.HURWITZ_LADDER` — R→C→H→O→S properties, exhaustive; Fano plane; sedenion zero divisor | MATH | 19/19 | AGREE |
 | `EXM.DERIVATIONS` — dim Der = 0, 0, 3, **14** (= dim g₂) | MATH | 4/4 | AGREE |
 | `EXM.DERIVATIONS.SEDENION` — dim Der(S) = 14 | MATH | 1/1 | AGREE |
-| `FW.SELFTEST` — all six forbidden promotions rejected by name | COMPUTATIONAL | 10/10 | AGREE |
+| `FW.SELFTEST` — 6 forbidden promotions rejected by name; direct + transitive poisoning; reason codes | COMPUTATIONAL | 15/15 | AGREE |
 
-The internal implementation-diverse witness now covers **9/9 objects**. This remains **R1**:
-both implementations were produced inside the same project/authoring process. It is not R2
-independent reproduction.
+The internal implementation-diverse witness covers **9/9 objects with strengthened semantics**.
+The firewall witness reproduces reason codes and upstream poisoning, not just accept/reject
+booleans. The sedenion witness differs from the primary in both algebra construction and rank
+algorithm (fraction-free Bareiss over Z). Each witness has a mutation test proving it can
+disagree. This is still **R1**: both implementations come from the same project and authoring
+process. It is not R2 independent reproduction.
 
 Two results worth noticing:
 
@@ -55,7 +58,7 @@ Two results worth noticing:
 ARCHITECTURE              STRONG
 IMPLEMENTATION            PARTIAL (reference kernel v0.1)
 FORMAL VERIFICATION       NOT ESTABLISHED (no machine-checked proofs)
-REPRODUCTION              R1: 9/9 implementation-diverse internal witness
+REPRODUCTION              R1: 9/9 internal witness, strengthened semantics + mutation-tested
                           R2 (independent party): NOT ESTABLISHED
 AUTHORITY                 O0      PRODUCTION  UNESTABLISHED      PROMOTION  HOLD
 ```

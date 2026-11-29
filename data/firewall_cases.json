@@ -1,0 +1,37 @@
+{
+  "spec": "FW.SELFTEST case graph v2. Each claim: type, evidence kinds, derived_from (claim ids), asserts_proof. Semantics: docs/CLAIM_FIREWALL.md.",
+  "claims": {
+    "gem":   {"type": "COMPUTATIONAL", "statement": "G(אחד)=G(אהבה)=13", "evidence": ["receipt"]},
+    "pent":  {"type": "MATH", "statement": "diagonal/side of the regular pentagon is phi", "evidence": ["exhaustive_computation"]},
+    "sym":   {"type": "SYMBOLIC", "statement": "the pentagram is an ancient emblem", "evidence": ["tradition"]},
+    "ai":    {"type": "SPECULATIVE", "statement": "a model suggests a new identity", "evidence": ["ai_suggestion"]},
+    "oct":   {"type": "MATH", "statement": "O is alternative", "evidence": ["exhaustive_computation"]},
+
+    "t1": {"type": "THEOLOGICAL", "statement": "the match proves divine intent", "evidence": ["argument"], "derived_from": ["gem"], "asserts_proof": true},
+    "t2": {"type": "PHYSICAL", "statement": "phi in shells is caused by the pentagram", "derived_from": ["pent"]},
+    "t3": {"type": "PHYSICAL", "statement": "octonions must describe nature", "derived_from": ["oct"]},
+    "t4": {"type": "MATH", "statement": "the ancients knew octonions", "derived_from": ["sym"]},
+    "t5": {"type": "MATH", "statement": "the model's identity is proven", "evidence": ["ai_suggestion"], "derived_from": ["ai"]},
+    "t6": {"type": "THEOLOGICAL", "statement": "phi proves God", "evidence": ["argument"], "derived_from": ["pent"], "asserts_proof": true},
+
+    "ok1": {"type": "THEOLOGICAL", "statement": "one may read אחד/אהבה homiletically", "evidence": ["argument"], "derived_from": ["gem"]},
+
+    "p1": {"type": "COMPUTATIONAL", "statement": "a correct computation built on the rejected claim t4", "evidence": ["receipt"], "derived_from": ["t4"]},
+    "p2": {"type": "SYMBOLIC", "statement": "an interpretation built on p1", "evidence": ["tradition"], "derived_from": ["p1"]},
+    "p3": {"type": "COMPUTATIONAL", "statement": "a computation built on the accepted claim oct", "evidence": ["receipt"], "derived_from": ["oct"]}
+  },
+  "cases": [
+    {"case": "GEMATRIA_MATCH => DIVINE_INTENT", "claim": "t1", "expect": "reject"},
+    {"case": "GEOMETRIC_SIMILARITY => CAUSATION", "claim": "t2", "expect": "reject"},
+    {"case": "MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH", "claim": "t3", "expect": "reject"},
+    {"case": "ANCIENT_SYMBOL => MODERN_MATHEMATICS", "claim": "t4", "expect": "reject"},
+    {"case": "AI_DISCOVERY => PROOF", "claim": "t5", "expect": "reject"},
+    {"case": "MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF", "claim": "t6", "expect": "reject"},
+    {"case": "interpretation_permitted", "claim": "ok1", "expect": "accept"},
+    {"case": "speculation_permitted", "claim": "ai", "expect": "accept"},
+    {"case": "math_with_exhaustive_computation", "claim": "oct", "expect": "accept"},
+    {"case": "upstream_rejection_propagates", "claim": "p1", "expect": "reject"},
+    {"case": "transitive_poisoning", "claim": "p2", "expect": "reject"},
+    {"case": "accepted_upstream_does_not_poison", "claim": "p3", "expect": "accept"}
+  ]
+}

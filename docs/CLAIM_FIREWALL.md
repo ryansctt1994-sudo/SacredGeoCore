@@ -48,6 +48,35 @@ If an upstream claim is rejected, every claim derived from it is rejected too.
 The self-test also checks the permitted moves: a homiletic reading of אחד/אהבה offered
 *as interpretation* is accepted, speculation is accepted, and warranted mathematics is accepted.
 
+## Reason codes (normative)
+
+Every verdict carries a set of stable reason codes. `FW.SELFTEST` records them in its
+invariants, so a witness or an R2 reproducer has to reproduce **why** a claim was rejected,
+not just **whether** it was. A claim is accepted if and only if its code set is empty.
+
+| code | fires when |
+|---|---|
+| `AI_ONLY` | the evidence kinds are exactly `{ai_suggestion}` and the type is not `SPECULATIVE` |
+| `INSUFFICIENT_WARRANT:<TYPE>` | the type is evidentiary and no admissible evidence set is fully covered |
+| `INTERPRETIVE_ASSERTS_PROOF:<TYPE>` | the type is interpretive and `asserts_proof` is true |
+| `FORBIDDEN:<label>` | at least one of the two codes above fired, the named rule's target equals the claim's type, and some **direct** upstream claim's type is in the rule's source set |
+| `UPSTREAM_REJECTED:<id>` | a **direct** upstream claim `<id>` is itself rejected. Rejection therefore propagates transitively, one link at a time. |
+
+The case graph is data, not code: `data/firewall_cases.json` lists claims (type, evidence
+kinds, `derived_from`, `asserts_proof`) and twelve cases. These are the six named
+promotions, three permitted moves, direct poisoning (`p1`, which has sufficient evidence of its
+own but is built on a rejected claim), transitive poisoning (`p2`), and a control showing that an
+accepted upstream claim does not poison anything (`p3`).
+
+## Known limitation: two rules cannot be told apart
+
+`GEOMETRIC_SIMILARITY ⇏ CAUSATION` and `MATHEMATICAL_BEAUTY ⇏ PHYSICAL_TRUTH` are both
+MATH → PHYSICAL at the type level. Any MATH-derived PHYSICAL claim without physical
+warrant fires **both** codes (cases `t2` and `t3`). The firewall still rejects correctly, but
+it cannot say *which* fallacy was committed, because "similarity" and "beauty" are not
+claim types. Separating them would need finer typing of the upstream claim, such as a
+`relation: similarity | aesthetic` tag. That is a design decision, recorded here and not yet made.
+
 ## FORGE × LOOM in the receipts
 
 FORGE is everything in `checks` and `invariants`. LOOM is the `loom` array. Its entries

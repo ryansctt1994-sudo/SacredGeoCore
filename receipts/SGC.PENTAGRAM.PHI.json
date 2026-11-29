@@ -79,6 +79,7 @@
     ],
     "firewall": {
       "accepted": true,
+      "reason_codes": [],
       "reasons": []
     },
     "id": "SGC.PENTAGRAM.PHI",
@@ -94,7 +95,7 @@
   "implementation": {
     "name": "smc-primary",
     "runtime": "CPython>=3.11, stdlib only",
-    "source_digest": "cd87d449b54b46fe5aef21c79256fa3b11b1002918ba3aefd5d6a6fb345d1c5e",
+    "source_digest": "3ee027bee17903b31afebd03ac41056fb750d326a4b9f21c6feffbac6da1de78",
     "version": "0.1.0"
   },
   "invariants": {
@@ -130,7 +131,7 @@
   ],
   "notes": [],
   "object_id": "SGC.PENTAGRAM.PHI",
-  "receipt_digest": "2fb3d15368516d2eee13f949c9a0cde16d9b223f2bcdee116baafc6c345d9c9e",
+  "receipt_digest": "c73bd59791bc50b5d2e4aa35553fae4db9562bb792c085b08e8ca753bc28f7e7",
   "receipt_version": "smc-receipt/0.1",
   "spec": {
     "circumradius": 1,
