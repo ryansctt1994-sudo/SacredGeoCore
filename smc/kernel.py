@@ -7,7 +7,6 @@ non-evidentiary, and never enters ``checks`` or ``invariants``.
 from __future__ import annotations
 
 import hashlib
-import sys
 from fractions import Fraction
 from itertools import combinations
 from math import comb
@@ -29,7 +28,9 @@ def source_digest() -> str:
 
 def implementation() -> dict:
     return {"name": "smc-primary", "version": __version__,
-            "python": f"{sys.version_info.major}.{sys.version_info.minor}",
+            # the supported runtime, not the running interpreter: results must not
+            # depend on the CPython version, and `smc verify` enforces that
+            "runtime": "CPython>=3.11, stdlib only",
             "source_digest": source_digest()}
 
 

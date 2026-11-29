@@ -22,7 +22,7 @@ Files on disk are pretty-printed for people to read. Hashes are always computed 
 |---|---|
 | `object_id` | stable identifier, e.g. `SGC.PENTAGRAM.PHI` |
 | `claim` | typed claim record + the firewall verdict (see CLAIM_FIREWALL.md) |
-| `implementation` | name, version, Python major.minor, SHA-256 of all kernel sources |
+| `implementation` | name, version, supported runtime (not the running interpreter), SHA-256 of all kernel sources |
 | `spec` | construction parameters: what was built, and how |
 | `checks` | list of `{id, passed, detail?}`; `status` is PASS only if every check passed |
 | `invariants` | **implementation-independent** results, the only thing witnesses must reproduce |
@@ -36,7 +36,8 @@ Files on disk are pretty-printed for people to read. Hashes are always computed 
 
 Receipts contain no timestamps, hostnames or randomness that isn't seeded. Running
 `python -m smc verify` rebuilds every receipt and requires **byte identity** with the
-committed files. A receipt changes exactly when its code, spec or results change.
+committed files. A receipt changes exactly when its code, spec or results change, and never with the
+CPython version: CI enforces byte identity on 3.11, 3.12 and 3.13.
 
 ## Reproduction levels
 

@@ -147,8 +147,8 @@
   },
   "implementation": {
     "name": "smc-primary",
-    "python": "3.13",
-    "source_digest": "fcf81e3e719c6aa90b94e3df6559baa828db3f1346c9da3a1f5f0829bf9cf246",
+    "runtime": "CPython>=3.11, stdlib only",
+    "source_digest": "cd87d449b54b46fe5aef21c79256fa3b11b1002918ba3aefd5d6a6fb345d1c5e",
     "version": "0.1.0"
   },
   "invariants": {
@@ -211,7 +211,7 @@
   ],
   "notes": [],
   "object_id": "EXM.HURWITZ_LADDER",
-  "receipt_digest": "9d012328ab03b9d70232283c5e9ebdcf938a718722482123754d305023171cbe",
+  "receipt_digest": "4030094c1684026613a58d07c2fe37ed125bfd8d9e24fd03f97a7d151cbef2ab",
   "receipt_version": "smc-receipt/0.1",
   "spec": {
     "convention": "(a,b)(c,d) = (ac - d* b, d a + b c*), (a,b)* = (a*, -b)",
