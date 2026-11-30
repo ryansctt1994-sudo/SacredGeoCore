@@ -1,0 +1,33 @@
+{
+ "python": "3.13.18",
+ "seeds": [
+  0,
+  200
+ ],
+ "trial_counts": [
+  50,
+  100,
+  200,
+  300,
+  400,
+  500,
+  1000
+ ],
+ "field_cases": 11200,
+ "raw_float_differs": 4613,
+ "round12_still_differs": 2,
+ "round12_failures": [
+  [
+   113,
+   true,
+   200,
+   "precision"
+  ],
+  [
+   160,
+   true,
+   400,
+   "precision"
+  ]
+ ]
+}
