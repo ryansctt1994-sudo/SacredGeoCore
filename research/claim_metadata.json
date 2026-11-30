@@ -1,0 +1,140 @@
+{
+  "schema_version": "smc-research-metadata/0.1",
+  "authority": "O0",
+  "promotion": "HOLD",
+  "standing": "CANDIDATE_UNRATIFIED",
+  "records": {
+    "LOOM.PENTAGRAM.RECURSIVE_PROPORTION.001": {
+      "source": "research/bridge/claims.json",
+      "kind": "INTERPRETIVE",
+      "assumptions": [
+        "The regular pentagram is the specified mathematical object; recurrence is an analogy."
+      ],
+      "method": "Interpretive analogy to the named FORGE object; no empirical inference.",
+      "negative_controls": "NOT_APPLICABLE: no testable prediction is asserted.",
+      "uncertainty": "UNKNOWN: historical reception and applicability are not established.",
+      "evidence_ceiling": "INTERPRETATION_ONLY",
+      "reproduction_status": "NOT_APPLICABLE"
+    },
+    "LOOM.VESICA.RELATIONAL_EMERGENCE.001": {
+      "source": "research/bridge/claims.json",
+      "kind": "INTERPRETIVE",
+      "assumptions": [
+        "The specified equal-circle construction is the mathematical object; relational emergence is an analogy."
+      ],
+      "method": "Interpretive analogy to the named FORGE object; no empirical inference.",
+      "negative_controls": "NOT_APPLICABLE: no testable prediction is asserted.",
+      "uncertainty": "UNKNOWN: historical reception and applicability are not established.",
+      "evidence_ceiling": "INTERPRETATION_ONLY",
+      "reproduction_status": "NOT_APPLICABLE"
+    },
+    "LOOM.PLATONIC.DUALITY.001": {
+      "source": "research/bridge/claims.json",
+      "kind": "INTERPRETIVE",
+      "assumptions": [
+        "Duality is used as a philosophical analogy, not a model of physical ontology."
+      ],
+      "method": "Interpretive analogy to the named FORGE object; no empirical inference.",
+      "negative_controls": "NOT_APPLICABLE: no testable prediction is asserted.",
+      "uncertainty": "UNKNOWN: historical reception and applicability are not established.",
+      "evidence_ceiling": "INTERPRETATION_ONLY",
+      "reproduction_status": "NOT_APPLICABLE"
+    },
+    "LOOM.GEMATRIA.ECHAD_AHAVA.001": {
+      "source": "research/bridge/claims.json",
+      "kind": "INTERPRETIVE",
+      "assumptions": [
+        "Named Hebrew spellings and standard gematria system; homiletic association only."
+      ],
+      "method": "Interpretive analogy to the named FORGE object; no empirical inference.",
+      "negative_controls": "NOT_APPLICABLE: no testable prediction is asserted.",
+      "uncertainty": "UNKNOWN: historical reception and applicability are not established.",
+      "evidence_ceiling": "INTERPRETATION_ONLY",
+      "reproduction_status": "NOT_APPLICABLE"
+    },
+    "LOOM.HURWITZ.PROPERTY_LOSS.001": {
+      "source": "research/bridge/claims.json",
+      "kind": "INTERPRETIVE",
+      "assumptions": [
+        "The Cayley–Dickson ladder is an analogy; no mapping to AI or physical systems is established."
+      ],
+      "method": "Interpretive analogy to the named FORGE object; no empirical inference.",
+      "negative_controls": "NOT_APPLICABLE: no testable prediction is asserted.",
+      "uncertainty": "UNKNOWN: historical reception and applicability are not established.",
+      "evidence_ceiling": "INTERPRETATION_ONLY",
+      "reproduction_status": "NOT_APPLICABLE"
+    },
+    "HIST.METATRON.SHADDAI.314.001": {
+      "source": "research/historical/metatron_shaddai_314.json",
+      "kind": "HISTORICAL",
+      "assumptions": [
+        "Named Hebrew spellings and named commentary/passage locators."
+      ],
+      "method": "Textual comparison and separate computation under named gematria systems.",
+      "negative_controls": "Variant spelling and alternative systems are tested in the lab; chance-match baseline UNKNOWN.",
+      "uncertainty": "Edition and source history not fully audited; earliest attestation unknown.",
+      "evidence_ceiling": "SOURCE_BEARING_CANDIDATE",
+      "reproduction_status": "NOT_ESTABLISHED"
+    },
+    "HIST.OVERLAPPING_CIRCLES.PROVENANCE.001": {
+      "source": "research/historical/overlapping_circles_provenance.json",
+      "kind": "HISTORICAL",
+      "assumptions": [
+        "Museum catalog descriptions and accession identifiers; motif not equated with modern terminology."
+      ],
+      "method": "Compare catalogued artifacts, dates and overlapping-circle descriptions.",
+      "negative_controls": "UNKNOWN: no systematic negative artifact corpus or transmission control.",
+      "uncertainty": "Exact modern topology and historical meanings remain unresolved.",
+      "evidence_ceiling": "SOURCE_BEARING_CANDIDATE",
+      "reproduction_status": "NOT_ESTABLISHED"
+    },
+    "HIST.SEFER_YETZIRAH.32_PATHS.001": {
+      "source": "research/historical/sefer_yetzirah_32_paths.json",
+      "kind": "HISTORICAL",
+      "assumptions": [
+        "Named text locators; edition and recension not yet pinned."
+      ],
+      "method": "Read and compare the cited passages; distinguish later reception.",
+      "negative_controls": "UNKNOWN: competing recensions and translations not systematically compared.",
+      "uncertainty": "Edition, recension, dating and later reception remain unresolved.",
+      "evidence_ceiling": "SOURCE_BEARING_CANDIDATE",
+      "reproduction_status": "NOT_ESTABLISHED"
+    },
+    "HISTMATH.SRIYANTRA.CONCURRENCY.001": {
+      "source": "research/historical/sriyantra_concurrency_correction.json",
+      "kind": "HISTORICAL",
+      "assumptions": [
+        "Minimal concurrency constraints in the cited modern construction; stronger constraints are separate."
+      ],
+      "method": "Scope the literature claim to the cited mathematical construction.",
+      "negative_controls": "Traditional methods missing exact conditions are discussed in the cited source; no independent control computation claimed.",
+      "uncertainty": "Lineage-specific constraints and uniqueness not established.",
+      "evidence_ceiling": "SOURCE_BEARING_CANDIDATE",
+      "reproduction_status": "NOT_ESTABLISHED"
+    },
+    "BRIDGE.MYTHIC_COMPRESSION.001": {
+      "source": "research/results/mythic_compression_v0.1.json",
+      "kind": "SYNTHETIC_STATISTICAL",
+      "assumptions": [
+        "64 features; 32 initial active; 30 generations; seeded simulation; fixed retention/invention probabilities."
+      ],
+      "method": "Compare neutral and salience-selected transmission using exact rational means.",
+      "negative_controls": "Neutral channel comparator; legacy floating reduction negative controls for numerical invariance, not historical validation.",
+      "uncertainty": "No sampling interval or empirical calibration claimed; random stream portability beyond tested versions unresolved.",
+      "evidence_ceiling": "SYNTHETIC_MODEL_ONLY",
+      "reproduction_status": "INTERNAL_REGRESSION_ONLY"
+    },
+    "DEMO.NUMERIC.SEARCHSPACE.001": {
+      "source": "research/results/numeric_symbolism_demo_v0.1.json",
+      "kind": "SYNTHETIC_STATISTICAL",
+      "assumptions": [
+        "Specified arithmetic grammar, 10-number palette, targets 1..500, sampling frame 1..150."
+      ],
+      "method": "Compute exact reachability and compare against 200 size-matched random palettes.",
+      "negative_controls": "Size-matched random palettes; magnitude and structure matching absent.",
+      "uncertainty": "Sampling frame sensitivity reported; uncertainty intervals and justified historical null not established.",
+      "evidence_ceiling": "SYNTHETIC_MODEL_ONLY",
+      "reproduction_status": "INTERNAL_REGRESSION_ONLY"
+    }
+  }
+}
