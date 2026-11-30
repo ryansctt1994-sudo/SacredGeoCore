@@ -1,0 +1,71 @@
+{
+  "experiment_id": "DEMO.NUMERIC.SEARCHSPACE.001",
+  "version": "0.1",
+  "standing": "PREREGISTERED_DEMO",
+  "purpose": "Quantify how easily target numbers can be generated when a researcher has a palette of symbolic integers and modest arithmetic freedom.",
+  "scope": "Synthetic methodology demo only; not a historical, theological, or physical test of 369 or 432.",
+  "symbolic_palette": [
+    3,
+    6,
+    9,
+    13,
+    26,
+    40,
+    64,
+    72,
+    111,
+    144
+  ],
+  "target_range": [
+    1,
+    500
+  ],
+  "focal_targets": [
+    369,
+    432
+  ],
+  "grammar": {
+    "depth": 2,
+    "operations": [
+      "add",
+      "subtract",
+      "multiply",
+      "exact_fraction_divide"
+    ],
+    "max_absolute_intermediate": 1000,
+    "rule": "Depth 1 combines any two base values. Depth 2 combines any depth<=1 value with one base value. Fractions are retained exactly; reachability is scored only on positive integer targets."
+  },
+  "null_model": {
+    "trials": 200,
+    "seed": 20261130,
+    "palette_size": 10,
+    "sampling_frame": [
+      1,
+      150
+    ],
+    "sampling": "without replacement",
+    "statistic": [
+      "integer target coverage in 1..500",
+      "369 reachable",
+      "432 reachable",
+      "both focal targets reachable"
+    ]
+  },
+  "primary_outputs": [
+    "symbolic palette coverage count",
+    "symbolic palette coverage fraction",
+    "example expression for 369",
+    "example expression for 432",
+    "null mean/min/max coverage",
+    "null hit counts for 369 and 432",
+    "null both-hit count"
+  ],
+  "interpretation_rule": "A focal target being reachable is weak evidence when the admissible search grammar reaches a large fraction of possible targets or when matched random palettes often reach the same target.",
+  "does_not_establish": [
+    "that 369 or 432 are meaningless in every tradition",
+    "that no historical author intentionally used those numbers",
+    "that a particular physical hypothesis involving those numbers is false",
+    "that randomized palettes model any specific historical corpus",
+    "divine intent or absence of divine intent"
+  ]
+}
