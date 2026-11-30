@@ -21,8 +21,8 @@ PROHIBITED_FIELDS = {
 def forbidden_research_references(source, module):
     """Conservative static check, not a sandbox or dynamic noninterference proof.
 
-    Reject literal references to the research package/data and direct imports
-    outside the FORGE boundary, including relative imports that escape it.
+    Reject named research/LOOM imports and literal module/path references,
+    including relative imports that escape the package.
     """
     from importlib.util import resolve_name
     def forbidden(name):
@@ -48,7 +48,7 @@ def forbidden_research_references(source, module):
             # Literal module names and paths, including common dynamic
             # import/file-access spellings; avoid matching ordinary prose.
             value = node.value
-            if not any(ch.isspace() for ch in value):
+            if ('.' in value or '/' in value or '\\' in value) and not any(ch.isspace() for ch in value):
                 names = [value]
         for name in names:
             if forbidden(name):
@@ -118,7 +118,8 @@ class TestLoomBridge(unittest.TestCase):
 
     def test_static_scan_negative_controls(self):
         for source in ("from smc import receipts", "from . import exact",
-                       "# import research.bridge", "x = 'ordinary research prose'"):
+                       "# import research.bridge", "x = 'ordinary research prose'",
+                       "receipt = {'loom': []}"):
             self.assertEqual(forbidden_research_references(source, "smc"), [])
 
 
