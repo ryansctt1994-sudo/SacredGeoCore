@@ -83,6 +83,24 @@ failed records. Partial coverage may therefore exit 0. Exit code 1 means
 record-level problems or no matches. Exit code 2 means input or packet-level
 failure; diagnostic output is written to stderr rather than a JSON report.
 
+## Encoding boundary and known limitation
+
+Programmatic callers must supply the same plain JSON types accepted by the CLI:
+objects with string keys, arrays, strings, integers, booleans and null.
+Fractions, tuples, floats and custom Python objects are rejected before hashing.
+
+The legacy v0.1 receipt canonicalizer represents a rational as an ordinary
+string (e.g. Fraction(1,2) and "1/2" have identical canonical bytes). This is
+an encoding collision, not a SHA-256 collision. Intake checks the legacy wire
+representation only: DIGEST_MATCH does not establish typed semantic equality.
+The interpretation of a field still depends on its versioned object specification.
+No existing receipt digest is changed by this intake guard.
+
+A future version should introduce explicit typed invariant schemas and a new,
+domain-separated canonical encoding, with migration vectors and independent
+review. Do not compare such digests directly with v0.1 digests or silently
+reinterpret existing string values as rationals.
+
 ## Human acceptance gate
 
 Even all_target_digests_match=true cannot establish independence. A submitter
