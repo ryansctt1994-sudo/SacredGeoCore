@@ -31,6 +31,27 @@ def load_json(path):
                       parse_float=_nonexact, parse_constant=_nonexact)
 
 
+def _require_wire_json(value, path="$"):
+    """Only values actually representable by the strict v0.1 JSON wire format.
+
+    Do not silently coerce Fraction, tuple or arbitrary to_json() objects via
+    the legacy receipt canonicalizer. A wire string is still just a string.
+    """
+    if value is None or type(value) in (bool, int, str):
+        return
+    if type(value) is list:
+        for i, item in enumerate(value):
+            _require_wire_json(item, f"{path}[{i}]")
+        return
+    if type(value) is dict:
+        for key, item in value.items():
+            if type(key) is not str:
+                raise ValueError(f"non-string JSON key at {path}")
+            _require_wire_json(item, f"{path}.{key}")
+        return
+    raise ValueError(f"non-wire JSON value at {path}: {type(value).__name__}")
+
+
 def _text(value):
     return isinstance(value, str) and bool(value.strip())
 
@@ -80,6 +101,8 @@ def _validate_record(record):
 
 def inspect_packet(packet, manifest):
     """Return an intake report. Caller must supply a trusted target manifest."""
+    _require_wire_json(packet, "$packet")
+    _require_wire_json(manifest, "$manifest")
     targets = manifest["receipts"]
     if not targets or any(not _hex(v["invariants_digest"]) for v in targets.values()):
         raise ValueError("invalid target manifest")
