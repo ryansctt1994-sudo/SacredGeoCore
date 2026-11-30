@@ -56,6 +56,16 @@ class TestHistoricalResearchObjects(unittest.TestCase):
                     self.assertTrue(src.get("url", "").startswith("https://"))
                     self.assertTrue(src.get("supports"))
 
+    def test_corrected_source_locators(self):
+        obj = json.loads((HIST / "metatron_shaddai_314.json").read_text(encoding="utf-8"))
+        sources = {s["source_id"]: s for s in obj["source_claims"]}
+        self.assertIn("SEFARIA-RASHI-EXODUS-23-21-1", sources)
+        self.assertEqual(sources["SEFARIA-SANHEDRIN-38B-19-20"]["url"],
+                         "https://www.sefaria.org/Sanhedrin.38b.19-20")
+        obj = json.loads((HIST / "overlapping_circles_provenance.json").read_text(encoding="utf-8"))
+        jug = next(s for s in obj["sources"] if s["url"].endswith("/250734"))
+        self.assertEqual(jug["source_id"], "MET-19.102")
+
     def test_metatron_candidate_preserves_theological_boundary(self):
         path = HIST / "metatron_shaddai_314.json"
         obj = json.loads(path.read_text(encoding="utf-8"))
