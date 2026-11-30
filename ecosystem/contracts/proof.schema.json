@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "provenance": {
+      "$ref": "provenance.schema.json"
+    },
+    "system": {
+      "type": "string",
+      "minLength": 1
+    },
+    "logic": {
+      "type": "string",
+      "minLength": 1
+    },
+    "axioms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "result_kind": {
+      "enum": [
+        "DERIVATION",
+        "MODEL_SATISFACTION",
+        "COUNTERMODEL"
+      ]
+    },
+    "verification_status": {
+      "const": "UNVERIFIED"
+    },
+    "evidentiary": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "provenance",
+    "system",
+    "logic",
+    "axioms",
+    "statement",
+    "result_kind",
+    "verification_status",
+    "evidentiary"
+  ]
+}

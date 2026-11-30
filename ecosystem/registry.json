@@ -1,0 +1,80 @@
+{
+  "schema_version": "0.1.0",
+  "project": "SacredGeoCore",
+  "registry_id": "SGC.EXTERNAL.RESEARCH",
+  "governance": {
+    "policy": "pinned-adapter-only",
+    "default_status": "QUARANTINED",
+    "fail_closed": true,
+    "kernel_mutation": false,
+    "automatic_promotion": false,
+    "license_audit_required": true,
+    "provenance_required": true
+  },
+  "dependencies": [
+    {
+      "id": "LOG.GODEL.ATP",
+      "repo": "FormalTheology/GoedelGod",
+      "commit": "bf3263557e8def5a7e634a17fef626f92df2f3e0",
+      "register": "FORMAL_LOGIC",
+      "license": null,
+      "license_status": "AUDIT_REQUIRED",
+      "status": "QUARANTINED"
+    },
+    {
+      "id": "LOG.GODEL.LEAN",
+      "repo": "alozanoroble/godel-ontological-lean",
+      "commit": "39066c5bbca03226873eccb8e60dab56b58e5c47",
+      "register": "FORMAL_LOGIC",
+      "license": null,
+      "license_status": "AUDIT_REQUIRED",
+      "status": "QUARANTINED",
+      "toolchain": "leanprover/lean4:v4.34.0"
+    },
+    {
+      "id": "LOOM.ONTOLOGY.DEITYDB",
+      "repo": "jebboone/deitydb",
+      "commit": "12b2a8802c00fe7000883b80ae1768ecaf4dcbbc",
+      "register": "HISTORICAL_TAXONOMY",
+      "license": null,
+      "license_status": "DATA_AUDIT_REQUIRED",
+      "status": "QUARANTINED"
+    },
+    {
+      "id": "GEC.NLP.INDEX",
+      "repo": "BibleNLP/awesome-bible-nlp",
+      "commit": "e14997e80c37a38420eeaa04ce48914a647299a6",
+      "register": "RESOURCE_DISCOVERY",
+      "license": "MIT",
+      "license_status": "AUDIT_REQUIRED",
+      "status": "QUARANTINED"
+    },
+    {
+      "id": "GEC.CORPUS.MACULA.HEBREW",
+      "repo": "Clear-Bible/macula-hebrew",
+      "commit": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+      "register": "PHILOLOGICAL_DATA",
+      "license": null,
+      "license_status": "AUDIT_REQUIRED",
+      "status": "QUARANTINED"
+    },
+    {
+      "id": "GEC.CORPUS.MACULA.GREEK",
+      "repo": "Clear-Bible/macula-greek",
+      "commit": "8423afe47b9e8f24b7772e808af45c7159a6fe7e",
+      "register": "PHILOLOGICAL_DATA",
+      "license": null,
+      "license_status": "AUDIT_REQUIRED",
+      "status": "QUARANTINED"
+    },
+    {
+      "id": "SGC.TESSELLATION.HANKIN",
+      "repo": "evoluteur/islamic-patterns",
+      "commit": "6b3815b6757c0ec0f286741a16c4bb22f169078d",
+      "register": "GEOMETRIC_CONSTRUCTION",
+      "license": "MIT",
+      "license_status": "AUDIT_REQUIRED",
+      "status": "QUARANTINED"
+    }
+  ]
+}
