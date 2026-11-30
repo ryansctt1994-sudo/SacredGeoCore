@@ -1,0 +1,30 @@
+{
+  "claim_type": "STATISTICAL",
+  "does_not_establish": [
+    "that myths are historically accurate records",
+    "that a specific myth preserves a real catastrophe",
+    "that salience probabilities in real cultures match this model",
+    "that motif persistence proves common historical origin",
+    "that symbolic similarity proves transmission"
+  ],
+  "experiment_id": "BRIDGE.MYTHIC_COMPRESSION.001",
+  "generations": 30,
+  "interpretation_rule": "Persistent motifs may coexist with substantial loss, invention, and ambiguity in the rest of a transmitted narrative.",
+  "neutral": {
+    "jaccard": 0.23241122380421975,
+    "overall_recall": 0.2935625,
+    "precision": 0.523444055567556,
+    "salient_recall": 0.301
+  },
+  "original_active_count": 32,
+  "original_salient_active_count": 8,
+  "salience_selected": {
+    "jaccard": 0.2753890051770719,
+    "overall_recall": 0.3520625,
+    "precision": 0.5566864421832426,
+    "salient_recall": 0.69125
+  },
+  "salient_recall_gain": 0.39025000000000004,
+  "scope": "Synthetic communication model only. It does not establish that any real myth encodes a historical event.",
+  "trials": 500
+}
