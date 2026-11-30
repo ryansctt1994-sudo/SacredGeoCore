@@ -9,6 +9,7 @@ The protocol is frozen in data/prereg_numeric_symbolism_demo.json.
 from __future__ import annotations
 
 from fractions import Fraction
+from functools import lru_cache
 import json
 from pathlib import Path
 import random
@@ -52,6 +53,7 @@ def reachable(palette: list[int], max_target: int = 500, max_abs: int = 1000) ->
     }
 
 
+@lru_cache(maxsize=1)
 def run() -> dict:
     spec = json.loads(PREREG.read_text(encoding="utf-8"))
     palette = spec["symbolic_palette"]
