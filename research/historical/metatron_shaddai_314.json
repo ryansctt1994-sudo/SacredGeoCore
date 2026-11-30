@@ -1,0 +1,41 @@
+{
+  "object_id": "HIST.METATRON.SHADDAI.314.001",
+  "version": "0.1",
+  "claim_type": "HISTORICAL",
+  "standing": "SOURCE_BEARING_CANDIDATE",
+  "claim": "Rashi on Exodus 23:21 explicitly associates Metatron (מטטרון) with Shaddai (שדי) by gematria; the surrounding rabbinic discussion simultaneously limits the angel's status and rejects worship.",
+  "source_claims": [
+    {
+      "source_id": "SEFARIA-RASHI-EXODUS-23-21-3",
+      "locator": "Rashi on Exodus 23:21:3",
+      "url": "https://www.sefaria.org/Rashi_on_Exodus.23.21.1",
+      "supports": "Rashi explicitly states that Metatron has the numerical value of Shaddai and presents the shared-name association."
+    },
+    {
+      "source_id": "SEFARIA-SANHEDRIN-38B-21",
+      "locator": "Sanhedrin 38b",
+      "url": "https://www.sefaria.org/Sanhedrin.38b.21",
+      "supports": "The Talmudic discussion says Metatron's name is like the name of his Master, invokes Exodus 23:20-21, rejects worship, and denies replacement of divine presence."
+    }
+  ],
+  "computational_dependency": "GEC.HEBREW.SYSTEMS",
+  "exact_spelling_under_test": {
+    "metatron": "מטטרון",
+    "shaddai": "שדי",
+    "metatron_variant": "מיטטרון"
+  },
+  "evidence_scope": [
+    "historical attestation of the gematria in Rashi",
+    "historical context in which exalted representation is explicitly bounded",
+    "a reproducible computation can test the stated spelling under named gematria systems"
+  ],
+  "does_not_establish": [
+    "ontological identity between Metatron and God",
+    "divine intent inferred from arithmetic alone",
+    "that the equality holds under every gematria system",
+    "that every spelling of Metatron has value 314",
+    "the earliest origin date of the numerical association",
+    "a physical mechanism"
+  ],
+  "status": "OPEN_RESEARCH_OBJECT"
+}
