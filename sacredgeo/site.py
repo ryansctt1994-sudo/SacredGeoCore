@@ -9,12 +9,36 @@ measurement uncertainty must remain explicit in the data record.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import asin, atan2, cos, degrees, radians, sin, sqrt
+from math import asin, atan2, cos, degrees, isfinite, radians, sin, sqrt
 from typing import Optional
 
 EARTH_MEAN_RADIUS_KM = 6371.0088
 
 EVIDENCE_GRADES = {"A", "B", "C", "D", "UNVERIFIED"}
+
+def _finite_number(value, name):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value):
+        raise ValueError(f"{name} must be a finite real number")
+
+
+def _coordinates(lat, lon):
+    _finite_number(lat, "latitude")
+    _finite_number(lon, "longitude")
+    if not -90 <= lat <= 90:
+        raise ValueError("latitude must be in [-90, 90]")
+    if not -180 <= lon <= 180:
+        raise ValueError("longitude must be in [-180, 180]")
+    # Canonicalize exact geographic aliases without rounding nearby points.
+    return lat, 0.0 if abs(lat) == 90 else (-180.0 if lon == 180 else lon)
+
+
+def _longitude_delta(lon1, lon2):
+    delta = lon2 - lon1
+    if delta > 180:
+        delta -= 360
+    elif delta < -180:
+        delta += 360
+    return delta
 
 
 @dataclass(frozen=True)
@@ -39,10 +63,8 @@ class SiteRecord:
             raise ValueError("site_id must be non-empty")
         if not self.name.strip():
             raise ValueError("name must be non-empty")
-        if not (-90.0 <= self.latitude_deg <= 90.0):
-            raise ValueError("latitude_deg must be in [-90, 90]")
-        if not (-180.0 <= self.longitude_deg <= 180.0):
-            raise ValueError("longitude_deg must be in [-180, 180]")
+        _coordinates(self.latitude_deg, self.longitude_deg)
+        _finite_number(self.coordinate_uncertainty_m, "coordinate_uncertainty_m")
         if self.coordinate_uncertainty_m < 0:
             raise ValueError("coordinate_uncertainty_m must be >= 0")
         if not self.site_type.strip():
@@ -68,18 +90,14 @@ def great_circle_km(
     radius_km: float = EARTH_MEAN_RADIUS_KM,
 ) -> float:
     """Haversine great-circle distance on a spherical Earth model."""
+    _finite_number(radius_km, "radius_km")
     if radius_km <= 0:
         raise ValueError("radius_km must be > 0")
-    for lat in (lat1_deg, lat2_deg):
-        if not (-90.0 <= lat <= 90.0):
-            raise ValueError("latitude must be in [-90, 90]")
-    for lon in (lon1_deg, lon2_deg):
-        if not (-180.0 <= lon <= 180.0):
-            raise ValueError("longitude must be in [-180, 180]")
-
-    lat1, lon1, lat2, lon2 = map(radians, (lat1_deg, lon1_deg, lat2_deg, lon2_deg))
-    dlat = lat2 - lat1
-    dlon = lon2 - lon1
+    lat1_deg, lon1_deg = _coordinates(lat1_deg, lon1_deg)
+    lat2_deg, lon2_deg = _coordinates(lat2_deg, lon2_deg)
+    lat1, lat2 = map(radians, (lat1_deg, lat2_deg))
+    dlat = radians(lat2_deg - lat1_deg)
+    dlon = radians(_longitude_delta(lon1_deg, lon2_deg))
     a = sin(dlat / 2.0) ** 2 + cos(lat1) * cos(lat2) * sin(dlon / 2.0) ** 2
     a = min(1.0, max(0.0, a))
     return 2.0 * radius_km * asin(sqrt(a))
@@ -88,18 +106,24 @@ def great_circle_km(
 def initial_bearing_deg(
     lat1_deg: float, lon1_deg: float, lat2_deg: float, lon2_deg: float
 ) -> float:
-    """Initial great-circle bearing in degrees clockwise from true north."""
-    if (lat1_deg, lon1_deg) == (lat2_deg, lon2_deg):
-        raise ValueError("bearing is undefined for identical points")
-    for lat in (lat1_deg, lat2_deg):
-        if not (-90.0 <= lat <= 90.0):
-            raise ValueError("latitude must be in [-90, 90]")
-    for lon in (lon1_deg, lon2_deg):
-        if not (-180.0 <= lon <= 180.0):
-            raise ValueError("longitude must be in [-180, 180]")
+    """Initial great-circle bearing clockwise from true north.
 
-    lat1, lon1, lat2, lon2 = map(radians, (lat1_deg, lon1_deg, lat2_deg, lon2_deg))
-    dlon = lon2 - lon1
+    Reject coincident and antipodal points, and a polar origin (no unique
+    local true-north reference). No tolerance-based merging of nearby points.
+    """
+    lat1_deg, lon1_deg = _coordinates(lat1_deg, lon1_deg)
+    lat2_deg, lon2_deg = _coordinates(lat2_deg, lon2_deg)
+    delta = _longitude_delta(lon1_deg, lon2_deg)
+    if lat1_deg == lat2_deg and delta == 0:
+        raise ValueError("bearing is undefined for identical points")
+    if lat1_deg == -lat2_deg and (abs(delta) == 180 or abs(lat1_deg) == 90):
+        raise ValueError("bearing is undefined for antipodal points")
+    if abs(lat1_deg) == 90:
+        raise ValueError("bearing is undefined at a polar origin")
+    if abs(lat2_deg) == 90:
+        return 0.0 if lat2_deg > 0 else 180.0
+    lat1, lat2 = map(radians, (lat1_deg, lat2_deg))
+    dlon = radians(delta)
     y = sin(dlon) * cos(lat2)
     x = cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) * cos(dlon)
     return (degrees(atan2(y, x)) + 360.0) % 360.0
@@ -107,4 +131,6 @@ def initial_bearing_deg(
 
 def angular_difference_deg(a_deg: float, b_deg: float) -> float:
     """Smallest unsigned separation between two azimuths, in [0, 180]."""
+    _finite_number(a_deg, "azimuth")
+    _finite_number(b_deg, "azimuth")
     return abs((a_deg - b_deg + 180.0) % 360.0 - 180.0)
