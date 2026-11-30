@@ -64,9 +64,14 @@ def _metrics(final: set[int], original: set[int], salient: set[int]) -> dict[str
     }
 
 
+def _canon_float(value: float) -> float:
+    """Canonical research-metric precision for cross-runtime snapshots."""
+    return round(value, 12)
+
+
 def _mean(rows: list[dict[str, float]]) -> dict[str, float]:
     keys = rows[0]
-    return {k: sum(row[k] for row in rows) / len(rows) for k in keys}
+    return {k: _canon_float(sum(row[k] for row in rows) / len(rows)) for k in keys}
 
 
 def run() -> dict:
@@ -103,7 +108,9 @@ def run() -> dict:
         "generations": t["generations"],
         "neutral": out["neutral"],
         "salience_selected": out["salience_selected"],
-        "salient_recall_gain": out["salience_selected"]["salient_recall"] - out["neutral"]["salient_recall"],
+        "salient_recall_gain": _canon_float(
+            out["salience_selected"]["salient_recall"] - out["neutral"]["salient_recall"]
+        ),
         "interpretation_rule": spec["interpretation_rule"],
         "does_not_establish": spec["does_not_establish"],
     }
