@@ -1,14 +1,72 @@
-# SacredGeoCore — Sacred Mathematics Core Reference Kernel v0.1
+# SacredGeoCore
+
+**Exact mathematics, exceptional symmetry and evidence-governed research.**
+
+Current baseline: Sacred Mathematics Core reference kernel v0.1.
 
 > **Construct first. Verify second. Interpret third.**
 > *Meaning may motivate inquiry. It cannot manufacture evidence.*
 
-This is a computational research kernel with evidence governance built in. It covers exact
-geometry, gematria, and exceptional algebra. Every object is built in **exact arithmetic**
-(no floats outside rendering), checked by deterministic tests, and recorded as a
-**byte-reproducible SHA-256 receipt**. It is then re-derived by a **separate witness
-implementation that shares no code** with the kernel. A typed **Claim Firewall** stops
-symbolic correspondence from being promoted into proof.
+SacredGeoCore is the exact-mathematics and computational verification component of a
+proposed CMA mathematical assurance ecosystem. Its committed reference kernel covers
+geometry, gematria and exceptional algebra. Mathematical constructions and canonical
+receipt invariants use exact arithmetic and deterministic checks. A separate
+implementation-diverse witness re-derives the nine committed objects. The typed
+**Claim Firewall** separates mathematical evidence, empirical investigation and
+interpretive research.
+
+The broader program explores exceptional symmetry, sacred geography, computational
+theology, symbolic research and AI-assisted discovery. These are research directions,
+not assertions that physical or metaphysical claims have been demonstrated.
+
+## Development status — 2026-11-30
+
+**Main is the v0.1 reference baseline.** Development results below belong to the
+linked branches and pull requests; they are not merged kernel capabilities.
+
+| Workstream | Development status |
+|---|---|
+| [PR #4 — formal verification and witness hardening](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/4) | Draft; review and integration pending |
+| [PR #5 — LOOM research bridge](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/5) | Draft; exact aggregation correction integrated; post-merge sweep and kernel CI passed at bcc272a; newer metadata gate pending CI |
+| [PR #6 — sacred geography](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/6) | Draft; degenerate-bearing and input-validation regressions passed |
+| [PR #8 — R2 intake](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/8) | Draft; strict JSON wire validation passed; not independent reproduction |
+| [PR #9 — Albert algebra](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/9) | Draft; branch CI passed; 27 coordinates, 98,658 polarized Jordan cases, exact derivation nullity 52 |
+| [PR #10 — external research ecosystem](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/10) | Draft; research registry and interoperability work |
+| [PR #11 — exact rational aggregation](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/11) | Merged into the LOOM development branch, not main |
+
+The Albert derivation dimension agrees with that of the compact Lie algebra f4;
+dimension alone does not identify Lie brackets or establish isomorphism.
+
+### Adversarial audit and correction
+
+The November 30 audit found two failures of twelve-decimal rounding in 11,200
+field cases, despite passing CI at the original experiment parameters. The
+exact-rational correction preserves both negative controls. The full sweep
+passed on CPython 3.11, 3.12 and 3.13 (33,600 field/runtime comparisons) and
+again on the integrated LOOM branch at bcc272a.
+
+- [Completed integrated sweep](https://github.com/ryansctt1994-sudo/SacredGeoCore/actions/runs/46526088087)
+- [Completed integrated kernel CI](https://github.com/ryansctt1994-sudo/SacredGeoCore/actions/runs/46526088136)
+- [Original adversarial evidence](https://github.com/ryansctt1994-sudo/SacredGeoCore/tree/grok/sweep-2026-11-30)
+- [Audit issues #12–#23](https://github.com/ryansctt1994-sudo/SacredGeoCore/issues?q=is%3Aissue+%22%5BAudit%5D%22)
+
+The sweep establishes agreement within the tested grid, not universal runtime
+determinism. Versioned sampling, typed canonical encoding, transitive dependency
+isolation, historical provenance and statistical-control redesign remain open.
+The candidate research metadata contract in PR #5 covers eleven current records
+and requires explicit assumptions, method, negative controls, uncertainty,
+evidence ceiling and reproduction status. It does not certify their substantive
+truth or authorize promotion.
+
+### Research roadmap
+
+1. Review and consolidate the development branches without weakening the reference baseline.
+2. Complete independent R2 reproduction and machine-checked mathematical correspondence.
+3. Harden claim metadata, deterministic sampling, typed encoding and isolation.
+4. Expand Albert algebra toward explicit F4 structure, triality, the Cayley plane and the magic square.
+5. Extend controlled empirical, formal-theological and dynamical research through scoped adapters.
+
+## Run the committed reference kernel
 
 ```
 python -m smc build       # build all receipts + renders
@@ -39,20 +97,21 @@ independent reproduction.
 
 Two results worth noticing:
 
-* **Gematria coincidences in the demo corpus are *below* chance.** The corpus has 10
+* **The observed gematria collision count is below the null mean.** The corpus has 10
   equal-value pairs under the standard system, against 13.1 expected under a letter-shuffle
-  null (p ≈ 0.84). Yet 200 two-word phrases from the same 89 words "hit" 26 across the six
+  null (p ≈ 0.84); this does not establish an unusually low collision rate. Yet 200 two-word phrases from the same 89 words "hit" 26 across the six
   systems. That is the look-elsewhere effect, now measured.
-* **The Hurwitz ladder falls out exactly.** Each step loses one property (commutativity,
-  then associativity, then alternativity and the norm). The derivation algebra of O has
+* **The Cayley–Dickson property ladder is checked exactly.** The quaternion step loses
+  commutativity, the octonion step loses associativity, and the sedenion step loses
+  alternativity and norm multiplicativity. The derivation algebra of O has
   dimension 14, computed as the exact nullity of a 512×64 linear system over Q.
 
 <p align="center"><img src="renders/pentagram.svg" width="360"> <img src="renders/vesica.svg" width="420"></p>
 
-## Status — honest
+## Reference baseline assurance
 
 ```
-ARCHITECTURE              STRONG
+ARCHITECTURE              EVIDENCE-GOVERNED REFERENCE DESIGN
 IMPLEMENTATION            PARTIAL (reference kernel v0.1)
 FORMAL VERIFICATION       NOT ESTABLISHED (no machine-checked proofs)
 REPRODUCTION              R1: 9/9 implementation-diverse internal witness
@@ -88,8 +147,25 @@ docs/             ARCHITECTURE · RECEIPTS (spec) · CLAIM_FIREWALL · KERNEL_v0
 ## Contributing a real reproduction (R2)
 
 The most valuable contribution right now is an **independent witness**: written by someone
-else, in any language, from `docs/RECEIPTS.md` and `docs/KERNEL_v0.1.md` alone. If its
-invariant digests match the ones in `receipts/MANIFEST.json`, that is the first R2 result.
+else, in any language, from `docs/RECEIPTS.md` and `docs/KERNEL_v0.1.md` alone. Compare its
+invariant digests with `receipts/MANIFEST.json` only under the documented
+[R2 protocol](docs/R2_REPRODUCTION_PROTOCOL.md). A matching digest is necessary
+for agreement but is not proof of independence. Review the implementation,
+provenance, execution and precomparison record before accepting an R2 result.
+
+## Governing doctrine
+
+```text
+INSPIRATION       != EVIDENCE
+DISCOVERY         != PROOF
+CONSISTENCY       != TRUTH
+FORMAL MODEL      != RUNTIME CONFORMANCE
+INTERNAL WITNESS  != INDEPENDENT REPRODUCTION
+CRYPTOGRAPHIC HASH != TRUTH
+VERIFICATION      != AUTHORITY
+```
+
+Intelligence proposes. Mathematics establishes. Evidence substantiates. Governance authorizes.
 
 > Seek the pattern. Prove what can be proved. Test what touches reality.
 > Interpret without confusing meaning for evidence. Leave the transcendent open.
