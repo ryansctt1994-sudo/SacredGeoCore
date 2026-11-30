@@ -18,7 +18,7 @@ SNAPSHOT = ROOT / "research" / "results" / "mythic_compression_v0.1.json"
 CHANNELS = ("neutral", "salience_selected")
 
 
-def _rows(selected: bool, seed: int):
+def _rows(selected: bool, seed: int, trials=None):
     spec = json.loads(m.PREREG.read_text(encoding="utf-8"))
     original, salient = m._event(spec)
     t = spec["transmission"]
@@ -26,7 +26,7 @@ def _rows(selected: bool, seed: int):
     return [m._metrics(m._transmit(original, salient, feature_count=spec["event_model"]["feature_count"],
                                    generations=t["generations"], rng=rng, selected=selected),
                        original, salient)
-            for _ in range(t["trials"])]
+            for _ in range(t["trials"] if trials is None else trials)]
 
 
 class TestMythicNumericInvariant(unittest.TestCase):
@@ -63,6 +63,22 @@ class TestMythicNumericInvariant(unittest.TestCase):
         base = m._mean(self.rows)
         self.assertEqual(m._mean(rev), base)
         self.assertEqual(m._mean(shuf), base)
+
+    def test_seed_113_counterexample_exact_reduction(self):
+        rows = _rows(True, 113, 200)
+        base = m._mean(rows)
+        self.assertEqual(base, m._mean(list(reversed(rows))))
+        for key in base:
+            self.assertIsInstance(base[key], Fraction)
+            self.assertEqual(base[key], sum((r[key] for r in rows), Fraction(0))/200)
+        # The old pipeline must still exhibit the recorded counterexample.
+        floats = [float(r["precision"]) for r in rows]
+        naive = 0.0
+        for x in floats:
+            naive += x
+        import math
+        self.assertEqual(round(naive/200, 12), 0.551474887488)
+        self.assertEqual(round(math.fsum(floats)/200, 12), 0.551474887489)
 
     def test_negative_control_float_reduction_is_order_sensitive(self):
         # The hazard is real: plain left-to-right float addition of the same
