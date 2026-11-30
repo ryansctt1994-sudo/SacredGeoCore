@@ -56,7 +56,7 @@
   "implementation": {
     "name": "smc-primary",
     "runtime": "CPython>=3.11, stdlib only",
-    "source_digest": "3ee027bee17903b31afebd03ac41056fb750d326a4b9f21c6feffbac6da1de78",
+    "source_digest": "64d4dafc82b2c7e37f84a8efa8939261a0dcb4dd426bc98fafbac5daddfe1302",
     "version": "0.1.0"
   },
   "invariants": {
@@ -156,7 +156,7 @@
     "DEMO-CORPUS/0 has no textual provenance; no historical or textual claim follows."
   ],
   "object_id": "GEC.STATS.DEMO",
-  "receipt_digest": "7229ac0c0ec4e701a4b30ed52aaeeacec6fe32687cb485025125be268c27d21c",
+  "receipt_digest": "2e8486412804ebbefafe48f9f9fcf4a04afc8cfdc75ecf8cdd87a78939f71a39",
   "receipt_version": "smc-receipt/0.1",
   "spec": {
     "preregistration": {

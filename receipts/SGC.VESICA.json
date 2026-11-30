@@ -56,7 +56,7 @@
   "implementation": {
     "name": "smc-primary",
     "runtime": "CPython>=3.11, stdlib only",
-    "source_digest": "3ee027bee17903b31afebd03ac41056fb750d326a4b9f21c6feffbac6da1de78",
+    "source_digest": "64d4dafc82b2c7e37f84a8efa8939261a0dcb4dd426bc98fafbac5daddfe1302",
     "version": "0.1.0"
   },
   "invariants": {
@@ -79,7 +79,7 @@
     "lens area (unit radius) = 2*pi/3 - sqrt3/2: transcendental, recorded as a formula only, NOT certified by this kernel and excluded from invariants"
   ],
   "object_id": "SGC.VESICA",
-  "receipt_digest": "e3236888a46e4993a2b45abdda2e8295f23ebde33dd582d62f33c999a2dd2603",
+  "receipt_digest": "09df22a43745bae1d03da1b6c22b63442b11bc65d24445f445fde7cfc672d42b",
   "receipt_version": "smc-receipt/0.1",
   "spec": {
     "C1": [

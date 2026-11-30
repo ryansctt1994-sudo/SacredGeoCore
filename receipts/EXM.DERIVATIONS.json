@@ -62,7 +62,7 @@
   "implementation": {
     "name": "smc-primary",
     "runtime": "CPython>=3.11, stdlib only",
-    "source_digest": "3ee027bee17903b31afebd03ac41056fb750d326a4b9f21c6feffbac6da1de78",
+    "source_digest": "64d4dafc82b2c7e37f84a8efa8939261a0dcb4dd426bc98fafbac5daddfe1302",
     "version": "0.1.0"
   },
   "invariants": {
@@ -77,7 +77,7 @@
   "loom": [],
   "notes": [],
   "object_id": "EXM.DERIVATIONS",
-  "receipt_digest": "b9a016fffbb211b6aa5b3e1813b620150fcdad1a8125d743eb5f2493a7825365",
+  "receipt_digest": "a563ed35d352ea1983d69d0af572add9c24b247373e5a4a2482bb3416382bca7",
   "receipt_version": "smc-receipt/0.1",
   "spec": {
     "method": "solve D(e_i e_j) = D(e_i) e_j + e_i D(e_j) for all i,j; nullity of exact system"

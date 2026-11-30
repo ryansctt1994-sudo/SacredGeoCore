@@ -123,7 +123,7 @@
   "implementation": {
     "name": "smc-primary",
     "runtime": "CPython>=3.11, stdlib only",
-    "source_digest": "3ee027bee17903b31afebd03ac41056fb750d326a4b9f21c6feffbac6da1de78",
+    "source_digest": "64d4dafc82b2c7e37f84a8efa8939261a0dcb4dd426bc98fafbac5daddfe1302",
     "version": "0.1.0"
   },
   "invariants": {
@@ -318,7 +318,7 @@
   "loom": [],
   "notes": [],
   "object_id": "FW.SELFTEST",
-  "receipt_digest": "4bb90d1457de6adc92c6d76b2639e372cedc6321f5f0149533acea018505566b",
+  "receipt_digest": "6b15dbb6796afdcb16a23770a6a071863f9ec0ff273dc4095b51276235bcd528",
   "receipt_version": "smc-receipt/0.1",
   "spec": {
     "case_graph": "data/firewall_cases.json",

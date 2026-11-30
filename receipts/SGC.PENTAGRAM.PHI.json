@@ -95,7 +95,7 @@
   "implementation": {
     "name": "smc-primary",
     "runtime": "CPython>=3.11, stdlib only",
-    "source_digest": "3ee027bee17903b31afebd03ac41056fb750d326a4b9f21c6feffbac6da1de78",
+    "source_digest": "64d4dafc82b2c7e37f84a8efa8939261a0dcb4dd426bc98fafbac5daddfe1302",
     "version": "0.1.0"
   },
   "invariants": {
@@ -131,7 +131,7 @@
   ],
   "notes": [],
   "object_id": "SGC.PENTAGRAM.PHI",
-  "receipt_digest": "c73bd59791bc50b5d2e4aa35553fae4db9562bb792c085b08e8ca753bc28f7e7",
+  "receipt_digest": "e592c5f22a518ba926ac173fc0f4732317bcb557aeeffe64ff8e03a99b2e6b92",
   "receipt_version": "smc-receipt/0.1",
   "spec": {
     "circumradius": 1,

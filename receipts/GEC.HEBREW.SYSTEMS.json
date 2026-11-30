@@ -130,7 +130,7 @@
   "implementation": {
     "name": "smc-primary",
     "runtime": "CPython>=3.11, stdlib only",
-    "source_digest": "3ee027bee17903b31afebd03ac41056fb750d326a4b9f21c6feffbac6da1de78",
+    "source_digest": "64d4dafc82b2c7e37f84a8efa8939261a0dcb4dd426bc98fafbac5daddfe1302",
     "version": "0.1.0"
   },
   "invariants": {
@@ -392,7 +392,7 @@
   ],
   "notes": [],
   "object_id": "GEC.HEBREW.SYSTEMS",
-  "receipt_digest": "754dedbd50be3f19cdcf2297ca9968360c47406048b0cab847dff918f962f1c9",
+  "receipt_digest": "6f99a4fbe1043fa8da1a9c6273c1a8e3e12c23f7fd8bdf9aa7d1b09f7d33b200",
   "receipt_version": "smc-receipt/0.1",
   "spec": {
     "normalization": "HEB-NFKD-CONSONANTAL/1",
