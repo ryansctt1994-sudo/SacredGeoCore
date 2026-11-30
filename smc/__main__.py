@@ -4,6 +4,7 @@
     python -m smc verify      rebuild and require byte-identical committed receipts
     python -m smc reproduce   run the isolated witness and write receipts/REPRODUCTION.json
     python -m smc formal      write formal/MANIFEST.json (Lean theorem index bound to source hashes)
+    python -m smc formal-audit AXIOMS.txt   compare Lean `#print axioms` output with the record
     python -m smc status      print governance status
 """
 from __future__ import annotations
@@ -99,6 +100,15 @@ def cmd_formal() -> int:
     return 0
 
 
+def cmd_formal_audit(path: str) -> int:
+    from .formal import check_audit
+    problems = check_audit(Path(path).read_text(encoding="utf-8"))
+    for p in problems:
+        print("  AXIOM DRIFT:", p)
+    print("formal audit:", "OK - every theorem's axioms match the record" if not problems else f"{len(problems)} problem(s)")
+    return 1 if problems else 0
+
+
 def cmd_status() -> int:
     for k, v in STATUS.items():
         print(f"  {k:26} {v}")
@@ -108,6 +118,8 @@ def cmd_status() -> int:
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     cmds = {"build": cmd_build, "verify": cmd_verify, "reproduce": cmd_reproduce, "status": cmd_status, "formal": cmd_formal}
+    if argv[:1] == ["formal-audit"] and len(argv) == 2:
+        return cmd_formal_audit(argv[1])
     if not argv or argv[0] not in cmds:
         print(__doc__)
         return 2

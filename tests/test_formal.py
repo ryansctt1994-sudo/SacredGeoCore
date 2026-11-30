@@ -19,6 +19,16 @@ class TestFormalChannel(unittest.TestCase):
             self.assertRegex(src, rf"\btheorem {re.escape(short)}\b", t["theorem"])
             self.assertIn(f"#print axioms {t['theorem']}", audit)
 
+    def test_audit_parser_detects_drift(self):
+        from smc.formal import check_audit
+        ok = "\n".join(f"'{t['theorem']}' " + (f"depends on axioms: [{', '.join(t['axioms'])}]" if t["axioms"]
+                        else "does not depend on any axioms") for t in THEOREMS)
+        self.assertEqual(check_audit(ok), [])
+        drifted = ok.replace("'SMC.ZPhi.phi_sq' does not depend on any axioms",
+                             "'SMC.ZPhi.phi_sq' depends on axioms: [Classical.choice]")
+        self.assertEqual(len(check_audit(drifted)), 1)
+        self.assertTrue(check_audit(ok + "\n'SMC.ZPhi.phi_unit' depends on axioms: [sorryAx]"))
+
     def test_no_sorry(self):
         for p in (LEAN / "SMCProofs").glob("*.lean"):
             self.assertIsNone(re.search(r"\bsorry\b", p.read_text(encoding="utf-8")), p.name)

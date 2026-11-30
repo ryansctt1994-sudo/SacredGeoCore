@@ -1,6 +1,6 @@
 {
   "channel": "formal_proof",
-  "checked_by": "GitHub Actions job `lean` (lake build + axiom audit: no sorryAx)",
+  "checked_by": "GitHub Actions job `lean`: lake build, then `#print axioms` must match each theorem's recorded axiom set exactly (and never include sorryAx)",
   "local_status": "NOT CHECKED LOCALLY: no Lean toolchain in the authoring environment",
   "prover": "Lean 4 (core only, no Mathlib)",
   "relation_to_receipts": "parallel evidence; receipts are not modified by this channel",
@@ -15,30 +15,38 @@
   },
   "theorems": [
     {
+      "axioms": [],
       "bears_on": "SGC.PENTAGRAM.PHI",
       "covers": "the defining identity of φ in the exact model",
       "statement": "φ² = φ + 1 in ℤ[φ]",
       "theorem": "SMC.ZPhi.phi_sq"
     },
     {
+      "axioms": [],
       "bears_on": "SGC.PENTAGRAM.PHI",
       "covers": "1/φ = φ − 1",
       "statement": "φ(φ − 1) = 1",
       "theorem": "SMC.ZPhi.phi_unit"
     },
     {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
       "bears_on": "SGC.PENTAGRAM.PHI",
       "covers": "Fibonacci coordinates of all powers of φ (by induction)",
       "statement": "∀ n, φⁿ⁺¹ = Fₙ + Fₙ₊₁φ",
       "theorem": "SMC.ZPhi.phi_pow"
     },
     {
+      "axioms": [],
       "bears_on": "SGC.PENTAGRAM.PHI",
       "covers": "2cos72° input value satisfies its minimal polynomial",
       "statement": "(φ−1)² + (φ−1) − 1 = 0",
       "theorem": "SMC.ZPhi.twoCos72_minpoly"
     },
     {
+      "axioms": [],
       "bears_on": "SGC.PENTAGRAM.PHI",
       "covers": "the golden ratio of the pentagon, squared, from the chord-law values",
       "not_covered": "the trigonometric values themselves; passing from squares to positive lengths",
@@ -46,6 +54,11 @@
       "theorem": "SMC.ZPhi.diag2_eq_phi_sq_side2"
     },
     {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "bears_on": "SGC.PLATONIC",
       "covers": "the arithmetic classification, for all natural p, q",
       "not_covered": "equivalence of the angle condition with the inequality; existence of each solid",
@@ -53,6 +66,7 @@
       "theorem": "SMC.classification"
     },
     {
+      "axioms": [],
       "bears_on": "SGC.PLATONIC",
       "covers": "count",
       "statement": "the list has 5 distinct entries",

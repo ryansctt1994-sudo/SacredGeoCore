@@ -38,7 +38,7 @@
   "implementation": {
     "name": "smc-primary",
     "runtime": "CPython>=3.11, stdlib only",
-    "source_digest": "64d4dafc82b2c7e37f84a8efa8939261a0dcb4dd426bc98fafbac5daddfe1302",
+    "source_digest": "efad5e0f18e545b5fb34144611db48469d5ecaea68441147eef9fc55cd156a86",
     "version": "0.1.0"
   },
   "invariants": {
@@ -52,7 +52,7 @@
     "no implementation-diverse witness exists for this object yet"
   ],
   "object_id": "EXM.DERIVATIONS.SEDENION",
-  "receipt_digest": "5bfe2e211bf79ae5df4b32368f6f401c5f14ba54d665efe6faf7ff193aee3e05",
+  "receipt_digest": "b362aedc1e325231629e63747247375d4da149dbe1b65be6d2d700130a7218ac",
   "receipt_version": "smc-receipt/0.1",
   "spec": {
     "method": "solve D(e_i e_j) = D(e_i) e_j + e_i D(e_j) for all i,j; nullity of exact system"

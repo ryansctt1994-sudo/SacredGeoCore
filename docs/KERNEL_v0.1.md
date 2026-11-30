@@ -143,6 +143,7 @@ the regenerated `receipts/REPRODUCTION.json` to be byte-for-byte identical to th
 ## Not done (next candidates)
 
 * **R2 reproduction**: someone outside this project implements against `docs/RECEIPTS.md`
-* Lean 4 artifacts for the pentagon ratio and the Platonic classification
+* ~~Lean 4 artifacts for the pentagon ratio and the Platonic classification~~ done in core Lean
+  (see README, `formal/MANIFEST.json`); next: the same statements over ℝ, which needs Mathlib
 * a provenance-bearing corpus (an edition, a manuscript id) to replace DEMO-CORPUS/0
 * Penrose tilings (exact in Q(√5)), H₃(O) / Albert algebra, Spin(8) triality

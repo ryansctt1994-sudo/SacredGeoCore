@@ -57,7 +57,8 @@ Two results worth noticing:
 ```
 ARCHITECTURE              STRONG
 IMPLEMENTATION            PARTIAL (reference kernel v0.1)
-FORMAL VERIFICATION       NOT ESTABLISHED (no machine-checked proofs)
+FORMAL VERIFICATION       PARTIAL: 7 Lean 4 theorems, CI-checked (φ identities, pentagon
+                          ratio, Schläfli classification); geometry over ℝ NOT formalized
 REPRODUCTION              R1: 9/9 internal witness, strengthened semantics + mutation-tested
                           R2 (independent party): NOT ESTABLISHED
 AUTHORITY                 O0      PRODUCTION  UNESTABLISHED      PROMOTION  HOLD
@@ -65,13 +66,35 @@ AUTHORITY                 O0      PRODUCTION  UNESTABLISHED      PROMOTION  HOLD
 
 "Exhaustive exact computation" means a finite check, over exact rationals and quadratic
 fields, that covers every case of a stated multilinear or algebraic identity. Its trusted
-base is this code and CPython. It is **not** a formal proof. External theorems (Euclid
+base is this code and CPython. It is **not** a formal proof. Formal proofs are a separate
+channel (`lean/`, indexed in `formal/MANIFEST.json`); see below. External theorems (Euclid
 XIII.8, Hurwitz 1898, Cartan 1914) are cited, not re-proved. LOOM notes (history,
 symbolism) are flagged non-evidentiary, and where a citation hasn't been verified here, it says so.
 
 The original per-object receipts are immutable build evidence. Witness coverage is recorded
 separately in `receipts/REPRODUCTION.json`; CI regenerates that report and requires it to
 match the committed file exactly.
+
+## Formal proofs (Lean 4) — a parallel evidence channel
+
+`lean/` holds Lean 4 proofs. They use core Lean only, with no Mathlib, and the CI job `lean`
+checks them on every push:
+
+| theorem | statement | axioms |
+|---|---|---|
+| `phi_sq` | φ² = φ + 1 in ℤ[φ] | none |
+| `phi_unit` | φ(φ − 1) = 1 | none |
+| `phi_pow` | ∀ n, φⁿ⁺¹ = Fₙ + Fₙ₊₁φ (induction) | propext, Quot.sound |
+| `twoCos72_minpoly` | 2cos72° = φ − 1 satisfies x² + x − 1 = 0 | none |
+| `diag2_eq_phi_sq_side2` | diagonal² = φ²·side² (chord-law values) | none |
+| `classification` | p, q ≥ 3 ∧ (p−2)(q−2) < 4 ⟺ {p,q} is one of the five | propext, Classical.choice, Quot.sound |
+| `exactly_five` | those five are distinct | none |
+
+CI fails if any theorem's axioms differ from the set recorded in `formal/MANIFEST.json`. That
+manifest is bound to the Lean sources by SHA-256, and it states what each theorem does **not**
+cover: the trigonometric values, the step from squares to lengths, and the geometric meaning of
+the angle condition. The receipts are untouched, so computation and proof remain separate
+evidence that agree, and neither replaces the other.
 
 ## Layout
 
