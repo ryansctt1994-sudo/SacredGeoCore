@@ -1,0 +1,7 @@
+palette coverage 381 369 True 432 True
+prereg frame {'frame': (1, 150), 'mean': 355.615, 'max': 433, 'p_cov_ge_obs': '42/201', 'h369': 105, 'h432': 120, 'both': 68}
+alt frame {'frame': (1, 100), 'mean': 332.94, 'max': 426, 'p_cov_ge_obs': '21/201', 'h369': 81, 'h432': 141, 'both': 63}
+alt frame {'frame': (1, 200), 'mean': 381.955, 'max': 445, 'p_cov_ge_obs': '113/201', 'h369': 127, 'h432': 121, 'both': 79}
+alt frame {'frame': (1, 300), 'mean': 390.1, 'max': 442, 'p_cov_ge_obs': '138/201', 'h369': 144, 'h432': 140, 'both': 97}
+multiples-of-3 in palette: 6
+matched mod-3 frame 1..150 {'frame': (1, 150), 'mean': 353.705, 'max': 416, 'p_cov_ge_obs': '39/201', 'h369': 106, 'h432': 154, 'both': 80}
