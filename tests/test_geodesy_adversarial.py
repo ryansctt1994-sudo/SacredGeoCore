@@ -1,0 +1,79 @@
+"""GROK-RAVEN adversarial tests, sweep 2026-11-30, for sacred-geo-baseline-v0.1 @ 98e2c86.
+
+Regression coverage for degenerate geodesy inputs.  Each
+case is a geometrically undefined or physically invalid input that the current
+primitives silently accept and turn into a definite-looking number.  For an
+orientation study (SG-001 H3) a fabricated bearing is evidence contamination.
+"""
+import math
+import unittest
+
+from sacredgeo.site import SiteRecord, great_circle_km, initial_bearing_deg
+
+
+class TestDegenerateBearings(unittest.TestCase):
+    def test_negative_control_identical_tuple_is_rejected(self):
+        with self.assertRaises(ValueError):
+            initial_bearing_deg(10.0, 20.0, 10.0, 20.0)
+
+    def test_antimeridian_alias_of_same_point_is_rejected(self):
+        # (0, 180) and (0, -180) are the same point: distance ~1.6e-12 km
+        self.assertLess(great_circle_km(0, 180, 0, -180), 1e-9)
+        with self.assertRaises(ValueError): 
+            initial_bearing_deg(0, 180, 0, -180)
+
+    def test_pole_with_different_longitudes_is_rejected(self):
+        # (90, 0) and (90, 50) are both the North Pole
+        self.assertLess(great_circle_km(90, 0, 90, 50), 1e-9)
+        with self.assertRaises(ValueError): 
+            initial_bearing_deg(90, 0, 90, 50)
+
+    def test_antipodal_bearing_is_rejected(self):
+        # every direction is a great circle to the antipode; bearing is undefined
+        with self.assertRaises(ValueError): 
+            initial_bearing_deg(0, 0, 0, 180)
+
+
+    def test_polar_origin_and_destination(self):
+        with self.assertRaises(ValueError):
+            initial_bearing_deg(90, 0, 30, 20)
+        self.assertEqual(initial_bearing_deg(30, 45, 90, 170), 0)
+        self.assertEqual(initial_bearing_deg(30, 45, -90, 170), 180)
+
+    def test_nonfinite_and_boolean_primitive_inputs(self):
+        for v in (math.nan, math.inf, -math.inf, True, False):
+            with self.subTest(value=v):
+                with self.assertRaises(ValueError):
+                    great_circle_km(v, 0, 0, 0)
+                with self.assertRaises(ValueError):
+                    initial_bearing_deg(0, v, 0, 1)
+                with self.assertRaises(ValueError):
+                    great_circle_km(0, 0, 0, 1, radius_km=v)
+
+    def test_nearby_points_not_collapsed(self):
+        self.assertAlmostEqual(initial_bearing_deg(0, 0, 0, 1e-10), 90)
+        self.assertGreater(great_circle_km(0, 0, 0, 1e-10), 0)
+
+
+class TestSiteRecordValidation(unittest.TestCase):
+    def _rec(self, **kw):
+        base = dict(site_id="s", name="n", latitude_deg=0.0, longitude_deg=0.0,
+                    coordinate_uncertainty_m=10.0, site_type="t", source_uri="u")
+        base.update(kw)
+        return SiteRecord(**base)
+
+    def test_negative_control_negative_uncertainty_rejected(self):
+        with self.assertRaises(ValueError):
+            self._rec(coordinate_uncertainty_m=-1.0).validate()
+
+    def test_nan_uncertainty_rejected(self):
+        with self.assertRaises(ValueError): 
+            self._rec(coordinate_uncertainty_m=math.nan).validate()
+
+    def test_boolean_coordinates_rejected(self):
+        with self.assertRaises((TypeError, ValueError)): 
+            self._rec(latitude_deg=True, longitude_deg=False).validate()
+
+
+if __name__ == "__main__":
+    unittest.main()
