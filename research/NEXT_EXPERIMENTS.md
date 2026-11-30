@@ -31,7 +31,7 @@ Breadth alone is not promotion.
 
 ## P0 — HIST.METATRON.SHADDAI.314
 
-**Status:** source-bearing candidate + LAB sensitivity test now present.  
+**Status:** **PARTIAL COMPLETE** — source-bearing candidate + six-system/spelling-sensitivity LAB + tests are present. Earliest-attestation/manuscript-depth work remains open.  
 **Next question:** what is the earliest securely attested textual witness to the numerical association, and how do manuscript/spelling variants affect the claim?  
 **Required work:**
 - freeze editions and spellings;
@@ -44,6 +44,8 @@ Breadth alone is not promotion.
 ---
 
 ## P1 — HIST.FLOWER.PROVENANCE
+
+**Status:** **PARTIAL COMPLETE** — museum-grounded ancient overlapping/interlocking-circle artifacts and exact 7/19-circle triangular-lattice reference templates are present. The modern-name chronology, exact topology matching, and transmission question remain open.
 
 **Question:** when and where are repeated overlapping-circle motifs securely attested, and when does the modern label "Flower of Life" appear?
 
@@ -62,6 +64,8 @@ Breadth alone is not promotion.
 ---
 
 ## P1 — SGC.SRIYANTRA.CONCURRENCY
+
+**Status:** **CORRECTION + SPEC COMPLETE; SOLVER OPEN** — the broad planar-impossibility claim has been withdrawn in light of Chiodo (2021), and the minimal condition set is now machine-readable. Independent exact reimplementation remains open.
 
 **Question:** under precisely stated planar construction constraints, can the nine-triangle configuration satisfy all required incidences exactly?
 
@@ -96,6 +100,8 @@ Breadth alone is not promotion.
 
 ## P1 — GEC.NUMERIC.SYMBOLISM.369_432
 
+**Status:** **SYNTHETIC DEMO COMPLETE** — preregistration, seeded null model, deterministic snapshot, and tests are present. This is a methodology result, not a historical verdict on any tradition.
+
 **Question:** are claimed 369/432 correspondences more concentrated than expected under explicit search-space nulls?
 
 **Claim type:** STATISTICAL  
@@ -127,6 +133,8 @@ Breadth alone is not promotion.
 ---
 
 ## P2 — BRIDGE.MYTHIC_COMPRESSION
+
+**Status:** **SYNTHETIC DEMO COMPLETE** — preregistration, 30-generation/500-trial simulation, deterministic snapshot, and motif-vs-total-fidelity tests are present. Real historical corpora remain future work.
 
 **Question:** under what conditions can a lossy symbolic narrative preserve recoverable information about an originating event?
 
