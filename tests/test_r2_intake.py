@@ -104,6 +104,23 @@ class TestR2Intake(unittest.TestCase):
         self.record["comparison"] = "DISAGREE"
         self.assertEqual(self.inspect()["summary"]["INVALID"], 1)
 
+    def test_programmatic_intake_rejects_type_coercion(self):
+        from fractions import Fraction
+        for value in (Fraction(1, 2), (1, 2), 0.5, {1: "not a JSON key"}):
+            with self.subTest(value=value):
+                self.record["invariants"] = {"exact": value}
+                with self.assertRaisesRegex(ValueError, "JSON"):
+                    self.inspect()
+
+    def test_legacy_digest_is_not_a_typed_semantic_commitment(self):
+        from fractions import Fraction
+        self.assertEqual(sha256(Fraction(1, 2)), sha256("1/2"))
+        # Wire text can match a legacy receipt, but is not a typed proof.
+        self.record["invariants"] = {"exact": "1/2"}
+        self.record["invariants_digest"] = sha256(self.record["invariants"])
+        self.manifest["receipts"]["A"]["invariants_digest"] = self.record["invariants_digest"]
+        self.assertEqual(self.inspect()["independence"], "NOT VERIFIED")
+
     def test_strict_json_parser(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "packet.json"
