@@ -17,3 +17,18 @@ jobs:
         run: git diff --exit-code -- receipts/REPRODUCTION.json
       - name: Receipts must regenerate byte-identically on every supported Python
         run: python -m smc verify
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: true
+      - name: Axiom audit (no sorryAx anywhere)
+        working-directory: lean
+        run: |
+          lake env lean Audit.lean | tee axioms.txt
+          if grep -q sorryAx axioms.txt; then echo "::error::a theorem depends on sorry"; exit 1; fi

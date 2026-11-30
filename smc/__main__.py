@@ -3,6 +3,7 @@
     python -m smc build       write receipts/, MANIFEST.json and renders/
     python -m smc verify      rebuild and require byte-identical committed receipts
     python -m smc reproduce   run the isolated witness and write receipts/REPRODUCTION.json
+    python -m smc formal      write formal/MANIFEST.json (Lean theorem index bound to source hashes)
     python -m smc status      print governance status
 """
 from __future__ import annotations
@@ -88,6 +89,16 @@ def cmd_reproduce() -> int:
     return 1 if rep["summary"]["DISAGREE"] or rep["summary"]["WITNESS_SELF_CHECK_FAILED"] else 0
 
 
+def cmd_formal() -> int:
+    from .formal import manifest
+    out = REPO / "formal" / "MANIFEST.json"
+    out.parent.mkdir(exist_ok=True)
+    m = manifest()
+    _write_json(out, m)
+    print(f"  wrote {out.relative_to(REPO)}: {len(m['theorems'])} theorems, {len(m['sources'])} Lean sources bound")
+    return 0
+
+
 def cmd_status() -> int:
     for k, v in STATUS.items():
         print(f"  {k:26} {v}")
@@ -96,7 +107,7 @@ def cmd_status() -> int:
 
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    cmds = {"build": cmd_build, "verify": cmd_verify, "reproduce": cmd_reproduce, "status": cmd_status}
+    cmds = {"build": cmd_build, "verify": cmd_verify, "reproduce": cmd_reproduce, "status": cmd_status, "formal": cmd_formal}
     if not argv or argv[0] not in cmds:
         print(__doc__)
         return 2
