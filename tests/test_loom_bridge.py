@@ -1,3 +1,4 @@
+import ast
 import json
 import unittest
 from pathlib import Path
@@ -15,6 +16,44 @@ PROHIBITED_FIELDS = {
     "authorization_grant",
     "execution_authority",
 }
+
+
+def forbidden_research_references(source, module):
+    """Conservative static check, not a sandbox or dynamic noninterference proof.
+
+    Reject literal references to the research package/data and direct imports
+    outside the FORGE boundary, including relative imports that escape it.
+    """
+    from importlib.util import resolve_name
+    def forbidden(name):
+        normalized = name.replace("\\", "/").replace("/", ".").strip(".")
+        parts = normalized.split(".")
+        return ("research" in parts or "loom" in parts
+                or any(p.startswith("loom_") for p in parts))
+    issues = []
+    for node in ast.walk(ast.parse(source)):
+        names = []
+        if isinstance(node, ast.Import):
+            names = [a.name for a in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            base = node.module or ""
+            if node.level:
+                try:
+                    base = resolve_name("." * node.level + base, module)
+                except ImportError:
+                    issues.append((node.lineno, "relative import escapes package"))
+                    continue
+            names = [base] + [base + "." + a.name for a in node.names]
+        elif isinstance(node, ast.Constant) and isinstance(node.value, str):
+            # Literal module names and paths, including common dynamic
+            # import/file-access spellings; avoid matching ordinary prose.
+            value = node.value
+            if not any(ch.isspace() for ch in value):
+                names = [value]
+        for name in names:
+            if forbidden(name):
+                issues.append((node.lineno, name))
+    return issues
 
 
 class TestLoomBridge(unittest.TestCase):
@@ -52,12 +91,35 @@ class TestLoomBridge(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_forge_does_not_import_loom_or_bridge(self):
-        forbidden = ("import research.bridge", "from research.bridge", "docs.loom")
-        for path in (ROOT / "smc").rglob("*.py"):
-            text = path.read_text(encoding="utf-8")
-            with self.subTest(path=str(path.relative_to(ROOT))):
-                for marker in forbidden:
-                    self.assertNotIn(marker, text)
+        for package in ("smc", "witness"):
+            for path in (ROOT / package).rglob("*.py"):
+                module = ".".join(path.relative_to(ROOT).parts[:-1])
+                with self.subTest(path=str(path.relative_to(ROOT))):
+                    self.assertEqual(forbidden_research_references(
+                        path.read_text(encoding="utf-8"), module), [])
+
+    def test_adversarial_reference_spellings(self):
+        cases = (
+            "from research import bridge",
+            "import research.lab.mythic_compression_demo",
+            "import importlib; importlib.import_module('research.bridge')",
+            "from research.lab import numeric_symbolism_demo",
+            "import research.historical",
+            "open('research/bridge/claims.json')",
+            "from research import bridge as b",
+            "from ..research import bridge",
+            "from ...research import bridge",
+            "open('../research/bridge/claims.json')",
+        )
+        for package in ("smc.geometry", "witness"):
+            for source in cases:
+                with self.subTest(package=package, source=source):
+                    self.assertTrue(forbidden_research_references(source, package))
+
+    def test_static_scan_negative_controls(self):
+        for source in ("from smc import receipts", "from . import exact",
+                       "# import research.bridge", "x = 'ordinary research prose'"):
+            self.assertEqual(forbidden_research_references(source, "smc"), [])
 
 
 if __name__ == "__main__":
