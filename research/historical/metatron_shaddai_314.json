@@ -6,16 +6,16 @@
   "claim": "Rashi on Exodus 23:21 explicitly associates Metatron (מטטרון) with Shaddai (שדי) by gematria; the surrounding rabbinic discussion simultaneously limits the angel's status and rejects worship.",
   "source_claims": [
     {
-      "source_id": "SEFARIA-RASHI-EXODUS-23-21-3",
-      "locator": "Rashi on Exodus 23:21:3",
-      "url": "https://www.sefaria.org/Rashi_on_Exodus.23.21.3",
+      "source_id": "SEFARIA-RASHI-EXODUS-23-21-1",
+      "locator": "Rashi on Exodus 23:21:1",
+      "url": "https://www.sefaria.org/Rashi_on_Exodus.23.21.1",
       "supports": "Rashi explicitly states that Metatron has the numerical value of Shaddai and presents the shared-name association."
     },
     {
-      "source_id": "SEFARIA-SANHEDRIN-38B-21",
-      "locator": "Sanhedrin 38b",
-      "url": "https://www.sefaria.org/Sanhedrin.38b.21",
-      "supports": "The Talmudic discussion says Metatron's name is like the name of his Master, invokes Exodus 23:20-21, rejects worship, and denies replacement of divine presence."
+      "source_id": "SEFARIA-SANHEDRIN-38B-19-20",
+      "locator": "Sanhedrin 38b:19–20 (Sefaria segmentation)",
+      "url": "https://www.sefaria.org/Sanhedrin.38b.19-20",
+      "supports": "The Talmudic discussion says Metatron's name is like the name of his Master, invokes Exodus 23:20-21, rejects worship, and denies replacement of divine presence. This is the narrative context; the explicit numerical equality is attributed to Rashi, not to this passage."
     }
   ],
   "computational_dependency": "GEC.HEBREW.SYSTEMS",
