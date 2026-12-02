@@ -70,7 +70,7 @@ These questions are related, but none of them answers another automatically.
 | Gematria Core | defined | **6 named systems + normalization** | R1 witness |
 | Gematria statistics | strong | **null models, BH/Bonferroni, look-elsewhere** | demo corpus only |
 | Exceptional mathematics | strong map | **CD ladder, Fano, Der dims** | exhaustive exact; G₂ *group* not verified |
-| Lean / formal verification | roadmap | none | NOT ESTABLISHED |
+| Lean / formal verification | started | **7 theorems, CI-checked, axiom sets enforced** | PARTIAL: algebraic model + classification; ℝ-geometry not formalized |
 | Independent reproduction | defined | R1 only | **R2 NOT ESTABLISHED** |
 | Theology / metaphysics | rich | LOOM notes | interpretive, never evidentiary |
 

@@ -17,3 +17,17 @@ jobs:
         run: git diff --exit-code -- receipts/REPRODUCTION.json
       - name: Receipts must regenerate byte-identically on every supported Python
         run: python -m smc verify
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: true
+      - name: Axiom audit (must match the recorded axiom sets; never sorryAx)
+        run: |
+          (cd lean && lake env lean Audit.lean) | tee lean/axioms.txt
+          python3 -m smc formal-audit lean/axioms.txt

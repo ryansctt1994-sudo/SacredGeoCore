@@ -64,7 +64,15 @@ class TestFirewall(unittest.TestCase):
     def test_selftest_receipt_covers_every_rule(self):
         from smc.kernel import r_firewall
         fw = r_firewall()
-        self.assertEqual(sum(1 for c in fw["checks"] if c["id"].startswith("rejects:")), 6)
+        from smc.firewall import FORBIDDEN_PROMOTIONS
+        passed = {c["id"] for c in fw["checks"] if c["passed"]}
+        for label, *_ in FORBIDDEN_PROMOTIONS:
+            self.assertIn(f"rejects:{label}", passed)
+            case = next(c for c in fw["invariants"]["cases"] if c["case"] == label)
+            self.assertIn(f"FORBIDDEN:{label}", case["reason_codes"])   # rejected by name, in the invariants
+        for extra in ("rejects:upstream_rejection_propagates", "rejects:transitive_poisoning",
+                      "accepts:accepted_upstream_does_not_poison"):
+            self.assertIn(extra, passed)
 
 
 if __name__ == "__main__":

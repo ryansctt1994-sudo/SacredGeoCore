@@ -16,3 +16,7 @@ def prereg() -> dict:
 
 def gematria_vectors() -> list:
     return [tuple(v) for v in json.loads((DATA / "gematria_test_vectors.json").read_text(encoding="utf-8"))]
+
+
+def firewall_cases() -> dict:
+    return json.loads((DATA / "firewall_cases.json").read_text(encoding="utf-8"))

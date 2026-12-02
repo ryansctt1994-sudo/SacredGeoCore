@@ -299,6 +299,7 @@
     ],
     "firewall": {
       "accepted": true,
+      "reason_codes": [],
       "reasons": []
     },
     "id": "SGC.PLATONIC",
@@ -314,7 +315,7 @@
   "implementation": {
     "name": "smc-primary",
     "runtime": "CPython>=3.11, stdlib only",
-    "source_digest": "cd87d449b54b46fe5aef21c79256fa3b11b1002918ba3aefd5d6a6fb345d1c5e",
+    "source_digest": "efad5e0f18e545b5fb34144611db48469d5ecaea68441147eef9fc55cd156a86",
     "version": "0.1.0"
   },
   "invariants": {
@@ -448,7 +449,7 @@
   ],
   "notes": [],
   "object_id": "SGC.PLATONIC",
-  "receipt_digest": "a6c69964f1f5a0ffc06abcc28bfbf3ff1c4166499a16e65e3dff4de34a6ab2e4",
+  "receipt_digest": "e991118e29f7add124e1af9b020ffbf1a718aea0ad15464b1f8bec9e59cb907c",
   "receipt_version": "smc-receipt/0.1",
   "spec": {
     "dual_method": "face centroids",
