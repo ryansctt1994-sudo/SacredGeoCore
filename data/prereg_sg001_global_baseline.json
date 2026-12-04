@@ -1,0 +1,80 @@
+{
+  "id": "SG-001",
+  "title": "Global Sacred Landscape Baseline",
+  "version": "0.1-draft",
+  "status": "DRAFT_PREREGISTRATION",
+  "purpose": "Test whether documented sacred/archaeological sites exhibit reproducible spatial or orientation structure beyond prespecified geography- and sampling-aware null models.",
+  "claim_boundary": {
+    "can_establish": [
+      "whether specified statistics differ from specified null models in the frozen dataset",
+      "effect sizes and uncertainty for the preregistered analyses"
+    ],
+    "cannot_establish": [
+      "divine causation",
+      "extraterrestrial causation",
+      "lost advanced technology",
+      "intentional global coordination",
+      "historical transmission without independent chronological and cultural evidence"
+    ]
+  },
+  "dataset_governance": {
+    "discovery_dataset": "used to develop code and exploratory hypotheses only",
+    "confirmation_dataset": "held out until the analysis plan and code are frozen",
+    "inclusion_requires": [
+      "traceable source",
+      "coordinates with stated uncertainty",
+      "site type",
+      "chronology status",
+      "provenance record"
+    ],
+    "exclusion_rule": "No confirmatory inclusion/exclusion changes after unblinding outcomes unless logged as a protocol deviation.",
+    "deduplication_key": "site_id with documented merge history for aliases or overlapping records"
+  },
+  "confirmatory_hypotheses": [
+    {
+      "id": "H1-SPATIAL",
+      "question": "Do prespecified site classes differ from matched nulls in nearest-neighbor or pair-distance structure?",
+      "primary_statistics": [
+        "median nearest-neighbor distance",
+        "pair-distance distribution discrepancy"
+      ],
+      "null": "region-, period-, and sampling-density-matched resampling"
+    },
+    {
+      "id": "H2-LANDSCAPE",
+      "question": "Are prespecified site classes associated with selected landscape variables beyond matched archaeological controls?",
+      "primary_statistics": [
+        "standardized mean differences",
+        "conditional odds ratios"
+      ],
+      "null": "label permutation within region and period strata"
+    },
+    {
+      "id": "H3-ORIENTATION",
+      "question": "For sites with independently documented orientations, are azimuths non-uniform or concentrated near preregistered astronomical targets?",
+      "primary_statistics": [
+        "circular concentration",
+        "target-window excess"
+      ],
+      "null": "orientation resampling preserving measurement uncertainty and site class"
+    }
+  ],
+  "multiplicity": {
+    "confirmatory": "Holm-Bonferroni family-wise alpha=0.05 within each hypothesis family",
+    "exploratory": "Benjamini-Hochberg FDR q=0.05 with all tested features reported"
+  },
+  "null_model_requirements": [
+    "preserve broad geographic accessibility or sampling frame",
+    "preserve chronological strata where chronology is relevant",
+    "preserve cultural or regional clustering when testing cross-cultural claims",
+    "propagate coordinate and orientation uncertainty when it can affect the test statistic"
+  ],
+  "publication_rule": "Report preregistered null, positive, negative, ambiguous, and protocol-deviation results. Residual anomaly remains UNKNOWN rather than being assigned an exotic mechanism.",
+  "freeze_requirements": [
+    "commit hash for analysis code",
+    "hash of frozen confirmation dataset",
+    "hash of this preregistration",
+    "documented random seeds or deterministic seed derivation",
+    "software/runtime versions"
+  ]
+}

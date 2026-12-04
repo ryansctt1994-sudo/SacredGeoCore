@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ryansctt1994-sudo/SacredGeoCore/data/site_record_schema_v0.1.json",
+  "title": "Sacred Geo Site Record v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "site_id",
+    "name",
+    "coordinates",
+    "site_type",
+    "chronology",
+    "associations",
+    "provenance",
+    "evidence_grade"
+  ],
+  "properties": {
+    "site_id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "coordinates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["latitude_deg", "longitude_deg", "uncertainty_m", "datum"],
+      "properties": {
+        "latitude_deg": {"type": "number", "minimum": -90, "maximum": 90},
+        "longitude_deg": {"type": "number", "minimum": -180, "maximum": 180},
+        "uncertainty_m": {"type": "number", "minimum": 0},
+        "datum": {"type": "string", "minLength": 1}
+      }
+    },
+    "site_type": {"type": "string", "minLength": 1},
+    "chronology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["DATED", "RANGE", "UNRESOLVED"]},
+        "start_year": {"type": ["integer", "null"]},
+        "end_year": {"type": ["integer", "null"]},
+        "dating_method": {"type": ["string", "null"]},
+        "uncertainty_years": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "culture": {"type": ["string", "null"]},
+    "tradition": {"type": ["string", "null"]},
+    "associations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sacred", "divine_feminine", "water", "cave", "mountain"],
+      "properties": {
+        "sacred": {"type": "boolean"},
+        "divine_feminine": {"type": "boolean"},
+        "water": {"enum": ["YES", "NO", "UNKNOWN"]},
+        "cave": {"enum": ["YES", "NO", "UNKNOWN"]},
+        "mountain": {"enum": ["YES", "NO", "UNKNOWN"]},
+        "deity_or_figure": {"type": ["string", "null"]},
+        "mythic_motifs": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "orientation": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["azimuth_deg", "uncertainty_deg", "reference"],
+      "properties": {
+        "azimuth_deg": {"type": "number", "minimum": 0, "exclusiveMaximum": 360},
+        "uncertainty_deg": {"type": "number", "minimum": 0, "maximum": 180},
+        "reference": {"enum": ["TRUE_NORTH", "MAGNETIC_NORTH", "GRID_NORTH", "UNKNOWN"]}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_uri", "source_type", "accessed_date", "coordinate_source"],
+      "properties": {
+        "source_uri": {"type": "string", "minLength": 1},
+        "source_type": {
+          "enum": [
+            "PRIMARY_ARCHAEOLOGICAL",
+            "PEER_REVIEWED",
+            "INSTITUTIONAL_DATABASE",
+            "SCHOLARLY_SECONDARY",
+            "OTHER"
+          ]
+        },
+        "accessed_date": {"type": "string", "format": "date"},
+        "coordinate_source": {"type": "string", "minLength": 1},
+        "notes": {"type": ["string", "null"]}
+      }
+    },
+    "evidence_grade": {"enum": ["A", "B", "C", "D", "UNVERIFIED"]}
+  }
+}
