@@ -1,0 +1,13 @@
+{
+  "governance": {
+    "policy": "pinned-adapter-only",
+    "default_status": "QUARANTINED",
+    "fail_closed": true,
+    "kernel_mutation": false,
+    "automatic_promotion": false,
+    "license_audit_required": true,
+    "provenance_required": true
+  },
+  "activation_enabled": false,
+  "phase": "I-II"
+}
