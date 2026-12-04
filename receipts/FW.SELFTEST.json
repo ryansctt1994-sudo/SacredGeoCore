@@ -95,7 +95,7 @@
   "implementation": {
     "name": "smc-primary",
     "runtime": "CPython>=3.11, stdlib only",
-    "source_digest": "cd87d449b54b46fe5aef21c79256fa3b11b1002918ba3aefd5d6a6fb345d1c5e",
+    "source_digest": "e876654fa2403724fc88d9459593fdb94057957cf6dce1c85097497398d7f84d",
     "version": "0.1.0"
   },
   "invariants": {
@@ -142,7 +142,7 @@
   "loom": [],
   "notes": [],
   "object_id": "FW.SELFTEST",
-  "receipt_digest": "479659b044b7afdf2c4a693016c4fc84bb82257fb314b09f17231308ccf286b4",
+  "receipt_digest": "14e3204cb5d3e0242367b8dd536bf01e0ada968bb9e402a6cdfa5ecbca4c69ef",
   "receipt_version": "smc-receipt/0.1",
   "spec": {
     "rules": [
