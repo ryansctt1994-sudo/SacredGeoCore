@@ -1,0 +1,18 @@
+{
+  "audit_id": "RAVEN.PY311.MYTHIC_SNAPSHOT.001",
+  "claim_type": ["COMPUTATIONAL"],
+  "target": "tests/test_research_snapshots.py::test_mythic_snapshot_regenerates_exactly",
+  "failing_ci": {"runs": [59, 61, 62], "commits": ["9ccc6f2", "9219aac"], "job": "verify (3.11)"},
+  "root_cause": "CPython 3.12 built-in sum() over floats uses Neumaier compensated summation (gh-100425); 3.11 does naive left-to-right addition",
+  "ruled_out": ["random stream (row hashes identical)", "json/repr serialization", "dict/set ordering", "numpy", "statistics module"],
+  "differing_fields": {
+    "neutral.jaccard": {"py311": 0.23241122380421977, "py312_313": 0.23241122380421975, "exact": "166910624271309227/718169378996569500"},
+    "neutral.precision": {"py311": 0.5234440555675564, "py312_313": 0.523444055567556, "exact": "21019794595381/40156716600000"},
+    "salience_selected.jaccard": {"py311": 0.27538900517707166, "py312_313": 0.2753890051770719, "exact": "1546030493105341/5613987719340000", "exact_float": 0.2753890051770718},
+    "salience_selected.precision": {"py311": 0.5566864421832419, "py312_313": 0.5566864421832426, "exact": "8530082777903/15322957650000"}
+  },
+  "prior_mitigation": "round(x, 12) in 9219aac/f8123cc: masks symptom; nearest field 5.6e-14 from a 12-dp tie",
+  "recommended_invariant": "exact Fraction aggregates; canonical rendering = correctly rounded float(Fraction) plus exact p/q string; exact equality test",
+  "exact_float_is_part_of_scientific_claim": false,
+  "verdict": "COUNTEREXAMPLE_FOUND"
+}

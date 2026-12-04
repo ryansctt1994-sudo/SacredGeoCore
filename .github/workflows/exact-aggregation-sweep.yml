@@ -1,0 +1,32 @@
+name: Exact aggregation adversarial sweep
+on:
+  pull_request:
+  push:
+    branches:
+      - grok/python311-mythic-snapshot
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Full regression sweep and negative controls
+        run: python -m research.audits.py311_mythic_snapshot.exact_seed_sweep | tee exact-sweep.json
+        shell: bash
+      - name: Retain sweep output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-sweep-py${{ matrix.python-version }}
+          path: exact-sweep.json
+          if-no-files-found: warn

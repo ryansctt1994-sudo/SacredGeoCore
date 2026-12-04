@@ -1,0 +1,44 @@
+{
+  "experiment_id": "BRIDGE.MYTHIC_COMPRESSION.001",
+  "version": "0.1",
+  "standing": "PREREGISTERED_SYNTHETIC_MODEL",
+  "purpose": "Test whether selective retention of salient features can preserve motifs through repeated noisy transmission while overall event fidelity remains low.",
+  "scope": "Synthetic communication model only. It does not establish that any real myth encodes a historical event.",
+  "event_model": {
+    "feature_count": 64,
+    "initial_active_features": 32,
+    "salient_features": "indices divisible by 4",
+    "event_seed": 20261130
+  },
+  "transmission": {
+    "generations": 30,
+    "trials": 500,
+    "neutral_channel": {
+      "loss_probability": "0.08",
+      "invention_probability": "0.03"
+    },
+    "salience_selected_channel": {
+      "salient_loss_probability": "0.02",
+      "nonsalient_loss_probability": "0.10",
+      "invention_probability": "0.03"
+    },
+    "trial_seed_neutral": 20261130,
+    "trial_seed_selected": 20261131
+  },
+  "primary_metrics": [
+    "Jaccard similarity between original and final feature sets",
+    "overall recall of original active features",
+    "recall of originally active salient features",
+    "precision of final active features relative to original"
+  ],
+  "hypothesis": "The salience-selected channel will preserve originally active salient features substantially better than the neutral channel, even if overall reconstruction remains poor.",
+  "falsification_condition": "If salient-feature recall is not higher under the salience-selected channel, the stated synthetic hypothesis fails.",
+  "interpretation_rule": "Persistent motifs may coexist with substantial loss, invention, and ambiguity in the rest of a transmitted narrative.",
+  "does_not_establish": [
+    "that myths are historically accurate records",
+    "that a specific myth preserves a real catastrophe",
+    "that salience probabilities in real cultures match this model",
+    "that motif persistence proves common historical origin",
+    "that symbolic similarity proves transmission"
+  ]
+}
