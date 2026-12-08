@@ -16,6 +16,8 @@ the existing Python 3.11 / 3.12 / 3.13 test matrix.
 The static guard scans **every** `smc/**/*.py` source and rejects:
 
 - Python imports outside `smc` and the runtime-reported stdlib;
+- internal `smc` module imports that do not resolve to a file or package
+  inside the fingerprinted tree;
 - direct imports of dynamic loading modules such as `importlib`,
   `runpy`, `pkgutil`, and `site`;
 - direct calls to `exec`, `eval`, `compile`, and `__import__`;
