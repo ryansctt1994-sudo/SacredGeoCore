@@ -31,8 +31,9 @@ Adversarial fixtures include direct, relative, alias, transitive,
 dynamic, literal path, third-party and benign negative controls.
 Additional negative fixtures reject assignments such as `loader =
 importlib.import_module`, reflection through `getattr(importlib, ...)`,
-`sys.modules`, entry-point discovery, and checked-in interpreter
-startup hooks (`.pth`, `sitecustomize.py`, `usercustomize.py`).
+arbitrary `sys.modules` access (except the witness's exact negative
+`sys.modules['smc'] = None` import sentinel), entry-point discovery,
+and checked-in interpreter startup hooks (`.pth`, `sitecustomize.py`, `usercustomize.py`).
 These are only finite recognized patterns, not an exhaustive Python
 execution-capability proof.
 
