@@ -1,1 +1,1 @@
-"""Non-promoting repository audit tools."""
+"""Static repository policy checks; no runtime isolation or evidentiary authority."""
