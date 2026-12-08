@@ -13,6 +13,8 @@ from pathlib import Path
 FORGE_ROOTS = ("smc", "witness")
 DYNAMIC_NAMES = {"__import__", "exec", "eval", "compile"}
 DYNAMIC_ATTRS = {
+    "importlib.metadata.entry_points", "pkg_resources.iter_entry_points",
+    "pkgutil.iter_modules", "pkgutil.walk_packages",
     "importlib.import_module", "importlib.__import__", "importlib.reload",
     "importlib.util.spec_from_file_location", "runpy.run_module", "runpy.run_path",
     "builtins.__import__", "builtins.exec", "builtins.eval", "builtins.compile",
@@ -40,6 +42,49 @@ def _symbol(expr, aliases):
     return ""
 
 
+REFLECTION_MODULES = {"importlib", "importlib.util", "importlib.metadata",
+                      "builtins", "runpy", "sys", "pkgutil", "pkg_resources"}
+DANGEROUS_ATTRS = {"sys.modules", "sys.path", "sys.meta_path",
+                   "sys.path_hooks", "builtins.__import__", "builtins.exec",
+                   "builtins.eval", "importlib.import_module",
+                   "importlib.metadata.entry_points", "pkg_resources.iter_entry_points",
+                   "pkgutil.iter_modules", "pkgutil.walk_packages"}
+
+def _aliases(tree):
+    out = {}
+    nodes = list(ast.walk(tree))
+    for node in nodes:
+        if isinstance(node, ast.Import):
+            for item in node.names:
+                out[item.asname or item.name.split(".")[0]] = (
+                    item.name if item.asname else item.name.split(".")[0])
+        elif isinstance(node, ast.ImportFrom) and node.level == 0:
+            for item in node.names:
+                out[item.asname or item.name] = (node.module or "") + "." + item.name
+    # Conservative may-alias analysis. Retain potential capabilities across
+    # reassignments; this is a static detector, not runtime noninterference.
+    for _ in range(len(nodes) + 1):
+        changed = False
+        for node in nodes:
+            if isinstance(node, ast.Assign):
+                targets, value = node.targets, node.value
+            elif isinstance(node, ast.AnnAssign):
+                targets, value = [node.target], node.value
+            elif isinstance(node, ast.NamedExpr):
+                targets, value = [node.target], node.value
+            else:
+                continue
+            source = _symbol(value, out) if value is not None else ""
+            if not source:
+                continue
+            for target in targets:
+                if isinstance(target, ast.Name) and target.id not in out:
+                    out[target.id] = source
+                    changed = True
+        if not changed:
+            break
+    return out
+
 def scan(root: Path, protected=FORGE_ROOTS):
     """Scan protected roots and all statically reachable first-party modules.
 
@@ -51,6 +96,9 @@ def scan(root: Path, protected=FORGE_ROOTS):
              if not any(p.startswith(".") for p in path.relative_to(root).parts)}
     todo = [m for m in files if m.split(".")[0] in protected]
     seen, errors = set(), []
+    for file in root.rglob("*"):
+        if file.is_file() and (file.suffix == ".pth" or file.name in {"sitecustomize.py", "usercustomize.py"}):
+            errors.append(f"{file.relative_to(root)}: interpreter startup hook is disallowed")
     while todo:
         module = todo.pop()
         if module in seen:
@@ -63,15 +111,7 @@ def scan(root: Path, protected=FORGE_ROOTS):
         except (SyntaxError, UnicodeError) as exc:
             errors.append(f"{rel}: parse failed: {exc}")
             continue
-        aliases = {}
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
-                for item in node.names:
-                    aliases[item.asname or item.name.split(".")[0]] = (
-                        item.name if item.asname else item.name.split(".")[0])
-            elif isinstance(node, ast.ImportFrom) and node.level == 0:
-                for item in node.names:
-                    aliases[item.asname or item.name] = (node.module or "") + "." + item.name
+        aliases = _aliases(tree)
         imports = []
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
@@ -92,6 +132,14 @@ def scan(root: Path, protected=FORGE_ROOTS):
                 target = _symbol(node.func, aliases)
                 if target in DYNAMIC_NAMES or target in DYNAMIC_ATTRS:
                     errors.append(f"{rel}:{node.lineno}: dynamic import/execution is disallowed: {target}")
+                if target in {"getattr", "setattr", "delattr", "vars"} and node.args:
+                    receiver = _symbol(node.args[0], aliases)
+                    if receiver in REFLECTION_MODULES or receiver.startswith(tuple(x + "." for x in REFLECTION_MODULES)):
+                        errors.append(f"{rel}:{node.lineno}: reflected module capability disallowed: {target}({receiver})")
+            elif isinstance(node, ast.Attribute):
+                target = _symbol(node, aliases)
+                if target in DANGEROUS_ATTRS:
+                    errors.append(f"{rel}:{node.lineno}: dynamic module capability disallowed: {target}
             elif isinstance(node, ast.Constant) and type(node.value) is str:
                 literal = node.value
                 if not any(c.isspace() for c in literal) and ("/" in literal or "." in literal or "\\" in literal):
@@ -100,6 +148,8 @@ def scan(root: Path, protected=FORGE_ROOTS):
         for imp, line in imports:
             if _forbidden(imp):
                 errors.append(f"{rel}:{line}: forbidden import {imp}")
+            if imp in DANGEROUS_ATTRS or imp in DYNAMIC_ATTRS:
+                errors.append(f"{rel}:{line}: unreviewed import capability {imp}")
             if imp in files:
                 todo.append(imp)
             prefix = imp.split(".")[0]
