@@ -38,6 +38,11 @@ def _path(root: Path, rel: str) -> Path:
     if not rel or rel.startswith("/") or "\\" in rel or ".." in Path(rel).parts:
         raise ValueError(f"unsafe manifest path: {rel}")
     p = root / rel
+    ancestor = root
+    for part in Path(rel).parts[:-1]:
+        ancestor = ancestor / part
+        if ancestor.is_symlink():
+            raise ValueError(f"symlinked input ancestor: {rel}")
     if p.is_symlink() or not p.is_file():
         raise ValueError(f"missing or non-regular input: {rel}")
     return p
