@@ -52,7 +52,7 @@ class TestMeasuredBearingStability(unittest.TestCase):
         a = site("a", 10, 20, 1)
         b = site("b", 20, 40, 1)
         result = assess_site_bearing(a, b)
-        self.assertEqual(result.status, "RESOLVED_UNDER_DECLARED_UNCERTAINTY")
+        self.assertEqual(result.status, "NON_SINGULAR_WITHIN_DECLARED_BOUNDS")
         self.assertGreaterEqual(result.bearing_deg, 0)
         self.assertLess(result.bearing_deg, 360)
 
