@@ -51,6 +51,41 @@ mount, no ability to load unreviewed third-party plugins, controlled
 inputs/outputs, and explicit resource and network policy. Do not use
 this static checker as a security sandbox or authority mechanism.
 
+## Executable container conformance — candidate
+
+The additional `forge-runtime-isolation.yml` workflow runs on Linux with
+Python 3.11, 3.12 and 3.13. It stages **only** the FORGE Python sources
+(`smc/`, `witness/`), the three declared data inputs, the nine receipts
+plus manifest/reproduction report, and an audit probe. In particular, the
+host repository's `research/`, `candidate_protocols/`, `candidate_evidence/`,
+and .git tree are not mounted in the container.
+
+The staging script `audits/runtime_isolation.py` refuses symlinks and
+unrecognized Docker image names and has **no unsandboxed fallback**. Docker
+runs as a non-root user, with a read-only root and bind mount, no network,
+no additional Linux capabilities, a no-new-privileges setting, limited
+memory/CPUs/PIDs, and Python `-I -S -B`. The probe attempts ordinary,
+aliased, reflected, and dynamically generated LOOM imports, literal LOOM
+file access, a write to the staged root, and an outbound network connect;
+all must fail before a full `smc verify` pass.
+
+Run explicitly on a Docker-enabled Linux host:
+
+```shell
+python -m unittest tests.test_runtime_isolation_stage -v
+python -m audits.runtime_isolation --image python:3.11-slim-bookworm
+```
+
+**Security and provenance limits:** This confirms the specified mount and
+container restrictions in the tested environment. It is not a formal
+noninterference proof, a defense against Docker daemon/host compromise,
+a general-purpose sandbox for untrusted native code, or a guarantee about
+unreviewed Python image content. Images are selected from a short allowlist
+but currently use mutable tags rather than pinned image digests. A host-level
+attestation, pinned image digest, immutable provenance, full receipt-producer
+dependency closure and independent reproducibility are still needed before
+a stronger security or evidentiary claim.
+
 This guard does not claim independent R2 reproduction, does not rewrite
 existing receipts, and does not allow any LOOM interpretation to become
 FORGE evidence. It addresses only the finite, specified static contract.
