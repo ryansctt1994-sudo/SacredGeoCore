@@ -112,6 +112,28 @@ Two results worth noticing:
 
 <p align="center"><img src="renders/pentagram.svg" width="360"> <img src="renders/vesica.svg" width="420"></p>
 
+## Additional assurance checks (non-promoting)
+
+The committed historical receipt verification remains authoritative for the
+v0.1 kernel. The following independent gates strengthen change detection and
+the tested execution boundary, without changing receipt schemas or status:
+
+- `python -m audits.forge_attest --check` compares a versioned SHA-256
+  inventory of 42 protected code/data/receipt files with the committed
+  `attestations/forge-v0.1-code-data-v1.json` baseline. The inventory is
+  **not** a signature or an attestation of the Python/Docker environment.
+- `python -m audits.runtime_isolation --image python:3.11-slim-bookworm`
+  stages FORGE without LOOM and checks that read-only, non-root and
+  no-network container restrictions prevent designated import and I/O
+  counterexamples while `smc verify` passes. CI tests 3.11, 3.12 and 3.13.
+  This is a *container conformance test*, not a formal isolation proof.
+
+See [receipt-producer boundary](docs/RECEIPT_PRODUCER_BOUNDARY.md),
+[versioned attestation](docs/FORGE_ATTESTATION_V1.md) and
+[runtime boundary](docs/FORGE_RUNTIME_BOUNDARY.md). Independent R2,
+a complete environment attestation, and authority elevation remain
+**not established**. The governing posture stays **O0 / HOLD**.
+
 ## Reference baseline assurance
 
 ```
