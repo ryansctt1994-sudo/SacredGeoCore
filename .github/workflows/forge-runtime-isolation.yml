@@ -1,0 +1,22 @@
+name: FORGE container boundary conformance
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  forge-runtime:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Stage-input adversarial regression tests
+        run: python -m unittest tests.test_runtime_isolation_stage -v
+      - name: Container runtime must be available
+        run: docker info
+      - name: Run FORGE in read-only, no-network, FORGE-only container
+        run: python -m audits.runtime_isolation --image python:${{ matrix.python }}-slim-bookworm
