@@ -1,6 +1,6 @@
 # Typed invariant encoding v1 — candidate, not ratified
 
-Status: **DRAFT / NON-PROMOTING**. Issue #22. This is a new byte format for
+Status: **DRAFT / NON-PROMOTING**. Issue #22. The Python package is `candidate_evidence/`, not R2. The unratified codec is outside `smc/` and is not called by the receipt builder. The legacy source fingerprint is not a security seal on this research module; it must not be used to attest future evidence without a separately approved code-and-data manifest. This is a new byte format for
 future evidence, **not** a replacement for v0.1 receipt verification.
 
 ## Problem
