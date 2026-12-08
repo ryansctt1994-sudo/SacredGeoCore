@@ -51,5 +51,5 @@ def assess_site_bearing(origin: SiteRecord, destination: SiteRecord) -> BearingA
     if pole_m <= origin.coordinate_uncertainty_m:
         return BearingAssessment("UNSTABLE", None, "origin uncertainty reaches a pole without a defined local north")
     return BearingAssessment(
-        "RESOLVED_UNDER_DECLARED_UNCERTAINTY", nominal,
-        "nominal bearing separated from singularities by the declared radial error bounds; not a statistical confidence statement")
+        "NON_SINGULAR_WITHIN_DECLARED_BOUNDS", nominal,
+        "declared radial error bounds do not reach a singularity; azimuth error is not bounded or certified")
