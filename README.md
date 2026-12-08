@@ -21,7 +21,7 @@ not assertions that physical or metaphysical claims have been demonstrated.
 
 ## Development status — 2026-12-07
 
-**Main contains the v0.1 reference kernel and the merged Sacred Geo baseline from PR #6.** Other development results remain on the linked branches and pull requests; draft candidates are not merged kernel capabilities.
+**Main contains the v0.1 reference kernel and merged Sacred Geo changes from PR #6 and PR #28.** Other development results remain on the linked branches and pull requests; draft candidates are not merged kernel capabilities.
 
 | Workstream | Development status |
 |---|---|
@@ -34,7 +34,7 @@ not assertions that physical or metaphysical claims have been demonstrated.
 | [PR #11 — exact rational aggregation](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/11) | Merged into the LOOM development branch, not main; issue #12 remains open |
 | [PR #25 — candidate typed evidence](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/25) | Draft; no R2 or v0.1 receipt migration |
 | [PR #26 — FORGE static dependency audit](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/26) | Draft; static controls do not provide runtime isolation |
-| [Issue #27 — near-singular geodesic stability](https://github.com/ryansctt1994-sudo/SacredGeoCore/issues/27) | Follow-up to #14; measured-site uncertainty guard under review |
+| [Issue #27 — near-singular geodesic stability](https://github.com/ryansctt1994-sudo/SacredGeoCore/issues/27) | PR #28 merged: guarded nominal bearings; actual SG-001 H3 integration and calibration remain open |
 
 The Albert derivation dimension agrees with that of the compact Lie algebra f4;
 dimension alone does not identify Lie brackets or establish isomorphism.
@@ -138,7 +138,7 @@ smc/exact/        L0  Q and quadratic-field towers with exact sign
 smc/geometry/     L1–L4  pentagram, vesica, Platonic solids
 smc/gematria/     GEC  normalization, systems, adversarial statistics
 smc/exceptional/  Cayley–Dickson ladder, derivation algebras
-sacredgeo/        Empirical site types, nominal geodesy; stability guard pending review
+sacredgeo/        Empirical site types, nominal geodesy and measured-site singularity guard
 smc/firewall.py   Claim Firewall          smc/receipts.py  L5 canonical receipts
 smc/reproduce.py  L6 comparator           smc/render.py    L7 SVG (floats only here)
 witness/          independent re-derivations — must not import smc
