@@ -3,6 +3,8 @@
 Separate evidence domain from the exact-arithmetic Sacred Mathematics Core.
 """
 
+from .stability import BearingAssessment, assess_site_bearing
+
 from .site import (
     EARTH_MEAN_RADIUS_KM,
     SiteRecord,
@@ -13,6 +15,8 @@ from .site import (
 
 __all__ = [
     "EARTH_MEAN_RADIUS_KM",
+    "BearingAssessment",
+    "assess_site_bearing",
     "SiteRecord",
     "angular_difference_deg",
     "great_circle_km",
