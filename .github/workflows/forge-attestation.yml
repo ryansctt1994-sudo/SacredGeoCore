@@ -1,0 +1,20 @@
+name: FORGE v0.1 code-data attestation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  attest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check pinned SHA-256 source/data and historical receipt manifest
+        run: python -m audits.forge_attest --check
+      - name: Regression tests for tamper, symlink, new file, and no silent repair
+        run: python -m unittest tests.test_forge_attestation -v
