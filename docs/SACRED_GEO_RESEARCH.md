@@ -96,8 +96,9 @@ observations trustworthy.
 If the combined error bounds reach a coincident or antipodal singularity, or
 the origin error bound reaches a pole, it returns `UNSTABLE` and **no bearing**.
 An exactly undefined nominal bearing returns `UNDEFINED` and no bearing.
-Only `RESOLVED_UNDER_DECLARED_UNCERTAINTY` carries a nominal bearing, under
-the declared error assumptions.
+Only `NON_SINGULAR_WITHIN_DECLARED_BOUNDS` carries a nominal bearing, under
+the declared error assumptions. This label only excludes overlap with the three
+singularity families; it does **not** bound the bearing's angular error.
 
 A value of zero uncertainty is a mathematical idealization, **not** a claim
 that real site coordinates are exact. The assessment does not estimate
