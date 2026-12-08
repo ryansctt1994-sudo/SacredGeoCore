@@ -21,7 +21,7 @@ not assertions that physical or metaphysical claims have been demonstrated.
 
 ## Development status — 2026-12-07
 
-**Main contains the v0.1 reference kernel and merged Sacred Geo changes from PR #6 and PR #28.** Other development results remain on the linked branches and pull requests; draft candidates are not merged kernel capabilities.
+**Main contains the v0.1 reference kernel, the merged Sacred Geo changes (#6 and #28), and non-promoting audit/protocol tools (#30 and #31).** These auxiliary tools do not alter historical receipts, establish R2, or approve new evidence-bearing random streams. Remaining research work stays on the linked branches.
 
 | Workstream | Development status |
 |---|---|
@@ -33,7 +33,9 @@ not assertions that physical or metaphysical claims have been demonstrated.
 | [PR #10 — external research ecosystem](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/10) | Draft; research registry and interoperability work |
 | [PR #11 — exact rational aggregation](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/11) | Merged into the LOOM development branch, not main; issue #12 remains open |
 | [PR #25 — candidate typed evidence](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/25) | Draft; no R2 or v0.1 receipt migration |
-| [PR #26 — FORGE static dependency audit](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/26) | Draft; static controls do not provide runtime isolation |
+| [PR #26 — FORGE static dependency audit](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/26) | **Merged into LOOM development branch**, not main; static controls do not provide runtime isolation |
+| [PR #30 — candidate versioned sampling](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/30) | **Merged into main** as an optional, unratified protocol with deterministic reference vectors; legacy sampling unchanged |
+| [PR #31 — receipt import boundary](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/31) | **Merged into main**; new static dependency and declared input guard; complete runtime attestations remain open in issue #29 |
 | [Issue #27 — near-singular geodesic stability](https://github.com/ryansctt1994-sudo/SacredGeoCore/issues/27) | PR #28 merged: guarded nominal bearings; actual SG-001 H3 integration and calibration remain open |
 
 The Albert derivation dimension agrees with that of the compact Lie algebra f4;
@@ -139,6 +141,8 @@ smc/geometry/     L1–L4  pentagram, vesica, Platonic solids
 smc/gematria/     GEC  normalization, systems, adversarial statistics
 smc/exceptional/  Cayley–Dickson ladder, derivation algebras
 sacredgeo/        Empirical site types, nominal geodesy and measured-site singularity guard
+candidate_protocols/  Unratified versioned RNG; not used by v0.1 receipts
+audits/           Static receipt-producer dependency checks; no runtime sandbox
 smc/firewall.py   Claim Firewall          smc/receipts.py  L5 canonical receipts
 smc/reproduce.py  L6 comparator           smc/render.py    L7 SVG (floats only here)
 witness/          independent re-derivations — must not import smc
