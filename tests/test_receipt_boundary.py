@@ -36,8 +36,12 @@ class TestReceiptProducerBoundary(unittest.TestCase):
             self.assertTrue(any(error in item for item in errors), errors)
 
     def test_safe_stdlib_and_smc_imports(self):
-        self.check({"smc/__init__.py": "",
+        self.check({"smc/__init__.py": "", "smc/geometry/__init__.py": "",
                     "smc/kernel.py": "import math\nfrom . import data\nfrom .geometry import shapes\n"})
+
+    def test_reject_missing_fingerprinted_smc_module(self):
+        self.check({"smc/kernel.py": "import smc.fake_helper\n"},
+                   "missing protected module")
 
     def test_reject_external_project_dependency(self):
         self.check({"smc/kernel.py": "import candidate_evidence.typed_evidence\n"},
