@@ -85,6 +85,23 @@ def _aliases(tree):
             break
     return out
 
+def _witness_import_poisoning_only(node, parents, rel):
+    """Allow only the witness's existing negative smc import sentinel."""
+    if rel != "witness/__main__.py":
+        return False
+    subscript = parents.get(node)
+    assignment = parents.get(subscript)
+    return (isinstance(subscript, ast.Subscript) and
+            subscript.value is node and
+            isinstance(subscript.slice, ast.Constant) and
+            subscript.slice.value == "smc" and
+            isinstance(assignment, ast.Assign) and
+            len(assignment.targets) == 1 and
+            assignment.targets[0] is subscript and
+            isinstance(assignment.value, ast.Constant) and
+            assignment.value.value is None)
+
+
 def scan(root: Path, protected=FORGE_ROOTS):
     """Scan protected roots and all statically reachable first-party modules.
 
@@ -112,6 +129,7 @@ def scan(root: Path, protected=FORGE_ROOTS):
             errors.append(f"{rel}: parse failed: {exc}")
             continue
         aliases = _aliases(tree)
+        parents = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
         imports = []
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
@@ -138,7 +156,7 @@ def scan(root: Path, protected=FORGE_ROOTS):
                         errors.append(f"{rel}:{node.lineno}: reflected module capability disallowed: {target}({receiver})")
             elif isinstance(node, ast.Attribute):
                 target = _symbol(node, aliases)
-                if target in DANGEROUS_ATTRS:
+                if target in DANGEROUS_ATTRS and not (target == "sys.modules" and _witness_import_poisoning_only(node, parents, rel)):
                     errors.append(f"{rel}:{node.lineno}: dynamic module capability disallowed: {target}")
             elif isinstance(node, ast.Constant) and type(node.value) is str:
                 literal = node.value
