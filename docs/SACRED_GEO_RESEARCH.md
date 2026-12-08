@@ -84,6 +84,31 @@ the schema carries the richer archival metadata.
 
 These are **measurement utilities**, not evidence of any Sacred Geo hypothesis.
 
+### Ill-conditioned orientation (issue #27)
+
+`initial_bearing_deg` is a *nominal mathematical* spherical bearing. Near coincident
+points, antipodes, and a polar origin, a very small coordinate error can cause a
+large azimuth change. An exactly rejected singularity does not make nearby
+observations trustworthy.
+
+`sacredgeo.assess_site_bearing(origin, destination)` uses the two
+`SiteRecord.coordinate_uncertainty_m` values as stated radial error bounds.
+If the combined error bounds reach a coincident or antipodal singularity, or
+the origin error bound reaches a pole, it returns `UNSTABLE` and **no bearing**.
+An exactly undefined nominal bearing returns `UNDEFINED` and no bearing.
+Only `NON_SINGULAR_WITHIN_DECLARED_BOUNDS` carries a nominal bearing, under
+the declared error assumptions. This label only excludes overlap with the three
+singularity families; it does **not** bound the bearing's angular error.
+
+A value of zero uncertainty is a mathematical idealization, **not** a claim
+that real site coordinates are exact. The assessment does not estimate
+confidence intervals, alignment significance, orientation survey errors,
+datum transformations, or ellipsoidal/geoid-model uncertainty.
+Future SG-001 H3 implementations must use the assessment and exclude
+`UNSTABLE` / `UNDEFINED` rows from confirmatory orientation statistics,
+with the exclusion policy preregistered. No H3 evidence-bearing pipeline
+is implemented or approved by this change.
+
 ## Next evidence-bearing milestone
 
 The next milestone should be a source-audited pilot dataset plus matched controls, followed by

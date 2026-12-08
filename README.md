@@ -19,20 +19,22 @@ The broader program explores exceptional symmetry, sacred geography, computation
 theology, symbolic research and AI-assisted discovery. These are research directions,
 not assertions that physical or metaphysical claims have been demonstrated.
 
-## Development status — 2026-11-30
+## Development status — 2026-12-07
 
-**Main is the v0.1 reference baseline.** Development results below belong to the
-linked branches and pull requests; they are not merged kernel capabilities.
+**Main contains the v0.1 reference kernel and the merged Sacred Geo baseline from PR #6.** Other development results remain on the linked branches and pull requests; draft candidates are not merged kernel capabilities.
 
 | Workstream | Development status |
 |---|---|
 | [PR #4 — formal verification and witness hardening](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/4) | Draft; review and integration pending |
 | [PR #5 — LOOM research bridge](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/5) | Draft; exact aggregation correction integrated; post-merge sweep and kernel CI passed at bcc272a; newer metadata gate pending CI |
-| [PR #6 — sacred geography](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/6) | Draft; degenerate-bearing and input-validation regressions passed |
+| [PR #6 — sacred geography](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/6) | **Merged into main** on Dec 7 (9b1a9c1); exact degeneracies and nonfinite coordinates rejected; issue #14 closed |
 | [PR #8 — R2 intake](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/8) | Draft; strict JSON wire validation passed; not independent reproduction |
 | [PR #9 — Albert algebra](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/9) | Draft; branch CI passed; 27 coordinates, 98,658 polarized Jordan cases, exact derivation nullity 52 |
 | [PR #10 — external research ecosystem](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/10) | Draft; research registry and interoperability work |
-| [PR #11 — exact rational aggregation](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/11) | Merged into the LOOM development branch, not main |
+| [PR #11 — exact rational aggregation](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/11) | Merged into the LOOM development branch, not main; issue #12 remains open |
+| [PR #25 — candidate typed evidence](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/25) | Draft; no R2 or v0.1 receipt migration |
+| [PR #26 — FORGE static dependency audit](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/26) | Draft; static controls do not provide runtime isolation |
+| [Issue #27 — near-singular geodesic stability](https://github.com/ryansctt1994-sudo/SacredGeoCore/issues/27) | Follow-up to #14; measured-site uncertainty guard under review |
 
 The Albert derivation dimension agrees with that of the compact Lie algebra f4;
 dimension alone does not identify Lie brackets or establish isomorphism.
@@ -51,7 +53,7 @@ again on the integrated LOOM branch at bcc272a.
 - [Audit issues #12–#23](https://github.com/ryansctt1994-sudo/SacredGeoCore/issues?q=is%3Aissue+%22%5BAudit%5D%22)
 
 The sweep establishes agreement within the tested grid, not universal runtime
-determinism. Versioned sampling, typed canonical encoding, transitive dependency
+determinism. The corrected aggregation exists on the LOOM branch, not main. Versioned sampling, typed canonical encoding, transitive dependency
 isolation, historical provenance and statistical-control redesign remain open.
 The candidate research metadata contract in PR #5 covers eleven current records
 and requires explicit assumptions, method, negative controls, uncertainty,
@@ -136,6 +138,7 @@ smc/exact/        L0  Q and quadratic-field towers with exact sign
 smc/geometry/     L1–L4  pentagram, vesica, Platonic solids
 smc/gematria/     GEC  normalization, systems, adversarial statistics
 smc/exceptional/  Cayley–Dickson ladder, derivation algebras
+sacredgeo/        Empirical site types, nominal geodesy; stability guard pending review
 smc/firewall.py   Claim Firewall          smc/receipts.py  L5 canonical receipts
 smc/reproduce.py  L6 comparator           smc/render.py    L7 SVG (floats only here)
 witness/          independent re-derivations — must not import smc
