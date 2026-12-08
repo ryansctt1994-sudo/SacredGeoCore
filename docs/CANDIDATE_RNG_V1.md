@@ -12,7 +12,7 @@ snapshots remain unchanged and must **not** be regenerated with this candidate.
 1. The seed is an unsigned integer in `[0, 2^128)`, encoded in **16 big-endian
    bytes**. Booleans are not valid seeds.
 2. For counter values 0, 1, ... encoded as **8 big-endian bytes**, concatenate
-   `b"SGC-RNG-v1\\x00"`, the seed bytes, and the counter bytes. SHA-256 each
+   `b"SGC-RNG-v1\x00"`, the seed bytes, and the counter bytes. SHA-256 each
    concatenation. Append whole 32-byte digest blocks to a persistent byte
    stream. Reading arbitrary byte counts consumes bytes consecutively.
 3. `randbelow(n)` accepts `1 <= n <= 2^64`. Read
