@@ -139,7 +139,7 @@ def scan(root: Path, protected=FORGE_ROOTS):
             elif isinstance(node, ast.Attribute):
                 target = _symbol(node, aliases)
                 if target in DANGEROUS_ATTRS:
-                    errors.append(f"{rel}:{node.lineno}: dynamic module capability disallowed: {target}
+                    errors.append(f"{rel}:{node.lineno}: dynamic module capability disallowed: {target}")
             elif isinstance(node, ast.Constant) and type(node.value) is str:
                 literal = node.value
                 if not any(c.isspace() for c in literal) and ("/" in literal or "." in literal or "\\" in literal):
