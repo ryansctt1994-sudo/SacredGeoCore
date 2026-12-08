@@ -73,10 +73,10 @@ class TestForgeImportClosure(unittest.TestCase):
                    "dynamic module capability")
 
     def test_witness_import_poisoning_is_allowlisted(self):
-        self.check({"witness/__main__.py": "import sys\\nsys.modules['smc'] = None\\n"})
+        self.check({"witness/__main__.py": "import sys\nsys.modules['smc'] = None\n"})
 
     def test_witness_cannot_set_arbitrary_sys_modules(self):
-        self.check({"witness/__main__.py": "import sys\\nsys.modules['research.bridge'] = object()\\n"},
+        self.check({"witness/__main__.py": "import sys\nsys.modules['research.bridge'] = object()\n"},
                    "dynamic module capability")
 
     def test_entrypoint_loader(self):
