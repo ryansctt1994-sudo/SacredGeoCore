@@ -41,6 +41,7 @@ def scan(root: Path) -> list[str]:
     issues = []
     if not package_dir.is_dir() or not (package_dir / "kernel.py").is_file():
         return ["smc/kernel.py: missing trusted receipt-producing package"]
+    modules = {_module_for(root, p) for p in package_dir.rglob("*.py")}
     for path in sorted(package_dir.rglob("*.py")):
         rel = path.relative_to(root).as_posix()
         module = _module_for(root, path)
@@ -59,6 +60,8 @@ def scan(root: Path) -> list[str]:
                     prefix = name.split(".")[0]
                     if prefix in DISALLOWED_MODULE_ROOTS:
                         issues.append(f"{rel}:{node.lineno}: dynamic-loader module disallowed: {name}")
+                    elif prefix == TRUSTED_PACKAGE and name not in modules:
+                        issues.append(f"{rel}:{node.lineno}: missing protected module: {name}")
                     elif prefix != TRUSTED_PACKAGE and prefix not in sys.stdlib_module_names:
                         issues.append(f"{rel}:{node.lineno}: unfingerprinted Python dependency: {name}")
             elif isinstance(node, ast.ImportFrom):
@@ -70,11 +73,15 @@ def scan(root: Path) -> list[str]:
                         continue
                     if resolved.split(".")[0] != TRUSTED_PACKAGE:
                         issues.append(f"{rel}:{node.lineno}: relative import escapes protected package: {resolved}")
+                    elif resolved not in modules:
+                        issues.append(f"{rel}:{node.lineno}: missing protected module: {resolved}")
                 else:
                     name = node.module or ""
                     prefix = name.split(".")[0]
                     if prefix in DISALLOWED_MODULE_ROOTS:
                         issues.append(f"{rel}:{node.lineno}: dynamic-loader module disallowed: {name}")
+                    elif prefix == TRUSTED_PACKAGE and name not in modules:
+                        issues.append(f"{rel}:{node.lineno}: missing protected module: {name}")
                     elif prefix != TRUSTED_PACKAGE and prefix not in sys.stdlib_module_names:
                         issues.append(f"{rel}:{node.lineno}: unfingerprinted Python dependency: {name}")
                 for alias in node.names:
