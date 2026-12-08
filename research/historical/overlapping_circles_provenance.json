@@ -1,0 +1,53 @@
+{
+  "object_id": "HIST.OVERLAPPING_CIRCLES.PROVENANCE.001",
+  "version": "0.1",
+  "standing": "SOURCE_BEARING_CANDIDATE",
+  "claim_type": "HISTORICAL",
+  "claim": "Overlapping/interlocking circle decoration is securely attested in ancient material culture. This establishes antiquity of the geometric motif, not antiquity of the modern name 'Flower of Life' or of modern esoteric interpretations.",
+  "sources": [
+    {
+      "source_id": "MET-36.3.11",
+      "title": "Circular Cosmetic Box with a Swivel Lid",
+      "institution": "The Metropolitan Museum of Art",
+      "date": "ca. 1491–1473 BCE",
+      "culture_context": "New Kingdom Egypt, Dynasty 18",
+      "url": "https://www.metmuseum.org/art/collection/search/548960",
+      "supports": "The Met describes the lid as incised with concentric and overlapping circles and dates the object to ca. 1491–1473 BCE."
+    },
+    {
+      "source_id": "MET-17.194.317",
+      "title": "Glass globular bottle",
+      "institution": "The Metropolitan Museum of Art",
+      "date": "3rd–4th century CE",
+      "culture_context": "Roman, Late Imperial",
+      "url": "https://www.metmuseum.org/art/collection/search/249555",
+      "supports": "The Met describes a pattern of 32 overlapping circles covering most of the body."
+    },
+    {
+      "source_id": "MET-19.102",
+      "title": "Glass jug decorated with intersecting circles",
+      "institution": "The Metropolitan Museum of Art",
+      "date": "2nd–3rd century CE",
+      "culture_context": "Roman, Imperial",
+      "url": "https://www.metmuseum.org/art/collection/search/250734",
+      "supports": "The Met describes nine interlocking circles with a dot at the center of each circle."
+    }
+  ],
+  "evidence_scope": [
+    "securely catalogued examples of ancient overlapping/interlocking-circle ornament",
+    "chronological evidence that such geometric motifs long predate modern sacred-geometry branding"
+  ],
+  "open_questions": [
+    "What is the earliest securely dated example matching a preregistered modern Flower-of-Life topology?",
+    "When is the English label 'Flower of Life' first attested?",
+    "Which ancient examples are decorative constructions versus objects with explicit textual cosmological meaning?",
+    "Is there evidence of historical transmission between specific artifact traditions?"
+  ],
+  "does_not_establish": [
+    "that the ancient makers called the motif 'Flower of Life'",
+    "that ancient Egyptian or Roman makers held modern sacred-geometry doctrines",
+    "direct transmission between the listed cultures",
+    "a nonordinary physical mechanism",
+    "that visual similarity alone proves shared religious meaning"
+  ]
+}

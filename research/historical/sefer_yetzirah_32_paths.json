@@ -1,0 +1,45 @@
+{
+  "object_id": "HIST.SEFER_YETZIRAH.32_PATHS.001",
+  "version": "0.1",
+  "standing": "SOURCE_BEARING_CANDIDATE",
+  "claim_type": "HISTORICAL",
+  "claim": "Sefer Yetzirah 1:1-2 presents creation through thirty-two wondrous paths and specifies ten sefirot belimah together with twenty-two foundational Hebrew letters.",
+  "sources": [
+    {
+      "source_id": "SEFARIA-SEFER-YETZIRAH-1.1",
+      "locator": "Sefer Yetzirah 1:1",
+      "url": "https://www.sefaria.org/Sefer_Yetzirah.1.1",
+      "supports": "The opening states thirty-two wondrous paths of wisdom and creation through three sefarim."
+    },
+    {
+      "source_id": "SEFARIA-SEFER-YETZIRAH-1.2",
+      "locator": "Sefer Yetzirah 1:2",
+      "url": "https://www.sefaria.org/Sefer_Yetzirah.1.2",
+      "supports": "The section identifies ten sefirot belimah and twenty-two foundational letters, including three mothers, seven doubles, and twelve simples."
+    }
+  ],
+  "arithmetic_structure": {
+    "paths": 32,
+    "sefirot": 10,
+    "foundational_letters": 22,
+    "identity": "32 = 10 + 22"
+  },
+  "evidence_scope": [
+    "textual attestation of the 32-path structure",
+    "textual attestation of ten sefirot belimah and twenty-two foundational letters",
+    "a historical anchor for later research on number/letter cosmology"
+  ],
+  "open_questions": [
+    "How do manuscript recensions differ in wording and arrangement?",
+    "How should sefirot belimah be interpreted in the earliest textual strata?",
+    "When do later Tree-of-Life diagrams with mapped paths become securely attested?",
+    "Which later correspondences are reception history rather than original textual content?"
+  ],
+  "does_not_establish": [
+    "that the familiar later Tree-of-Life diagram is already specified in Sefer Yetzirah 1:1-2",
+    "that early sefirot belimah are identical in meaning to every later Kabbalistic sefirot doctrine",
+    "that Tarot, planetary, chakra, or other modern cross-system correspondences are ancient",
+    "a physical mechanism",
+    "a computational ontology"
+  ]
+}

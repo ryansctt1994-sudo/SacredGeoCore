@@ -1,0 +1,46 @@
+{
+  "object_id": "HISTMATH.SRIYANTRA.CONCURRENCY.001",
+  "version": "0.1",
+  "standing": "SOURCE_BEARING_CORRECTION",
+  "claim_types": [
+    "HISTORICAL",
+    "MATH"
+  ],
+  "correction_of": "Any broad claim that exact planar concurrence for the nine-triangle Śrī Yantra is impossible.",
+  "corrected_claim": "Under the minimal concurrency conditions formalized in the modern mathematical literature, planar concurrent Śrī Yantras form a constructible family. Stronger uniqueness, extra-concentricity, congruence, or lineage-specific constraints are separate questions.",
+  "sources": [
+    {
+      "source_id": "CHIODO-2021-CRMATH-163",
+      "title": "On the construction of the Śrī Yantra",
+      "author": "Alessandro Chiodo",
+      "year": 2021,
+      "doi": "10.5802/crmath.163",
+      "url": "https://doi.org/10.5802/crmath.163",
+      "supports": [
+        "the paper defines minimal concurrence/contact conditions for nine isosceles triangles",
+        "the abstract states a straightedge-and-compass construction of concurrent Śrī Yantras",
+        "the construction problem is related to an Apollonius circle-line-point problem",
+        "the minimal concurrent family has four real degrees of freedom up to scale/congruence",
+        "traditional construction methods discussed in the paper can miss some exact conditions"
+      ]
+    }
+  ],
+  "evidence_scope": [
+    "correction of the broad planar-impossibility claim",
+    "existence of a family of exact concurrent planar constructions under stated minimal conditions",
+    "distinction between minimal concurrency and stronger auxiliary conditions"
+  ],
+  "open_questions": [
+    "Which exact condition set should SacredGeoCore adopt as its canonical computational object?",
+    "Can Chiodo's construction be independently reimplemented with exact algebraic objects rather than floating residuals?",
+    "Which lineage-specific traditional construction constraints are historically attested and mathematically compatible?",
+    "Which stronger conditions yield uniqueness, if any?"
+  ],
+  "does_not_establish": [
+    "that every traditional drawing is exactly concurrent",
+    "that all historical schools used one identical construction",
+    "that a unique canonical Śrī Yantra exists",
+    "that geometry establishes theological or physical claims",
+    "that all additional constraints proposed in later literature are simultaneously satisfiable"
+  ]
+}

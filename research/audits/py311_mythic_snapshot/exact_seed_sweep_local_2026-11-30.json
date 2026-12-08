@@ -1,0 +1,47 @@
+{
+  "audit_id": "CMA-AUDIT-001.EXACT_AGGREGATION",
+  "target_ref": "c4a3703e0e4bbaa2189da66c8041e4f8b5337819",
+  "runtime": "CPython 3.13.5",
+  "execution_scope": "Local reproduction using manually transcribed relevant functions and model parameters retrieved from target branch; not a full Git checkout (network DNS unavailable). CI harness uses actual checked-out source.",
+  "seeds": [
+    0,
+    200
+  ],
+  "seed_stop_exclusive": true,
+  "trial_counts": [
+    50,
+    100,
+    200,
+    300,
+    400,
+    500,
+    1000
+  ],
+  "channels": [
+    "neutral",
+    "salience_selected"
+  ],
+  "field_cases": 11200,
+  "legacy_raw_differences": 4613,
+  "legacy_round12_failures": [
+    [
+      113,
+      true,
+      200,
+      "precision"
+    ],
+    [
+      160,
+      true,
+      400,
+      "precision"
+    ]
+  ],
+  "exact_failures": [],
+  "exact_fields_sha256": "fe5e43ac872e8fcd11f8399582492d03e5e5ea3ea5e2cec2fc67093183a7ddbf",
+  "verdict": "NO_COUNTEREXAMPLE_IN_TESTED_GRID",
+  "cross_runtime_actual_execution": "PENDING_CI",
+  "independent_reproduction": "NOT_ESTABLISHED",
+  "authority": "O0",
+  "promotion": "HOLD"
+}

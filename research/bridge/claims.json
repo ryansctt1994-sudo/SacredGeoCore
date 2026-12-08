@@ -1,0 +1,98 @@
+{
+  "schema_version": "LOOM-BRIDGE/0.1",
+  "standing": "CANDIDATE_UNRATIFIED",
+  "evidentiary": false,
+  "authority": "O0",
+  "claims": [
+    {
+      "id": "LOOM.PENTAGRAM.RECURSIVE_PROPORTION.001",
+      "title": "Pentagram as symbolic recursive proportion",
+      "claim_type": "SYMBOLIC",
+      "evidentiary": false,
+      "depends_on": [
+        "SGC.PENTAGRAM.PHI"
+      ],
+      "statement": "The exact phi relations verified in the regular pentagram may be used symbolically as a model of nested proportional recurrence.",
+      "interpretation": "A structure can repeat a proportional relation across scales while preserving distinguishable parts.",
+      "does_not_establish": [
+        "phi is a universal spiritual constant",
+        "pentagrams cause nonordinary physical effects",
+        "all historical pentagram traditions shared this interpretation",
+        "a theological proposition is proved by the ratio"
+      ],
+      "status": "OPEN_INTERPRETATION"
+    },
+    {
+      "id": "LOOM.VESICA.RELATIONAL_EMERGENCE.001",
+      "title": "Vesica as symbolic relational emergence",
+      "claim_type": "SYMBOLIC",
+      "evidentiary": false,
+      "depends_on": [
+        "SGC.VESICA"
+      ],
+      "statement": "The verified two-circle construction may be used symbolically to represent differentiation arising through relation.",
+      "interpretation": "Neither circle ceases to be itself; the shared construction creates new exact structure from their relation.",
+      "does_not_establish": [
+        "the Vesica has one universal historical meaning",
+        "the geometry produces a nonordinary energy field",
+        "visual resemblance proves historical transmission",
+        "the square-root-of-three ratio carries divine intent"
+      ],
+      "status": "OPEN_INTERPRETATION"
+    },
+    {
+      "id": "LOOM.PLATONIC.DUALITY.001",
+      "title": "Platonic duality as symbolic reciprocal perspective",
+      "claim_type": "PHILOSOPHICAL",
+      "evidentiary": false,
+      "depends_on": [
+        "SGC.PLATONIC"
+      ],
+      "statement": "The exact dual relationships among regular convex solids may be used as a philosophical analogy for reciprocal descriptions that preserve structure without identity.",
+      "interpretation": "Dual structures can be related systematically while remaining non-identical objects.",
+      "does_not_establish": [
+        "the Platonic solids exhaust physical ontology",
+        "classical elemental assignments are physical mechanisms",
+        "mathematical duality proves metaphysical dualism",
+        "ancient symbolic systems are computationally identical"
+      ],
+      "status": "OPEN_INTERPRETATION"
+    },
+    {
+      "id": "LOOM.GEMATRIA.ECHAD_AHAVA.001",
+      "title": "Echad/Ahava equality as homiletic association",
+      "claim_type": "THEOLOGICAL",
+      "evidentiary": false,
+      "depends_on": [
+        "GEC.HEBREW.SYSTEMS"
+      ],
+      "statement": "The verified standard-value equality אחד = אהבה = 13 may be used as a homiletic association between 'one' and 'love'.",
+      "interpretation": "The numerical equality can support reflection on unity and love when explicitly presented as interpretation.",
+      "does_not_establish": [
+        "the equality proves a doctrine",
+        "the equality establishes divine intent",
+        "all Hebrew textual traditions assign the same significance",
+        "the number 13 has a demonstrated physical mechanism"
+      ],
+      "status": "OPEN_INTERPRETATION"
+    },
+    {
+      "id": "LOOM.HURWITZ.PROPERTY_LOSS.001",
+      "title": "Hurwitz ladder as analogy for capability with lost guarantees",
+      "claim_type": "PHILOSOPHICAL",
+      "evidentiary": false,
+      "depends_on": [
+        "EXM.HURWITZ_LADDER"
+      ],
+      "statement": "The verified loss of algebraic properties along the Cayley-Dickson ladder may be used as an analogy for systems that gain expressive capacity while losing earlier guarantees.",
+      "interpretation": "More structure or dimensionality need not monotonically preserve every invariant; design claims should track which guarantees survive each extension.",
+      "does_not_establish": [
+        "AI systems follow the Cayley-Dickson construction",
+        "algebraic property loss predicts social or physical behavior",
+        "exceptional algebra proves a Cosmic Loom metaphysics",
+        "mathematical elegance establishes physical truth"
+      ],
+      "status": "OPEN_INTERPRETATION"
+    }
+  ]
+}

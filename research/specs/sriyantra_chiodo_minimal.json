@@ -1,0 +1,158 @@
+{
+  "spec_id": "SGC.SRIYANTRA.CHIODO.MINIMAL_CONCURRENCY/0.1",
+  "standing": "SOURCE_DERIVED_SPECIFICATION",
+  "source": {
+    "title": "On the construction of the Śrī Yantra",
+    "author": "Alessandro Chiodo",
+    "year": 2021,
+    "doi": "10.5802/crmath.163",
+    "url": "https://doi.org/10.5802/crmath.163"
+  },
+  "triangle_indexing": {
+    "triangles": [
+      "t1",
+      "t2",
+      "t3",
+      "t4",
+      "t5",
+      "t6",
+      "t7",
+      "t8",
+      "t9"
+    ],
+    "downward": [
+      "t1",
+      "t2",
+      "t3",
+      "t4",
+      "t5"
+    ],
+    "upward": [
+      "t6",
+      "t7",
+      "t8",
+      "t9"
+    ],
+    "common_vertical_axis": true
+  },
+  "conditions": {
+    "i": {
+      "description": "t3 and t7 are inscribed in the same outer circle.",
+      "triangles": [
+        "t3",
+        "t7"
+      ]
+    },
+    "ii": {
+      "description": "The apex of the first triangle is the base point of the second triangle.",
+      "ordered_pairs": [
+        [
+          "t8",
+          "t1"
+        ],
+        [
+          "t6",
+          "t2"
+        ],
+        [
+          "t9",
+          "t3"
+        ],
+        [
+          "t1",
+          "t6"
+        ],
+        [
+          "t5",
+          "t7"
+        ],
+        [
+          "t4",
+          "t8"
+        ],
+        [
+          "t2",
+          "t9"
+        ]
+      ]
+    },
+    "iii": {
+      "description": "On each side of the symmetry axis, the leg of the downward triangle t', the base of t'', and the leg of the upward triangle t''' share exactly one point.",
+      "triples": [
+        [
+          "t1",
+          "t2",
+          "t7"
+        ],
+        [
+          "t2",
+          "t3",
+          "t7"
+        ],
+        [
+          "t1",
+          "t3",
+          "t8"
+        ],
+        [
+          "t1",
+          "t4",
+          "t6"
+        ],
+        [
+          "t1",
+          "t5",
+          "t9"
+        ],
+        [
+          "t4",
+          "t6",
+          "t9"
+        ],
+        [
+          "t2",
+          "t7",
+          "t9"
+        ],
+        [
+          "t3",
+          "t7",
+          "t8"
+        ],
+        [
+          "t3",
+          "t8",
+          "t9"
+        ],
+        [
+          "t4",
+          "t4",
+          "t8"
+        ],
+        [
+          "t5",
+          "t5",
+          "t6"
+        ],
+        [
+          "t2",
+          "t6",
+          "t6"
+        ]
+      ]
+    }
+  },
+  "source_summary": {
+    "minimal_family_degrees_of_freedom": 4,
+    "construction_class": "straightedge_and_compass family under the paper's minimal conditions",
+    "stronger_conditions_separate": true
+  },
+  "next_implementation_target": "Represent a normalized isosceles-triangle family, construct the contact/concurrence graph, and independently reproduce at least one valid member before attempting a general solver.",
+  "does_not_establish": [
+    "uniqueness of the Śrī Yantra",
+    "historical use of this exact modern formalization by all traditions",
+    "satisfaction of Kulaichev's additional conditions",
+    "theological meaning",
+    "physical efficacy"
+  ]
+}

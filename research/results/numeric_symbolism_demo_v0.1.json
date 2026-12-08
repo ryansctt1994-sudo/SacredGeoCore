@@ -1,0 +1,47 @@
+{
+  "claim_type": "STATISTICAL",
+  "coverage_count": 381,
+  "coverage_fraction": "381/500",
+  "does_not_establish": [
+    "that 369 or 432 are meaningless in every tradition",
+    "that no historical author intentionally used those numbers",
+    "that a particular physical hypothesis involving those numbers is false",
+    "that randomized palettes model any specific historical corpus",
+    "divine intent or absence of divine intent"
+  ],
+  "experiment_id": "DEMO.NUMERIC.SEARCHSPACE.001",
+  "focal_examples": {
+    "369": "((9*40)+9)",
+    "432": "((6-3)*144)"
+  },
+  "interpretation_rule": "A focal target being reachable is weak evidence when the admissible search grammar reaches a large fraction of possible targets or when matched random palettes often reach the same target.",
+  "null": {
+    "both_hit_count": 68,
+    "coverage_max": 433,
+    "coverage_mean": 355.615,
+    "coverage_min": 269,
+    "seed": 20261130,
+    "target_hit_counts": {
+      "369": 105,
+      "432": 120
+    },
+    "trials": 200
+  },
+  "scope": "Synthetic methodology demo only; not a historical, theological, or physical test of 369 or 432.",
+  "symbolic_palette": [
+    3,
+    6,
+    9,
+    13,
+    26,
+    40,
+    64,
+    72,
+    111,
+    144
+  ],
+  "target_range": [
+    1,
+    500
+  ]
+}
