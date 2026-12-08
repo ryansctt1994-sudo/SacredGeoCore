@@ -2,7 +2,7 @@ import copy
 import unittest
 from fractions import Fraction
 
-from smc.typed_evidence import (DOMAIN, ENCODING, canonical_typed_bytes,
+from r2.typed_evidence import (DOMAIN, ENCODING, canonical_typed_bytes,
                                 envelope, parse_json, typed_digest)
 
 
