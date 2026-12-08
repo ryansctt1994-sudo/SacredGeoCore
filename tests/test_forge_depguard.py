@@ -27,6 +27,10 @@ class TestForgeImportClosure(unittest.TestCase):
         else:
             self.assertTrue(any(phrase in issue for issue in issues), issues)
 
+    def test_actual_forge_dependency_closure(self):
+        root = Path(__file__).resolve().parents[1]
+        self.assertEqual(scan(root), [])
+
     def test_safe_stdlib_and_firstparty_chain(self):
         self.check({"smc/__init__.py": "", "smc/core.py": "from . import util\n",
                     "smc/util.py": "import fractions\n", "witness/core.py": "import smc.core\n"})
