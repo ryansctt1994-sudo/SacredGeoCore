@@ -29,6 +29,12 @@ through first-party helper modules. Fail-closed checks reject:
 
 Adversarial fixtures include direct, relative, alias, transitive,
 dynamic, literal path, third-party and benign negative controls.
+Additional negative fixtures reject assignments such as `loader =
+importlib.import_module`, reflection through `getattr(importlib, ...)`,
+`sys.modules`, entry-point discovery, and checked-in interpreter
+startup hooks (`.pth`, `sitecustomize.py`, `usercustomize.py`).
+These are only finite recognized patterns, not an exhaustive Python
+execution-capability proof.
 
 ## Limits and runtime boundary
 
