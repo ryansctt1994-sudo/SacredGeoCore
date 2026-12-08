@@ -60,6 +60,26 @@ class TestForgeImportClosure(unittest.TestCase):
     def test_literal_dynamic_reference(self):
         self.check({"smc/core.py": "open('research/bridge/claims.json')\n"}, "forbidden literal")
 
+    def test_assigned_importlib_alias_bypass(self):
+        self.check({"smc/core.py": "import importlib\nloader = importlib.import_module\nloader('re'+'search.bridge')\n"},
+                   "dynamic module capability")
+
+    def test_getattr_importlib_bypass(self):
+        self.check({"smc/core.py": "import importlib\ngetattr(importlib, 'import_' + 'module')('research.bridge')\n"},
+                   "reflected module capability")
+
+    def test_sys_modules_bypass(self):
+        self.check({"smc/core.py": "import sys\nm = sys.modules\n"},
+                   "dynamic module capability")
+
+    def test_entrypoint_loader(self):
+        self.check({"smc/core.py": "from importlib.metadata import entry_points\nx = entry_points()\n"},
+                   "unreviewed import capability")
+
+    def test_pth_startup_hook(self):
+        self.check({"smc/core.py": "pass\n", "startup.pth": "import research.bridge\n"},
+                   "interpreter startup hook")
+
     def test_unknown_thirdparty_fails_closed(self):
         self.check({"smc/core.py": "import unreviewed_dependency\n"}, "unreviewed external import")
 
