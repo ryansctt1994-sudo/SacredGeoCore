@@ -1,0 +1,5 @@
+name = "SMCProofs"
+defaultTargets = ["SMCProofs"]
+
+[[lean_lib]]
+name = "SMCProofs"

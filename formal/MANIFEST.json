@@ -1,0 +1,77 @@
+{
+  "channel": "formal_proof",
+  "checked_by": "GitHub Actions job `lean`: lake build, then `#print axioms` must match each theorem's recorded axiom set exactly (and never include sorryAx)",
+  "local_status": "NOT CHECKED LOCALLY: no Lean toolchain in the authoring environment",
+  "prover": "Lean 4 (core only, no Mathlib)",
+  "relation_to_receipts": "parallel evidence; receipts are not modified by this channel",
+  "sources": {
+    "lean/Audit.lean": "908d398533e06b1ee2338c0a8157f50f0b19f273ab4c860e5ed5d800a5aedc9f",
+    "lean/SMCProofs.lean": "35ec097fa4bf00d8ba9b7228f777b9debe31fa7f99f722bf553aa1c2617d2857",
+    "lean/SMCProofs/Pentagon.lean": "8600594d782cb307fbe2506d7af4641a9e4d79f004bda046d2fd29a97d80cd4d",
+    "lean/SMCProofs/Phi.lean": "b3bfb01ed42ad8a4c9813e0fd9b1af0663b0f915693c9c90eef2cc74ecd79545",
+    "lean/SMCProofs/Schlafli.lean": "d76656388cf1c0f1e055d43aa318df8ade6fe4f1ef1984df62310fae8ca63a2f",
+    "lean/lakefile.toml": "78cc82cdec30e40a712d37281c76ff8cfda0ac8ad2c8fb89cf4cfaa1f8c8c7af",
+    "lean/lean-toolchain": "aff3a276fcd1daa6f311e07baf168d5c0c89a3ddad4cd4e8de3e2ec779504e46"
+  },
+  "theorems": [
+    {
+      "axioms": [],
+      "bears_on": "SGC.PENTAGRAM.PHI",
+      "covers": "the defining identity of φ in the exact model",
+      "statement": "φ² = φ + 1 in ℤ[φ]",
+      "theorem": "SMC.ZPhi.phi_sq"
+    },
+    {
+      "axioms": [],
+      "bears_on": "SGC.PENTAGRAM.PHI",
+      "covers": "1/φ = φ − 1",
+      "statement": "φ(φ − 1) = 1",
+      "theorem": "SMC.ZPhi.phi_unit"
+    },
+    {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "bears_on": "SGC.PENTAGRAM.PHI",
+      "covers": "Fibonacci coordinates of all powers of φ (by induction)",
+      "statement": "∀ n, φⁿ⁺¹ = Fₙ + Fₙ₊₁φ",
+      "theorem": "SMC.ZPhi.phi_pow"
+    },
+    {
+      "axioms": [],
+      "bears_on": "SGC.PENTAGRAM.PHI",
+      "covers": "2cos72° input value satisfies its minimal polynomial",
+      "statement": "(φ−1)² + (φ−1) − 1 = 0",
+      "theorem": "SMC.ZPhi.twoCos72_minpoly"
+    },
+    {
+      "axioms": [],
+      "bears_on": "SGC.PENTAGRAM.PHI",
+      "covers": "the golden ratio of the pentagon, squared, from the chord-law values",
+      "not_covered": "the trigonometric values themselves; passing from squares to positive lengths",
+      "statement": "diagonal² = φ²·side² (chord law values)",
+      "theorem": "SMC.ZPhi.diag2_eq_phi_sq_side2"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bears_on": "SGC.PLATONIC",
+      "covers": "the arithmetic classification, for all natural p, q",
+      "not_covered": "equivalence of the angle condition with the inequality; existence of each solid",
+      "statement": "3 ≤ p, 3 ≤ q, (p−2)(q−2) < 4  ↔  {p,q} ∈ the five",
+      "theorem": "SMC.classification"
+    },
+    {
+      "axioms": [],
+      "bears_on": "SGC.PLATONIC",
+      "covers": "count",
+      "statement": "the list has 5 distinct entries",
+      "theorem": "SMC.exactly_five"
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.15.0"
+}

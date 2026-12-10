@@ -79,7 +79,7 @@ For every reproduced object, emit a JSON record:
 | `EXM.HURWITZ_LADDER` | `73090ff810f0e15ea6fcc55e5b72ffd75b30a0163efac3defc15b62639211cb6` |
 | `EXM.DERIVATIONS` | `63051131ea48e98d4d5f532e2e61e2f61e982cf6e2d796ccc5b225e8f3fc912a` |
 | `EXM.DERIVATIONS.SEDENION` | `b187d0af5c23cad5cdd1fdc56883580e863012286e53f7ef0bfda2dcf387b6e3` |
-| `FW.SELFTEST` | `e9bb9eea70fb7aa7210426ad05cc1daccbdfe903b29436103a0c15a70db079a5` |
+| `FW.SELFTEST` | `74167860d4e9633eefb384d0dd794f88552892ccb1bd797029ad104323d3012b` |
 
 ## Object-specific minimums
 
@@ -107,8 +107,10 @@ Cayley-Dickson convention is acceptable if normalization produces the same speci
 
 ### Claim Firewall
 
-The reproducer must implement the public policy semantics independently and execute the nine
-published cases. Hard-coding the expected true/false vector is not an R2 reproduction.
+The reproducer must implement the policy and reason-code semantics in `docs/CLAIM_FIREWALL.md`
+independently. It must evaluate the claim graph in `data/firewall_cases.json` and reproduce, for
+all 15 claims, both the verdict and the exact set of reason codes. Hard-coding the expected
+true/false vector, or the expected code sets, is not an R2 reproduction.
 
 ## Acceptance states
 

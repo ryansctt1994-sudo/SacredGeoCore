@@ -48,7 +48,7 @@ committed report to match exactly.
 | level | meaning | status |
 |---|---|---|
 | R0 | single implementation | — |
-| R1 | implementation-diverse witness in the same project | **achieved for 9 of 9 objects** |
+| R1 | implementation-diverse witness in the same project | **achieved for 9 of 9 objects** (strengthened: reasons/structure, mutation-tested) |
 | R2 | independent reproduction by a separate party | **NOT ESTABLISHED** |
 
 A witness emits `{object_id: {invariants, invariants_digest, self_checks_passed}}`. The

@@ -60,19 +60,19 @@
       "object_id": "EXM.DERIVATIONS.SEDENION",
       "primary_invariants_digest": "b187d0af5c23cad5cdd1fdc56883580e863012286e53f7ef0bfda2dcf387b6e3",
       "verdict": "AGREE",
-      "witness": "smc-witness-r1/0.2",
+      "witness": "smc-witness-r1/0.3",
       "witness_invariants_digest": "b187d0af5c23cad5cdd1fdc56883580e863012286e53f7ef0bfda2dcf387b6e3"
     },
     {
       "object_id": "FW.SELFTEST",
-      "primary_invariants_digest": "e9bb9eea70fb7aa7210426ad05cc1daccbdfe903b29436103a0c15a70db079a5",
+      "primary_invariants_digest": "74167860d4e9633eefb384d0dd794f88552892ccb1bd797029ad104323d3012b",
       "verdict": "AGREE",
-      "witness": "smc-witness-r1/0.2",
-      "witness_invariants_digest": "e9bb9eea70fb7aa7210426ad05cc1daccbdfe903b29436103a0c15a70db079a5"
+      "witness": "smc-witness-r1/0.3",
+      "witness_invariants_digest": "74167860d4e9633eefb384d0dd794f88552892ccb1bd797029ad104323d3012b"
     }
   ],
   "report": "SMC reproduction report",
-  "report_digest": "0d49e2680190c1b3d3f80188e74ad75f3a72cb5e48d82b99f64cac7ed5b3f63e",
+  "report_digest": "4e51834470d6a62cccfd1fc7ff6ed62951a9ae7431c04a9fc668cc463b6f0960",
   "summary": {
     "AGREE": 9,
     "DISAGREE": 0,
