@@ -55,6 +55,25 @@ The tones are bare sine waves. Real instruments add overtones, including octaves
 the notes the Flower does not have. The Flower does have *double* octaves (1, 4, 16), so listen for a gap
 where the single octave should be. The choice of chords, loudness and range is taste, not mathematics.
 
+### A song made only of the Flower
+
+    python -m research.lab.flower_song song.wav
+
+![The score](../research/renders/flower_song.svg)
+
+A one-minute piece. It walks once round rings 3, 4, 5 and 6 of the Flower's grid and back in, always to a neighbouring
+point. The pitch is the squared distance from the centre, and left and right are left and right in the figure. Because
+the Flower has six-fold symmetry, each ring is one short phrase heard six times.
+
+- **The instrument is made of the Flower too.** Its overtones are 1, 3, 4 and 7. Squared distances in this grid multiply to
+  squared distances, so overtones never leave the grid, and no two sounds are ever an octave, a fifth or a major third apart.
+- **Its familiar chords stand upside down.** A chord built on a fifth is impossible, but turned over, so that the fifth
+  becomes a fourth, it can fit: 7:9:12 is the minor-like chord 6:7:9, and 21:28:36 is the major-like chord 14:18:21.
+- The four rings hold 18 + 24 + 30 + 36 = 108 points, the number of beads on a traditional prayer string. The rings were
+  picked for their pitch range, so this is a coincidence, and a good example of how easily such things turn up.
+
+The route comes from the geometry. The tempo, chords and loudness are choices.
+
 ## Opinions
 
 - The figures people call images of unity, the Flower and the Sri Yantra, really are one line. The one that is a web of
