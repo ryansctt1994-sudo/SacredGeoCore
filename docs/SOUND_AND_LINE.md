@@ -39,6 +39,22 @@ Because 5 is blocked in the triangular grid, its distances never have the ratio 
 golden ratio itself is a different matter: it is never a ratio of distances in any of these grids, because their squared
 distances are whole numbers and φ² is irrational.
 
+### Listen
+
+    python -m research.lab.grid_sounds some_folder
+
+This writes one WAV file per grid, and one with all four in a row. The audio is not stored in the repository. Each
+file has three parts:
+
+1. the grid's squared distances up to 16, as notes from low to high, at 110 Hz times the squared distance;
+2. all of them together, with distances shared by more points louder;
+3. a short chord that belongs to that grid, starting from 220 Hz: 4:5:8 for squares, 2:3:4 for paper
+   rectangles, 3:4:7 for the Flower and the major chord 4:5:6 for 1 : √5.
+
+The tones are bare sine waves. Real instruments add overtones, including octaves and fifths, which would put back exactly
+the notes the Flower does not have. The Flower does have *double* octaves (1, 4, 16), so listen for a gap
+where the single octave should be. The choice of chords, loudness and range is taste, not mathematics.
+
 ## Opinions
 
 - The figures people call images of unity, the Flower and the Sri Yantra, really are one line. The one that is a web of
