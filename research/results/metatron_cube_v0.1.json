@@ -1,0 +1,268 @@
+{
+  "checks": {
+    "flower_intersections_all_on_lattice": true,
+    "icosahedron_dodecahedron_excluded": true,
+    "icosahedron_needs_hexagon_ratio_phi": true,
+    "k13_has_78_segments": true,
+    "metatron_centres_are_flower_centres": true,
+    "tetrahedron_cube_octahedron_found": true
+  },
+  "claim_type": "MATH",
+  "coordinates": "(x, y) means x + y*exp(i*pi/3)",
+  "does_not_establish": [
+    "anything about points constructed with a compass as well as a straightedge",
+    "that approximate drawings of all five solids are impossible",
+    "historical origin, age or intended meaning of either figure",
+    "independent reproduction (R2)"
+  ],
+  "flower_of_life": {
+    "circles": 19,
+    "flower_centres_unused_by_metatron": 6,
+    "intersection_points": 31,
+    "intersections_all_on_lattice": true,
+    "metatron_centres_among_flower_centres": 13,
+    "tangent_pairs": 27,
+    "unused_centre_squared_distance": [
+      3
+    ],
+    "vesica_pairs": 42
+  },
+  "golden_obstruction": {
+    "dodecahedron": {
+      "every_cross_ratio_irrational": true,
+      "every_pentagon_plane_has_a_distinct_parallel_partner": true,
+      "excluded_from_every_projection": true,
+      "pentagon_normals_span_space": true,
+      "regular_pentagons": 12
+    },
+    "icosahedron": {
+      "every_cross_ratio_irrational": true,
+      "every_pentagon_plane_has_a_distinct_parallel_partner": true,
+      "excluded_from_every_projection": true,
+      "pentagon_normals_span_space": true,
+      "regular_pentagons": 12
+    }
+  },
+  "icosahedron_down_a_3_fold_axis": {
+    "inner_times_phi_is_a_60_degree_turn_of_outer": true
+  },
+  "metatrons_cube": {
+    "distinct_lines": 39,
+    "line_crossing_points": 313,
+    "points": 13,
+    "segments": 78
+  },
+  "object_id": "LAB.METATRON.PLATONIC",
+  "orthographic_views_on_the_13_centres": {
+    "cube": {
+      "exact_views": 2,
+      "representatives": [
+        [
+          [
+            -2,
+            0
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            0,
+            -2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            -2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "views_up_to_symmetry": 2,
+      "views_with_all_vertices_distinct": 0
+    },
+    "octahedron": {
+      "exact_views": 2,
+      "representatives": [
+        [
+          [
+            -2,
+            0
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            0,
+            -2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            -2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "views_up_to_symmetry": 2,
+      "views_with_all_vertices_distinct": 2
+    },
+    "tetrahedron": {
+      "exact_views": 10,
+      "representatives": [
+        [
+          [
+            -2,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            -1
+          ]
+        ],
+        [
+          [
+            -2,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            -2
+          ]
+        ],
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ]
+      ],
+      "views_up_to_symmetry": 3,
+      "views_with_all_vertices_distinct": 10
+    }
+  },
+  "square_roots_from_line_circle_meetings": {
+    "flower_circles_radius_1": [
+      1,
+      3,
+      7
+    ],
+    "metatron_circles_radius_1/2": [
+      1,
+      3,
+      7
+    ]
+  },
+  "standing": "RESEARCH_SNAPSHOT_NOT_A_RECEIPT",
+  "status": "PASS",
+  "version": "0.1"
+}

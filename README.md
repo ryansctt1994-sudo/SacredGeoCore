@@ -114,6 +114,16 @@ Two results worth noticing:
 
 <p align="center"><img src="renders/pentagram.svg" width="360"> <img src="renders/vesica.svg" width="420"></p>
 
+## Research result: Metatron's Cube
+
+It is often said that all five Platonic solids are inside Metatron's Cube. Exactly three are:
+the tetrahedron, cube and octahedron. The icosahedron and dodecahedron cannot be, in any
+projection, because their pentagons need √5 and the figure's points are rational in lattice
+coordinates. See [the write-up and proof](docs/METATRON_CUBE.md). This is a research
+snapshot outside the v0.1 receipts, not an R2 result.
+
+<p align="center"><img src="research/renders/metatron_platonic.svg" width="640"></p>
+
 ## Additional assurance checks (non-promoting)
 
 The committed historical receipt verification remains authoritative for the
@@ -177,6 +187,7 @@ smc/gematria/     GEC  normalization, systems, adversarial statistics
 smc/exceptional/  Cayley–Dickson ladder, derivation algebras
 sacredgeo/        Empirical site types, nominal geodesy, singularity guard and record validator
 candidate_protocols/  Unratified versioned RNG; not used by v0.1 receipts
+research/         Research snapshots and lab code; not used by v0.1 receipts
 audits/           Dependency, strict-policy, attestation and container conformance checks
 smc/firewall.py   Claim Firewall          smc/receipts.py  L5 canonical receipts
 smc/reproduce.py  L6 comparator           smc/render.py    L7 SVG (floats only here)
