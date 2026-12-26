@@ -8,7 +8,7 @@ orientation study (SG-001 H3) a fabricated bearing is evidence contamination.
 import math
 import unittest
 
-from sacredgeo.site import SiteRecord, great_circle_km, initial_bearing_deg
+from sacredgeo.site import SiteRecord, angular_difference_deg, great_circle_km, initial_bearing_deg
 
 
 class TestDegenerateBearings(unittest.TestCase):
@@ -73,6 +73,26 @@ class TestSiteRecordValidation(unittest.TestCase):
     def test_boolean_coordinates_rejected(self):
         with self.assertRaises((TypeError, ValueError)): 
             self._rec(latitude_deg=True, longitude_deg=False).validate()
+
+    def test_malformed_fields_raise_value_error(self):
+        # Includes a NaN year, which used to slip past the start <= end check.
+        cases = [{"site_id": None}, {"name": 7}, {"site_type": None}, {"source_uri": " "},
+                 {"evidence_grade": ["A"]}, {"coordinate_uncertainty_m": 10 ** 400},
+                 {"date_start_year": math.nan, "date_end_year": 3},
+                 {"date_start_year": True}, {"date_end_year": 2.5}]
+        for kw in cases:
+            with self.subTest(**kw), self.assertRaises(ValueError):
+                self._rec(**kw).validate()
+
+    def test_valid_chronology_still_accepted(self):
+        self._rec(date_start_year=-3000, date_end_year=-2500).validate()
+        self._rec(date_start_year=-3000).validate()
+
+
+class TestAngularDifference(unittest.TestCase):
+    def test_overflowing_difference_is_rejected_not_nan(self):
+        with self.assertRaises(ValueError):
+            angular_difference_deg(1e308, -1e308)
 
 
 if __name__ == "__main__":

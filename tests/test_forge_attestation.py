@@ -1,5 +1,4 @@
 """Deterministic and adversarial tests for the independent v1 SHA-256 inventory."""
-import json
 import tempfile
 import unittest
 from pathlib import Path

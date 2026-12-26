@@ -41,6 +41,13 @@ read outside the narrow loader, or an environment-compromised runner are
 not proven absent. A passing policy check proves only the specified finite
 patterns were not found in the inspected checkout.
 
+## Stricter companion check
+
+`python -m audits.strict_v1` adds an allowlist over the same sources. It catches forms this
+denylist misses, such as `from sys import modules`, `builtins.exec(...)` and file reads
+outside the declared loaders. It is a separate module because `audits/receipt_boundary.py`
+is pinned by the v1 attestation. It is still static analysis with the limits above.
+
 ## Before expanding the receipt producer
 
 A future receipt implementation that requires a helper outside `smc/`

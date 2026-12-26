@@ -6,7 +6,6 @@ formal isolation proof. An available, trusted Docker daemon is required.
 from __future__ import annotations
 
 import argparse
-import os
 from pathlib import Path
 import shutil
 import subprocess

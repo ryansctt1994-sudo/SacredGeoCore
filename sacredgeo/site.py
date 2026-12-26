@@ -17,8 +17,23 @@ EARTH_MEAN_RADIUS_KM = 6371.0088
 EVIDENCE_GRADES = {"A", "B", "C", "D", "UNVERIFIED"}
 
 def _finite_number(value, name):
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value):
+    try:
+        ok = not isinstance(value, bool) and isinstance(value, (int, float)) and isfinite(value)
+    except OverflowError:  # int too large for a float
+        ok = False
+    if not ok:
         raise ValueError(f"{name} must be a finite real number")
+
+
+def _nonempty_text(value, name):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{name} must be a non-empty string")
+
+
+def _optional_year(value, name):
+    # The JSON site-record schema allows only an integer or null.
+    if value is not None and type(value) is not int:
+        raise ValueError(f"{name} must be an integer or None")
 
 
 def _coordinates(lat, lon):
@@ -59,20 +74,18 @@ class SiteRecord:
     date_end_year: Optional[int] = None
 
     def validate(self) -> None:
-        if not self.site_id.strip():
-            raise ValueError("site_id must be non-empty")
-        if not self.name.strip():
-            raise ValueError("name must be non-empty")
+        _nonempty_text(self.site_id, "site_id")
+        _nonempty_text(self.name, "name")
         _coordinates(self.latitude_deg, self.longitude_deg)
         _finite_number(self.coordinate_uncertainty_m, "coordinate_uncertainty_m")
         if self.coordinate_uncertainty_m < 0:
             raise ValueError("coordinate_uncertainty_m must be >= 0")
-        if not self.site_type.strip():
-            raise ValueError("site_type must be non-empty")
-        if not self.source_uri.strip():
-            raise ValueError("source_uri must be non-empty")
-        if self.evidence_grade not in EVIDENCE_GRADES:
+        _nonempty_text(self.site_type, "site_type")
+        _nonempty_text(self.source_uri, "source_uri")
+        if not isinstance(self.evidence_grade, str) or self.evidence_grade not in EVIDENCE_GRADES:
             raise ValueError(f"unsupported evidence_grade: {self.evidence_grade}")
+        _optional_year(self.date_start_year, "date_start_year")
+        _optional_year(self.date_end_year, "date_end_year")
         if (
             self.date_start_year is not None
             and self.date_end_year is not None
@@ -133,4 +146,6 @@ def angular_difference_deg(a_deg: float, b_deg: float) -> float:
     """Smallest unsigned separation between two azimuths, in [0, 180]."""
     _finite_number(a_deg, "azimuth")
     _finite_number(b_deg, "azimuth")
-    return abs((a_deg - b_deg + 180.0) % 360.0 - 180.0)
+    difference = a_deg - b_deg
+    _finite_number(difference, "azimuth difference")
+    return abs((difference + 180.0) % 360.0 - 180.0)
