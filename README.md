@@ -134,6 +134,15 @@ See [the write-up](docs/ICOSAHEDRON_TO_E8.md).
 
 <p align="center"><img src="research/renders/icosahedron_e8.svg" width="480"></p>
 
+## Research result: exact Sri Yantras in whole numbers
+
+The nine interlocking triangles can meet perfectly with every coordinate a whole number. Three
+examples obey all 21 contact rules exactly and cut into the traditional 43 small triangles.
+A perspective symmetry turns each one into infinitely many more.
+See [the equation, proof and limits](docs/SRI_YANTRA.md).
+
+<p align="center"><img src="research/renders/sriyantra_exact.svg" width="480"></p>
+
 ## Additional assurance checks (non-promoting)
 
 The committed historical receipt verification remains authoritative for the

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 780" width="760" height="780" font-family="Georgia, serif">
+<title>An exact Sri Yantra with rational coordinates</title>
+<rect width="100%" height="100%" fill="#fbf8f1"/>
+<text x="380" y="34" text-anchor="middle" font-size="20" fill="#5b2a26">A Sri Yantra with whole-number coordinates</text>
+<circle cx="380" cy="380" r="320" fill="#fff6e3" stroke="#5b2a26" stroke-width="2"/>
+<path d="M380.00 409.00L530.56 138.82L229.44 138.82ZM380.00 608.03L583.92 205.68L176.08 205.68ZM380.00 700.00L682.70 276.22L77.30 276.22ZM380.00 544.41L473.93 313.24L286.07 313.24ZM380.00 458.77L452.78 352.37L307.22 352.37ZM380.00 205.68L480.87 409.00L279.13 409.00ZM380.00 60.00L690.15 458.77L69.85 458.77ZM380.00 138.82L598.43 544.41L161.57 544.41ZM380.00 276.22L517.50 608.03L242.50 608.03Z" fill="#b5452c" fill-opacity="0.85" fill-rule="evenodd"/>
+<path d="M380.00 409.00L530.56 138.82L229.44 138.82ZM380.00 608.03L583.92 205.68L176.08 205.68ZM380.00 700.00L682.70 276.22L77.30 276.22ZM380.00 544.41L473.93 313.24L286.07 313.24ZM380.00 458.77L452.78 352.37L307.22 352.37ZM380.00 205.68L480.87 409.00L279.13 409.00ZM380.00 60.00L690.15 458.77L69.85 458.77ZM380.00 138.82L598.43 544.41L161.57 544.41ZM380.00 276.22L517.50 608.03L242.50 608.03Z" fill="none" stroke="#5b2a26" stroke-width="1.3" stroke-linejoin="round"/>
+<circle cx="380" cy="380.68" r="3" fill="#5b2a26"/>
+<text x="380" y="732" text-anchor="middle" font-size="14" fill="#5b2a26">Nine triangles, all 21 contact rules satisfied exactly, 43 small triangles.</text>
+<text x="380" y="756" text-anchor="middle" font-size="11" fill="#8a8172">Float drawing of an exact construction. The central dot is decorative. Not evidence.</text>
+</svg>
