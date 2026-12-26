@@ -25,7 +25,7 @@ not assertions that physical or metaphysical claims have been demonstrated.
 
 | Workstream | Development status |
 |---|---|
-| [PR #4 — formal verification and witness hardening](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/4) | Draft; review and integration pending |
+| [PR #4 — formal verification and witness hardening](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/4) | Draft; predates the attestation and receipt-boundary gates and does not yet pass them on main |
 | [PR #5 — LOOM research bridge](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/5) | Draft; exact aggregation correction integrated; post-merge sweep and kernel CI passed at bcc272a; newer metadata gate pending CI |
 | [PR #6 — sacred geography](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/6) | **Merged into main** on Dec 7 (9b1a9c1); exact degeneracies and nonfinite coordinates rejected; issue #14 closed |
 | [PR #8 — R2 intake](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/8) | Draft; strict JSON wire validation passed; not independent reproduction |
@@ -36,6 +36,8 @@ not assertions that physical or metaphysical claims have been demonstrated.
 | [PR #26 — FORGE static dependency audit](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/26) | **Merged into LOOM development branch**, not main; static controls do not provide runtime isolation |
 | [PR #30 — candidate versioned sampling](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/30) | **Merged into main** as an optional, unratified protocol with deterministic reference vectors; legacy sampling unchanged |
 | [PR #31 — receipt import boundary](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/31) | **Merged into main**; new static dependency and declared input guard; complete runtime attestations remain open in issue #29 |
+| [PR #24 — boolean receipt checks](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/24) | Draft; changes `smc/receipts.py`, so it needs an explicitly reviewed attestation update before merging |
+| [PR #33 — SHA-256 inventory](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/33) and [PR #34 — container conformance](https://github.com/ryansctt1994-sudo/SacredGeoCore/pull/34) | **Merged into main**; see "Additional assurance checks" below |
 | [Issue #27 — near-singular geodesic stability](https://github.com/ryansctt1994-sudo/SacredGeoCore/issues/27) | PR #28 merged: guarded nominal bearings; actual SG-001 H3 integration and calibration remain open |
 
 The Albert derivation dimension agrees with that of the compact Lie algebra f4;
@@ -127,6 +129,10 @@ the tested execution boundary, without changing receipt schemas or status:
   no-network container restrictions prevent designated import and I/O
   counterexamples while `smc verify` passes. CI tests 3.11, 3.12 and 3.13.
   This is a *container conformance test*, not a formal isolation proof.
+
+`smc verify` compares the nine object receipts only. The manifest, the SVG
+renders, the published R2 target digests and the exact set of files in
+`receipts/` are checked by `python -m unittest tests.test_committed_artifacts`.
 
 See [receipt-producer boundary](docs/RECEIPT_PRODUCER_BOUNDARY.md),
 [versioned attestation](docs/FORGE_ATTESTATION_V1.md) and

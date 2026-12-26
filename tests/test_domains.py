@@ -1,6 +1,5 @@
 import unittest
 
-from smc.exact import Q5
 from smc.exceptional import cayley_dickson as cd, derivations as dv
 from smc.gematria import corpus, hebrew, stats
 from smc.geometry import polyhedra
