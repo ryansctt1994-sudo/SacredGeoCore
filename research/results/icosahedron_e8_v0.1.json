@@ -1,0 +1,171 @@
+{
+  "checks": {
+    "120_quaternions_give_the_60_rotations_twice": true,
+    "600_cell_has_720_edges": true,
+    "all_three_are_root_systems": true,
+    "chain_is_A4_D6_E8": true,
+    "h4_coxeter_element_is_an_e8_coxeter_element": true,
+    "h4_reflections_preserve_the_120": true,
+    "lattice_is_even_unimodular": true,
+    "neighbours_of_1_are_the_original_icosahedron": true,
+    "no_other_shortest_vectors": true,
+    "octonion_units_are_the_same_e8": true,
+    "octonion_units_closed_only_after_a_swap": true
+  },
+  "claim_type": "MATH",
+  "coxeter_element": {
+    "characteristic_polynomial": [
+      1,
+      1,
+      0,
+      -1,
+      -1,
+      -1,
+      0,
+      1,
+      1
+    ],
+    "order": 30
+  },
+  "does_not_establish": [
+    "any new theorem",
+    "an algebra isomorphism between icosians and octonions (the match is of lengths and angles only)",
+    "the Lie group or Lie algebra E8, only its root system and lattice",
+    "any physical, historical or theological claim",
+    "independent reproduction (R2)"
+  ],
+  "e8_cartan_matrix": [
+    [
+      2,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0,
+      -1,
+      0,
+      -1
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      -1,
+      0,
+      -1,
+      0
+    ],
+    [
+      -1,
+      -1,
+      0,
+      -1,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      -1,
+      -1,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      2
+    ]
+  ],
+  "e8_lattice_vectors_by_norm": {
+    "2": 240,
+    "4": 2160
+  },
+  "golden_doubling": {
+    "600_cell": {
+      "cartan_determinant": 1,
+      "golden_elements": 120,
+      "is_root_system": true,
+      "rank": 8,
+      "roots": 240,
+      "type": "E8"
+    },
+    "icosahedron": {
+      "cartan_determinant": 4,
+      "golden_elements": 30,
+      "is_root_system": true,
+      "rank": 6,
+      "roots": 60,
+      "type": "D6"
+    },
+    "pentagon": {
+      "cartan_determinant": 5,
+      "golden_elements": 10,
+      "is_root_system": true,
+      "rank": 4,
+      "roots": 20,
+      "type": "A4"
+    }
+  },
+  "novelty": "none claimed; recomputation of known results",
+  "object_id": "LAB.ICOSAHEDRON.E8",
+  "octonion_candidates_closed_under_product_by_swap": {
+    "0": false,
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true
+  },
+  "rotations": 60,
+  "six_hundred_cell": {
+    "edges": 720,
+    "neighbours_of_each": 12,
+    "vertices": 120
+  },
+  "standing": "RESEARCH_SNAPSHOT_NOT_A_RECEIPT",
+  "status": "PASS",
+  "symmetry_quaternions": 120,
+  "version": "0.1"
+}
