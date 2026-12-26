@@ -79,8 +79,8 @@ it: they are checked directly.
 ## Limits
 
 - This does not single out one true Sri Yantra. There are infinitely many, even with whole numbers.
-- Kulaichev's further conditions (such as centring the innermost triangle on the circle) are not
-  studied, apart from congruent triangles 3 and 7. Chiodo lists uniqueness under them as open.
+- Kulaichev's further conditions (such as centring the innermost triangle on the circle) are
+  studied in [a separate note](SRI_YANTRA_UNIQUE.md).
 - Nothing here shows how historical diagrams were made. The numbers come from a modern search.
 - Novelty is not claimed. A brief search found no earlier rational example, equation of this
   form or mention of the perspective symmetry, but Huet (2002), Kulaichev (1984), Tahta (1992)
