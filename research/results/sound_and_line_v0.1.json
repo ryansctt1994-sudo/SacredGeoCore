@@ -1,0 +1,61 @@
+{
+  "claim_type": "MATH",
+  "does_not_establish": [
+    "that any tradition built figures from musical ratios",
+    "novelty",
+    "any theological, acoustic or healing claim",
+    "independent reproduction (R2)"
+  ],
+  "lines": {
+    "flower_of_life": {
+      "edges": 108,
+      "every_edge_once": true,
+      "loops_needed": 1,
+      "odd_points": 0,
+      "points": 31
+    },
+    "metatron_cube": {
+      "edges": 234,
+      "every_edge_once": false,
+      "loops_needed": null,
+      "odd_points": 6,
+      "points": 97
+    },
+    "sri_yantra": {
+      "edges": 142,
+      "every_edge_once": true,
+      "loops_needed": 1,
+      "odd_points": 0,
+      "points": 69
+    }
+  },
+  "object_id": "LAB.SOUND.AND.LINE",
+  "sound": {
+    "notes_by_d": {
+      "1": [
+        "octave 2/1",
+        "major third 5/4",
+        "whole tone 9/8"
+      ],
+      "2": [
+        "octave 2/1",
+        "fifth 3/2",
+        "fourth 4/3",
+        "whole tone 9/8"
+      ],
+      "3": [
+        "fourth 4/3",
+        "harmonic seventh 7/4"
+      ],
+      "5": [
+        "fifth 3/2",
+        "major third 5/4",
+        "minor third 6/5"
+      ]
+    },
+    "smallest_d_with_major_chord_4_5_6": 5,
+    "smallest_d_with_major_chord_and_octave": 71
+  },
+  "standing": "RESEARCH_SNAPSHOT_NOT_A_RECEIPT",
+  "version": "0.1"
+}

@@ -1,0 +1,46 @@
+# What the Flower can sing, and figures made of one line
+
+An exploratory page: research snapshot, not a receipt and not R2. Novelty is not claimed, and nothing here is
+about healing or intent.
+
+    python -m research.lab.sound_and_line
+
+## One line
+
+![One line each](../research/renders/one_line.svg)
+
+**The whole Sri Yantra can be drawn as one closed line that never crosses itself. So can the Flower of Life.**
+
+The reason is general. A figure made of closed shapes has an even number of line ends at every point. If it is also
+connected, it can always be drawn this way (a known fact about plane graphs). Nine triangles qualify, and so do 19 circles.
+
+**Metatron's Cube cannot.** It is made of open lines, and its six outermost points each have an odd number of ends.
+It needs at least three separate strokes.
+
+## Sound
+
+Let a wave's frequency be proportional to a squared distance between points of a grid, as for a quantum particle in a
+box. Which intervals can a grid play?
+
+| grid | plays | cannot play |
+|---|---|---|
+| squares | octave, major third, whole tone | fifth, fourth, minor third, harmonic seventh |
+| rectangles 1 : √2 (paper sizes) | octave, fifth, fourth, whole tone | thirds, harmonic seventh |
+| triangles (the Flower) | fourth, harmonic seventh | octave, fifth, thirds, whole tone |
+| rectangles 1 : √5 | fifth, both thirds | octave, fourth, whole tone, harmonic seventh |
+
+- **The Flower can never play an octave.** No squared distance in it is twice another.
+- **The 1 : √5 rectangle holds a major chord.** Double the short side, the long side and the diagonal have squares
+  4, 5 and 6. No flatter grid of the form 1 : √d (d whole and squarefree) does this.
+- To get the octave as well, d must go up to 71.
+- In a cubic grid in three dimensions every whole-number ratio appears, by Legendre's three-square theorem.
+
+The link to earlier pages: 5 is blocked in the triangular grid, so its distances never have the ratio √5 : 1. The same
+fact about the number 5 shuts out both the major third and the golden ratio.
+
+## Opinions
+
+- The figures people call images of unity, the Flower and the Sri Yantra, really are one line. The one that is a web of
+  connections between separate points is not. That may be chance, but the distinction is real.
+- Each grid has its own voice, set by which primes it lets in. That seems a better meaning for "sacred ratio" than
+  hunting for one number everywhere.

@@ -170,6 +170,13 @@ family whose Flower does not bend. The proof is by hand and unreviewed. See [the
 
 <p align="center"><img src="research/renders/flower_dimensions.svg" width="760"></p>
 
+## Exploration: figures made of one line
+
+The whole Sri Yantra is one closed line that never crosses itself, and so is the Flower of Life; Metatron's Cube is
+not. Also: which musical intervals each grid can play. See [the page](docs/SOUND_AND_LINE.md).
+
+<p align="center"><img src="research/renders/one_line.svg" width="760"></p>
+
 ## Additional assurance checks (non-promoting)
 
 The committed historical receipt verification remains authoritative for the
