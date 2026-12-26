@@ -1,0 +1,362 @@
+{
+  "does_not_establish": [
+    "how real brains work",
+    "why anyone finds these figures sacred",
+    "that ancient artists drew visions",
+    "novelty"
+  ],
+  "mismatch with the motion z^3 - conj(z)": {
+    "0.01": 0.00051,
+    "0.1": 0.051
+  },
+  "simulation": {
+    "random dots": {
+      "fourness": 0.45,
+      "sixness": 0.37
+    },
+    "rows": [
+      {
+        "bias": 0.0,
+        "drive": 1.1,
+        "fourness": [
+          0.85,
+          0.73,
+          0.55,
+          0.7
+        ],
+        "islands": [
+          10,
+          5,
+          5,
+          11
+        ],
+        "sixness": [
+          0.46,
+          0.52,
+          0.39,
+          0.46
+        ]
+      },
+      {
+        "bias": 0.1,
+        "drive": 1.1,
+        "fourness": [
+          0.83,
+          0.68,
+          0.54,
+          0.65
+        ],
+        "islands": [
+          10,
+          7,
+          5,
+          17
+        ],
+        "sixness": [
+          0.56,
+          0.48,
+          0.45,
+          0.53
+        ]
+      },
+      {
+        "bias": 0.2,
+        "drive": 1.1,
+        "fourness": [
+          0.71,
+          0.61,
+          0.48,
+          0.56
+        ],
+        "islands": [
+          20,
+          19,
+          7,
+          20
+        ],
+        "sixness": [
+          0.7,
+          0.56,
+          0.58,
+          0.55
+        ]
+      },
+      {
+        "bias": 0.5,
+        "drive": 1.1,
+        "fourness": [
+          0.5,
+          0.43,
+          0.44,
+          0.49
+        ],
+        "islands": [
+          45,
+          43,
+          42,
+          43
+        ],
+        "sixness": [
+          0.92,
+          0.71,
+          0.8,
+          0.99
+        ]
+      },
+      {
+        "bias": 1.0,
+        "drive": 1.1,
+        "fourness": [
+          0.49,
+          0.37,
+          0.41,
+          0.47
+        ],
+        "islands": [
+          45,
+          41,
+          41,
+          43
+        ],
+        "sixness": [
+          0.92,
+          0.73,
+          0.77,
+          0.8
+        ]
+      },
+      {
+        "bias": 2.0,
+        "drive": 1.1,
+        "fourness": [
+          0.45,
+          0.41,
+          0.45,
+          0.4
+        ],
+        "islands": [
+          43,
+          39,
+          39,
+          42
+        ],
+        "sixness": [
+          0.69,
+          0.57,
+          0.68,
+          0.65
+        ]
+      },
+      {
+        "bias": 0.0,
+        "drive": 2.0,
+        "fourness": [
+          0.59,
+          0.65,
+          0.53,
+          0.55
+        ],
+        "islands": [
+          4,
+          7,
+          10,
+          8
+        ],
+        "sixness": [
+          0.44,
+          0.41,
+          0.43,
+          0.41
+        ]
+      },
+      {
+        "bias": 0.1,
+        "drive": 2.0,
+        "fourness": [
+          0.5,
+          0.59,
+          0.46,
+          0.63
+        ],
+        "islands": [
+          12,
+          5,
+          13,
+          10
+        ],
+        "sixness": [
+          0.48,
+          0.46,
+          0.43,
+          0.41
+        ]
+      },
+      {
+        "bias": 0.2,
+        "drive": 2.0,
+        "fourness": [
+          0.54,
+          0.51,
+          0.49,
+          0.59
+        ],
+        "islands": [
+          15,
+          8,
+          11,
+          12
+        ],
+        "sixness": [
+          0.42,
+          0.45,
+          0.47,
+          0.4
+        ]
+      },
+      {
+        "bias": 0.5,
+        "drive": 2.0,
+        "fourness": [
+          0.5,
+          0.51,
+          0.4,
+          0.55
+        ],
+        "islands": [
+          24,
+          14,
+          20,
+          19
+        ],
+        "sixness": [
+          0.5,
+          0.54,
+          0.47,
+          0.45
+        ]
+      },
+      {
+        "bias": 1.0,
+        "drive": 2.0,
+        "fourness": [
+          0.47,
+          0.42,
+          0.44,
+          0.46
+        ],
+        "islands": [
+          39,
+          34,
+          30,
+          34
+        ],
+        "sixness": [
+          0.61,
+          0.55,
+          0.47,
+          0.5
+        ]
+      },
+      {
+        "bias": 2.0,
+        "drive": 2.0,
+        "fourness": [
+          0.47,
+          0.45,
+          0.47,
+          0.43
+        ],
+        "islands": [
+          41,
+          40,
+          42,
+          42
+        ],
+        "sixness": [
+          0.52,
+          0.5,
+          0.5,
+          0.51
+        ]
+      }
+    ],
+    "seeds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "sheet": [
+      64,
+      32
+    ],
+    "steps": 400,
+    "waves around": 10
+  },
+  "standing": "RESEARCH_SNAPSHOT_NOT_A_RECEIPT",
+  "swelling_flower": {
+    "rings": [
+      {
+        "growth per ring": 5.03756,
+        "petals": 5,
+        "same with perfect triangles in the brain": 2.96916
+      },
+      {
+        "growth per ring": 3.14626,
+        "petals": 6,
+        "same with perfect triangles in the brain": 2.47663
+      },
+      {
+        "growth per ring": 2.14746,
+        "petals": 8,
+        "same with perfect triangles in the brain": 1.97422
+      },
+      {
+        "growth per ring": 1.60934,
+        "petals": 12,
+        "same with perfect triangles in the brain": 1.57373
+      },
+      {
+        "growth per ring": 1.41794,
+        "petals": 16,
+        "same with perfect triangles in the brain": 1.40507
+      },
+      {
+        "growth per ring": 1.2578,
+        "petals": 24,
+        "same with perfect triangles in the brain": 1.25448
+      },
+      {
+        "growth per ring": 1.1204,
+        "petals": 48,
+        "same with perfect triangles in the brain": 1.12004
+      }
+    ],
+    "spirals": [
+      {
+        "spirals": [
+          3,
+          5,
+          8
+        ],
+        "worst error": "below 1e-9"
+      },
+      {
+        "spirals": [
+          5,
+          8,
+          13
+        ],
+        "worst error": "below 1e-9"
+      },
+      {
+        "spirals": [
+          8,
+          13,
+          21
+        ],
+        "worst error": "below 1e-9"
+      }
+    ]
+  }
+}
