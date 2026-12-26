@@ -72,6 +72,13 @@ The Python `SiteRecord` in `sacredgeo/site.py` is deliberately smaller than the 
 research record. It provides a typed computational core for coordinates and chronology while
 the schema carries the richer archival metadata.
 
+`python -m sacredgeo.records FILE.json` checks a JSON array of full records against the
+schema. It also applies rules the schema cannot express: `start_year` must not follow
+`end_year`, `RANGE` needs both years, `DATED` needs at least one, and `site_id` must be
+unique. Duplicate JSON fields and NaN or infinite numbers are refused.
+`sacredgeo.records.to_site_record` converts a valid record to a `SiteRecord`. Passing
+means a record is well-formed, not that its content is accurate or evidential.
+
 ## Computational baseline
 
 `sacredgeo/site.py` currently provides:

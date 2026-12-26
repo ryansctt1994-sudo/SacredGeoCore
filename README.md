@@ -130,6 +130,13 @@ the tested execution boundary, without changing receipt schemas or status:
   counterexamples while `smc verify` passes. CI tests 3.11, 3.12 and 3.13.
   This is a *container conformance test*, not a formal isolation proof.
 
+- `python -m audits.strict_v1` closes known gaps in the frozen v0.1 sources
+  without editing them: check outcomes must be real booleans, committed receipts
+  must stay at O0/HOLD, and kernel imports and file reads follow an allowlist.
+  It also provides a firewall check that refuses speculation asserting proof.
+- `python -m sacredgeo.records FILE.json` validates site records against
+  `data/site_record_schema_v0.1.json`. It checks form, not accuracy.
+
 `smc verify` compares the nine object receipts only. The manifest, the SVG
 renders, the published R2 target digests and the exact set of files in
 `receipts/` are checked by `python -m unittest tests.test_committed_artifacts`.
@@ -168,9 +175,9 @@ smc/exact/        L0  Q and quadratic-field towers with exact sign
 smc/geometry/     L1–L4  pentagram, vesica, Platonic solids
 smc/gematria/     GEC  normalization, systems, adversarial statistics
 smc/exceptional/  Cayley–Dickson ladder, derivation algebras
-sacredgeo/        Empirical site types, nominal geodesy and measured-site singularity guard
+sacredgeo/        Empirical site types, nominal geodesy, singularity guard and record validator
 candidate_protocols/  Unratified versioned RNG; not used by v0.1 receipts
-audits/           Static receipt-producer dependency checks; no runtime sandbox
+audits/           Dependency, strict-policy, attestation and container conformance checks
 smc/firewall.py   Claim Firewall          smc/receipts.py  L5 canonical receipts
 smc/reproduce.py  L6 comparator           smc/render.py    L7 SVG (floats only here)
 witness/          independent re-derivations — must not import smc
