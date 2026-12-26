@@ -84,4 +84,4 @@ it: they are checked directly.
 - Nothing here shows how historical diagrams were made. The numbers come from a modern search.
 - Novelty is not claimed. A brief search found no earlier rational example, equation of this
   form or mention of the perspective symmetry, but Huet (2002), Kulaichev (1984), Tahta (1992)
-  and Pustynski (2014) were not read, and three pages of Chiodo's paper were not seen.
+  and Pustynski (2014) were not read, and five pages of Chiodo's paper (PDF pages 4, 9, 18, 19 and 21) were not seen.
