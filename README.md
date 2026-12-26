@@ -177,6 +177,15 @@ not. Also: which musical intervals each grid can play. See [the page](docs/SOUND
 
 <p align="center"><img src="research/renders/one_line.svg" width="760"></p>
 
+## Exploration: what a model brain draws, and Flowers that swell
+
+Left alone in the dark, a simple model of the visual brain draws stripes or the Flower's six-fold grid, seen as rays,
+spirals and dots that grow outward. Real people also draw squares, which it cannot explain. It led to exact
+Flowers of Life that swell from ring to ring; the five-petal one is built on the golden ratio. See
+[the page](docs/VISION.md).
+
+<p align="center"><img src="research/renders/swelling_flower.svg" width="560"></p>
+
 ## Additional assurance checks (non-promoting)
 
 The committed historical receipt verification remains authoritative for the
