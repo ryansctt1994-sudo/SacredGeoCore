@@ -124,6 +124,16 @@ snapshot outside the v0.1 receipts, not an R2 result.
 
 <p align="center"><img src="research/renders/metatron_platonic.svg" width="640"></p>
 
+## Research result: from the icosahedron to E8
+
+Starting from the kernel's own icosahedron, exact integer arithmetic builds the 240 roots of
+E8: the 120 quaternions of its rotations, plus the same 120 divided by φ. The same doubling
+turns the pentagon into A4 and the icosahedron's 15 mirrors into D6, and the resulting E8 matches
+the one inside the octonions. This is known mathematics, recomputed here, not a new theorem.
+See [the write-up](docs/ICOSAHEDRON_TO_E8.md).
+
+<p align="center"><img src="research/renders/icosahedron_e8.svg" width="480"></p>
+
 ## Additional assurance checks (non-promoting)
 
 The committed historical receipt verification remains authoritative for the
