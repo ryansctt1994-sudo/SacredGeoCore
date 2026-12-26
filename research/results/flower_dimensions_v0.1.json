@@ -1,0 +1,214 @@
+{
+  "checks": {
+    "A2": {
+      "even_roots_miss_at_most_one_dimension": true,
+      "every_slide_is_a_real_bend": true,
+      "simple_roots": true,
+      "squares_of_roots_span": true
+    },
+    "A3": {
+      "even_roots_miss_at_most_one_dimension": true,
+      "every_slide_is_a_real_bend": true,
+      "patch_has_only_known_motions": true,
+      "simple_roots": true,
+      "squares_of_roots_span": true
+    },
+    "A4": {
+      "even_roots_miss_at_most_one_dimension": true,
+      "every_slide_is_a_real_bend": true,
+      "patch_has_only_known_motions": true,
+      "simple_roots": true,
+      "squares_of_roots_span": true
+    },
+    "A5": {
+      "even_roots_miss_at_most_one_dimension": true,
+      "every_slide_is_a_real_bend": true,
+      "simple_roots": true,
+      "squares_of_roots_span": true
+    },
+    "D4": {
+      "even_roots_miss_at_most_one_dimension": true,
+      "every_slide_is_a_real_bend": true,
+      "patch_has_only_known_motions": true,
+      "simple_roots": true,
+      "squares_of_roots_span": true
+    },
+    "D5": {
+      "even_roots_miss_at_most_one_dimension": true,
+      "every_slide_is_a_real_bend": true,
+      "patch_has_only_known_motions": true,
+      "simple_roots": true,
+      "squares_of_roots_span": true
+    },
+    "D6": {
+      "even_roots_miss_at_most_one_dimension": true,
+      "every_slide_is_a_real_bend": true,
+      "simple_roots": true,
+      "squares_of_roots_span": true
+    },
+    "E6": {
+      "even_roots_miss_at_most_one_dimension": true,
+      "every_slide_is_a_real_bend": true,
+      "patch_has_only_known_motions": true,
+      "simple_roots": true,
+      "squares_of_roots_span": true
+    },
+    "E7": {
+      "even_roots_miss_at_most_one_dimension": true,
+      "every_slide_is_a_real_bend": true,
+      "simple_roots": true,
+      "squares_of_roots_span": true
+    },
+    "E8": {
+      "even_roots_miss_at_most_one_dimension": true,
+      "every_slide_is_a_real_bend": true,
+      "simple_roots": true,
+      "squares_of_roots_span": true
+    },
+    "overall": {
+      "A_n_formula": true,
+      "D_n_formula": true,
+      "E6_27_and_E7_28": true,
+      "only_E8_has_no_slides": true
+    }
+  },
+  "claim_type": "MATH",
+  "does_not_establish": [
+    "the theorem itself, which is proved by hand in docs/FLOWER_DIMENSIONS.md and is unreviewed",
+    "rigidity for finite patches, which can have extra motions at their edge",
+    "that mixtures of slides extend to finite bends",
+    "novelty",
+    "any theological or physical claim",
+    "independent reproduction (R2)"
+  ],
+  "lattices": {
+    "A2": {
+      "dimension": 2,
+      "gap_products": [
+        "3/4"
+      ],
+      "neighbours": 6,
+      "slides": 3,
+      "sphere_preserving": 6
+    },
+    "A3": {
+      "dimension": 3,
+      "gap_products": [
+        "1/2",
+        "2/3"
+      ],
+      "neighbours": 12,
+      "patch": {
+        "known_motions_told_apart": 17,
+        "motions": 17,
+        "points": 19,
+        "spheres": 13
+      },
+      "slides": 7,
+      "sphere_preserving": 10
+    },
+    "A4": {
+      "dimension": 4,
+      "gap_products": [
+        "5/12",
+        "5/8"
+      ],
+      "neighbours": 20,
+      "patch": {
+        "known_motions_told_apart": 30,
+        "motions": 30,
+        "points": 51,
+        "spheres": 51
+      },
+      "slides": 15,
+      "sphere_preserving": 15
+    },
+    "A5": {
+      "dimension": 5,
+      "gap_products": [
+        "1/3",
+        "3/5",
+        "3/8"
+      ],
+      "neighbours": 30,
+      "slides": 31,
+      "sphere_preserving": 21
+    },
+    "D4": {
+      "dimension": 4,
+      "gap_products": [
+        "1/2"
+      ],
+      "neighbours": 24,
+      "patch": {
+        "known_motions_told_apart": 27,
+        "motions": 27,
+        "points": 49,
+        "spheres": 25
+      },
+      "slides": 12,
+      "sphere_preserving": 15
+    },
+    "D5": {
+      "dimension": 5,
+      "gap_products": [
+        "1/2",
+        "2/5"
+      ],
+      "neighbours": 40,
+      "patch": {
+        "known_motions_told_apart": 41,
+        "motions": 41,
+        "points": 51,
+        "spheres": 41
+      },
+      "slides": 21,
+      "sphere_preserving": 21
+    },
+    "D6": {
+      "dimension": 6,
+      "gap_products": [
+        "1/2",
+        "1/3"
+      ],
+      "neighbours": 60,
+      "slides": 38,
+      "sphere_preserving": 28
+    },
+    "E6": {
+      "dimension": 6,
+      "gap_products": [
+        "3/8"
+      ],
+      "neighbours": 72,
+      "patch": {
+        "known_motions_told_apart": 54,
+        "motions": 54,
+        "points": 73,
+        "spheres": 73
+      },
+      "slides": 27,
+      "sphere_preserving": 28
+    },
+    "E7": {
+      "dimension": 7,
+      "gap_products": [
+        "1/3"
+      ],
+      "neighbours": 126,
+      "slides": 28,
+      "sphere_preserving": 36
+    },
+    "E8": {
+      "dimension": 8,
+      "gap_products": [],
+      "neighbours": 240,
+      "slides": 0,
+      "sphere_preserving": 45
+    }
+  },
+  "object_id": "LAB.FLOWER.DIMENSIONS",
+  "standing": "RESEARCH_SNAPSHOT_NOT_A_RECEIPT",
+  "status": "PASS",
+  "version": "0.1"
+}

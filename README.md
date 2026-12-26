@@ -161,6 +161,22 @@ numbers just as often. See [the notebook](docs/EXPLORATIONS.md).
 
 <p align="center"><img src="research/renders/bending_flower.svg" width="760"></p>
 
+## Exploration: the Flower in higher dimensions, and why E8 does not bend
+
+Build the Flower of Life from spheres around the points of a root lattice. From dimension 3 up, its only motions
+are the sphere-preserving maps and one slide for each way to cut the lattice into suitable flat layers: 7 in the
+3D ball packing, 27 for E6, 28 for E7 and **none for E8**. E8 is the only lattice in the
+family whose Flower does not bend. The proof is by hand and unreviewed. See [the proof and limits](docs/FLOWER_DIMENSIONS.md).
+
+<p align="center"><img src="research/renders/flower_dimensions.svg" width="760"></p>
+
+## Exploration: figures made of one line
+
+The whole Sri Yantra is one closed line that never crosses itself, and so is the Flower of Life; Metatron's Cube is
+not. Also: which musical intervals each grid can play. See [the page](docs/SOUND_AND_LINE.md).
+
+<p align="center"><img src="research/renders/one_line.svg" width="760"></p>
+
 ## Additional assurance checks (non-promoting)
 
 The committed historical receipt verification remains authoritative for the
