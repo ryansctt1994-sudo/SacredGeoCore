@@ -35,8 +35,9 @@ box. Which intervals can a grid play?
 - To get the octave as well, d must go up to 71.
 - In a cubic grid in three dimensions every whole-number ratio appears, by Legendre's three-square theorem.
 
-The link to earlier pages: 5 is blocked in the triangular grid, so its distances never have the ratio √5 : 1. The same
-fact about the number 5 shuts out both the major third and the golden ratio.
+Because 5 is blocked in the triangular grid, its distances never have the ratio √5 : 1, and it has no major third. The
+golden ratio itself is a different matter: it is never a ratio of distances in any of these grids, because their squared
+distances are whole numbers and φ² is irrational.
 
 ## Opinions
 
