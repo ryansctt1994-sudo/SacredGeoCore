@@ -130,4 +130,5 @@ some or all of this may be there already.
 
 1. All 12 motions of the Flower extend to real bends, for any number of rings.
 2. The Flower made of spheres in three dimensions is much stiffer, because space has far fewer
-   angle-preserving maps than the plane.
+   angle-preserving maps than the plane. *Tested since: partly wrong, and more interesting. See
+   [The Flower in higher dimensions](FLOWER_DIMENSIONS.md).*
