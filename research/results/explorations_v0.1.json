@@ -1,0 +1,167 @@
+{
+  "checks": {
+    "all_21_rules_hold": true,
+    "bases_3_and_7_cut_the_diameter_in_the_golden_ratio": true,
+    "bent_flowers_are_exact": true,
+    "exactly_43_small_triangles": true,
+    "free_coincidences_are_hexagon_numbers": true,
+    "grid_flower_has_radius_phi_minus_half": true,
+    "large_triangles_have_the_golden_slope": true,
+    "large_triangles_on_the_circle": true,
+    "no_other_motions": true,
+    "sqrt5_absent_from_the_first_layer": true,
+    "sri_yantra_has_no_free_coincidences": true,
+    "twelve_motions_keep_every_circle": true,
+    "well_formed": true
+  },
+  "claim_type": "MATH",
+  "does_not_establish": [
+    "that any tradition used or intended these numbers",
+    "novelty",
+    "that every first-order motion of the Flower extends to a finite one; only one family is given exactly",
+    "anything about near-misses beyond this sampling scheme",
+    "any theological or physical claim",
+    "independent reproduction (R2)"
+  ],
+  "flower_by_rings": {
+    "1": {
+      "circles": 7,
+      "coincidences_that_come_free": 0,
+      "meetings": 24,
+      "ways_to_move": 11
+    },
+    "2": {
+      "circles": 19,
+      "coincidences_that_come_free": 1,
+      "meetings": 84,
+      "ways_to_move": 12
+    },
+    "3": {
+      "circles": 37,
+      "coincidences_that_come_free": 7,
+      "meetings": 180,
+      "ways_to_move": 12
+    },
+    "4": {
+      "circles": 61,
+      "coincidences_that_come_free": 19,
+      "meetings": 312,
+      "ways_to_move": 12
+    },
+    "5": {
+      "circles": 91,
+      "coincidences_that_come_free": 37,
+      "meetings": 480,
+      "ways_to_move": 12
+    },
+    "6": {
+      "circles": 127,
+      "coincidences_that_come_free": 61,
+      "meetings": 684,
+      "ways_to_move": 12
+    },
+    "7": {
+      "circles": 169,
+      "coincidences_that_come_free": 91,
+      "meetings": 924,
+      "ways_to_move": 12
+    },
+    "8": {
+      "circles": 217,
+      "coincidences_that_come_free": 127,
+      "meetings": 1200,
+      "ways_to_move": 12
+    }
+  },
+  "flower_first_layer": {
+    "shortest_squared_step_needing_sqrt5": 57,
+    "square_roots_needed": [
+      1,
+      2,
+      3,
+      7,
+      10,
+      13,
+      19,
+      21,
+      57,
+      73,
+      97
+    ]
+  },
+  "flower_motions": [
+    "mobius 1*z^0",
+    "mobius i*z^0",
+    "mobius 1*z^1",
+    "mobius i*z^1",
+    "mobius 1*z^2",
+    "mobius i*z^2",
+    "alternate rows, direction 1",
+    "alternate rows, direction w",
+    "alternate rows, direction w^2",
+    "z^3 - conj(z)",
+    "i(z^3 + conj(z))",
+    "i(z^4 + 2 conj(z)^2)"
+  ],
+  "golden_sri_yantra": {
+    "base_depths": {
+      "1": "-569/902 + 1739/4510*sqrt5",
+      "2": "-78977/142802 + 51603/142802*sqrt5",
+      "3": "3/2 + -1/2*sqrt5",
+      "4": "-42341/76558 + 33427/76558*sqrt5",
+      "5": "-581353/1191082 + 517347/1191082*sqrt5",
+      "6": "-77/178 + 79/178*sqrt5",
+      "7": "-1/2 + 1/2*sqrt5",
+      "8": "83/118 + 3/118*sqrt5",
+      "9": "-49/38 + 35/38*sqrt5"
+    },
+    "parameters_A_m_t_s": [
+      "-1/2 + 1/2*sqrt5",
+      "15/44 + 1/44*sqrt5",
+      "-16 + 8*sqrt5",
+      "-24973/661 + 11207/661*sqrt5"
+    ],
+    "rho_squared": "1/2 + 1/2*sqrt5"
+  },
+  "near_misses": {
+    "random_yantras": 600,
+    "same_for_25_dull_numbers_from_1.50_to_1.75": {
+      "least": 0.55,
+      "median": 0.59,
+      "most": 0.65
+    },
+    "share_close_to_at_least_one_famous_number": 0.998,
+    "share_with_a_ratio_within_0.1_percent": {
+      "e": 0.42,
+      "half_pi": 0.61,
+      "phi": 0.59,
+      "phi_squared": 0.43,
+      "pi": 0.35,
+      "sqrt2": 0.63,
+      "sqrt3": 0.56,
+      "sqrt5": 0.5,
+      "sqrt_phi": 0.67
+    }
+  },
+  "object_id": "LAB.EXPLORATIONS",
+  "sri_yantra": {
+    "closest_to_traditional": {
+      "coincidences_that_come_free": 0,
+      "conditions": 23,
+      "ways_to_move": 4
+    },
+    "matching_large_triangles": {
+      "coincidences_that_come_free": 0,
+      "conditions": 23,
+      "ways_to_move": 4
+    },
+    "small_numbers": {
+      "coincidences_that_come_free": 0,
+      "conditions": 23,
+      "ways_to_move": 4
+    }
+  },
+  "standing": "RESEARCH_SNAPSHOT_NOT_A_RECEIPT",
+  "status": "PASS",
+  "version": "0.1"
+}

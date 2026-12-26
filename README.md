@@ -152,6 +152,15 @@ See [the conditions, proof and limits](docs/SRI_YANTRA_UNIQUE.md).
 
 <p align="center"><img src="research/renders/sriyantra_unique.svg" width="480"></p>
 
+## Exploration: the Flower of Life bends
+
+Four guesses, written down and then tested. The Flower of Life is not rigid: it can bend with every meeting point
+intact, in exactly 6 ways beyond the usual circle-preserving maps. A Sri Yantra with exactly golden
+large triangles exists. And φ to three digits is no evidence of design, since random diagrams match dull
+numbers just as often. See [the notebook](docs/EXPLORATIONS.md).
+
+<p align="center"><img src="research/renders/bending_flower.svg" width="760"></p>
+
 ## Additional assurance checks (non-promoting)
 
 The committed historical receipt verification remains authoritative for the
