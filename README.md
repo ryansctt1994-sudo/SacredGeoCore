@@ -143,6 +143,15 @@ See [the equation, proof and limits](docs/SRI_YANTRA.md).
 
 <p align="center"><img src="research/renders/sriyantra_exact.svg" width="480"></p>
 
+## Research result: one Sri Yantra meets the extra conditions
+
+Kulaichev's four further conditions, as read in the write-up, have exactly one solution. It cannot
+be drawn with straightedge and compass (one of its numbers has degree 174), and it misses the traditional
+43-triangle pattern by 0.035% of the diameter. The proof is by computer and awaits outside review.
+See [the conditions, proof and limits](docs/SRI_YANTRA_UNIQUE.md).
+
+<p align="center"><img src="research/renders/sriyantra_unique.svg" width="480"></p>
+
 ## Additional assurance checks (non-promoting)
 
 The committed historical receipt verification remains authoritative for the

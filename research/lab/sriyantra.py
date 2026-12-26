@@ -125,22 +125,26 @@ def well_formed(tri):
     return True
 
 
-def small_regions(tri):
+def small_regions(tri, places=None):
     """Cut the disc along all 27 sides.  Returns two counters {number of corners: how many}:
-    regions covered by an odd number of the nine triangles, and by an even number."""
+    regions covered by an odd number of the nine triangles, and by an even number.
+    With places, points agreeing to that many decimals count as one (for irrational
+    diagrams known only to more places than that)."""
+    snap = (lambda p: p) if places is None else (lambda p: tuple(F(round(v * 10 ** places), 10 ** places) for v in p))
+    flat = F(0) if places is None else F(1, 10 ** (places - 3))
     sides = [side for a, b, h in tri.values() for side in
              (((a, F(0)), (b, h)), ((a, F(0)), (b, -h)), ((b, -h), (b, h)))]
     sub = lambda p, q: (p[0] - q[0], p[1] - q[1])
     cross = lambda p, q: p[0] * q[1] - p[1] * q[0]
-    points = [set(side) for side in sides]
+    points = [{snap(p) for p in side} for side in sides]
     for i, (p, q) in enumerate(sides):
         for j, (r, w) in enumerate(sides[:i]):
             d, e = sub(q, p), sub(w, r)
             det = cross(d, e)
             if det:
                 u, v = cross(sub(r, p), e) / det, cross(sub(r, p), d) / det
-                if 0 <= u <= 1 and 0 <= v <= 1:
-                    x = (p[0] + u * d[0], p[1] + u * d[1])
+                if -flat <= u <= 1 + flat and -flat <= v <= 1 + flat:
+                    x = snap((p[0] + u * d[0], p[1] + u * d[1]))
                     points[i].add(x)
                     points[j].add(x)
     edges = set()
@@ -170,9 +174,9 @@ def small_regions(tri):
             continue  # the outside
         bounded += 1
         turns = [cross(sub(b, a), sub(c, b)) for a, b, c in zip(walk[-1:] + walk[:-1], walk, walk[1:] + walk[:1])]
-        if min(turns) < 0:
+        if min(turns) < -flat:
             raise ValueError("region is not convex")
-        corners = [v for v, turn in zip(walk, turns) if turn]
+        corners = [v for v, turn in zip(walk, turns) if turn > flat]
         x, y = (sum(c[k] for c in corners) / len(corners) for k in (0, 1))
         cover = sum(min(a, b) < x < max(a, b) and abs(y) < leg((a, b, h), x) for a, b, h in tri.values())
         count[cover % 2][len(corners)] += 1
