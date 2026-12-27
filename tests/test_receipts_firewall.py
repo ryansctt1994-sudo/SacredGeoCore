@@ -3,7 +3,7 @@ import unittest
 
 from smc.firewall import Claim, ClaimType as T, Evidence, EvidenceKind as K, audit
 from smc.kernel import build_all
-from smc.receipts import FloatInEvidence, canonical_bytes, make_receipt, verify_receipt
+from smc.receipts import FloatInEvidence, canonical_bytes, check, make_receipt, sha256, verify_receipt
 
 
 class TestReceipts(unittest.TestCase):
@@ -28,6 +28,34 @@ class TestReceipts(unittest.TestCase):
         r = copy.deepcopy(self.rs[0])
         r["checks"][0]["passed"] = False
         self.assertTrue(verify_receipt(r))
+
+    def test_receipt_requires_boolean_check_results(self):
+        for passed in ("false", 1, 0, None):
+            with self.subTest(passed=passed):
+                with self.assertRaisesRegex(TypeError, "must be a boolean"):
+                    check("a", passed)
+                with self.assertRaisesRegex(TypeError, "must be a boolean"):
+                    make_receipt(object_id="x", domain="x", claim={}, implementation={}, spec={},
+                                 checks=[{"id": "a", "passed": passed}], invariants={})
+
+    def test_verify_rejects_malformed_checks_even_with_matching_digest(self):
+        for checks in (None, {}, [None], [{"id": "a"}], [{"id": "a", "passed": "false"}]):
+            with self.subTest(checks=checks):
+                receipt = copy.deepcopy(self.rs[0])
+                receipt["checks"] = checks
+                del receipt["receipt_digest"]
+                receipt["receipt_digest"] = sha256(receipt)
+                problems = verify_receipt(receipt)
+                self.assertTrue(any(problem.startswith("checks") for problem in problems))
+                self.assertNotIn("receipt_digest mismatch", problems)
+
+    def test_empty_and_explicitly_failed_checks_produce_fail(self):
+        for checks in ([], [check("a", False)]):
+            with self.subTest(checks=checks):
+                receipt = make_receipt(object_id="x", domain="x", claim={}, implementation={},
+                                       spec={}, checks=checks, invariants={})
+                self.assertEqual(receipt["status"], "FAIL")
+                self.assertEqual(verify_receipt(receipt), [])
 
     def test_float_rejected(self):
         with self.assertRaises(FloatInEvidence):

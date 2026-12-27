@@ -48,11 +48,22 @@ def sha256(obj: Any) -> str:
     return hashlib.sha256(canonical_bytes(obj)).hexdigest()
 
 
+def _check_status(checks: Any) -> str:
+    if not isinstance(checks, list):
+        raise TypeError("checks must be a list")
+    for index, entry in enumerate(checks):
+        if not isinstance(entry, dict):
+            raise TypeError(f"checks[{index}] must be a dictionary")
+        if not isinstance(entry.get("passed"), bool):
+            raise TypeError(f"checks[{index}].passed must be a boolean")
+    return "PASS" if checks and all(entry["passed"] for entry in checks) else "FAIL"
+
+
 def make_receipt(*, object_id: str, domain: str, claim: dict, implementation: dict,
                  spec: dict, checks: list[dict], invariants: dict, loom: list | None = None,
                  notes: list | None = None) -> dict:
     """Assemble a receipt.  ``status`` is PASS only if every check passed."""
-    status = "PASS" if checks and all(c["passed"] for c in checks) else "FAIL"
+    status = _check_status(checks)
     body = {
         "receipt_version": RECEIPT_VERSION,
         "object_id": object_id,
@@ -81,15 +92,20 @@ def verify_receipt(receipt: dict) -> list[str]:
         problems.append("receipt_digest mismatch")
     if sha256(receipt.get("invariants", {})) != receipt.get("invariants_digest"):
         problems.append("invariants_digest mismatch")
-    checks = receipt.get("checks", [])
-    expected = "PASS" if checks and all(c.get("passed") for c in checks) else "FAIL"
-    if receipt.get("status") != expected:
-        problems.append("status inconsistent with checks")
+    try:
+        expected = _check_status(receipt.get("checks"))
+    except TypeError as error:
+        problems.append(str(error))
+    else:
+        if receipt.get("status") != expected:
+            problems.append("status inconsistent with checks")
     return problems
 
 
 def check(check_id: str, passed: bool, detail: Any = None) -> dict:
-    out = {"id": check_id, "passed": bool(passed)}
+    if not isinstance(passed, bool):
+        raise TypeError("passed must be a boolean")
+    out = {"id": check_id, "passed": passed}
     if detail is not None:
         out["detail"] = detail
     return out
