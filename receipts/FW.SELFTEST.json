@@ -2,51 +2,51 @@
   "checks": [
     {
       "detail": [
-        "THEOLOGICAL claim may interpret but cannot assert proof",
-        "forbidden promotion: GEMATRIA_MATCH => DIVINE_INTENT"
+        "FORBIDDEN:GEMATRIA_MATCH => DIVINE_INTENT",
+        "INTERPRETIVE_ASSERTS_PROOF:THEOLOGICAL"
       ],
       "id": "rejects:GEMATRIA_MATCH => DIVINE_INTENT",
       "passed": true
     },
     {
       "detail": [
-        "PHYSICAL claim lacks admissible evidence (needs physical_theory OR empirical_data)",
-        "forbidden promotion: GEOMETRIC_SIMILARITY => CAUSATION",
-        "forbidden promotion: MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH"
+        "FORBIDDEN:GEOMETRIC_SIMILARITY => CAUSATION",
+        "FORBIDDEN:MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH",
+        "INSUFFICIENT_WARRANT:PHYSICAL"
       ],
       "id": "rejects:GEOMETRIC_SIMILARITY => CAUSATION",
       "passed": true
     },
     {
       "detail": [
-        "PHYSICAL claim lacks admissible evidence (needs physical_theory OR empirical_data)",
-        "forbidden promotion: GEOMETRIC_SIMILARITY => CAUSATION",
-        "forbidden promotion: MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH"
+        "FORBIDDEN:GEOMETRIC_SIMILARITY => CAUSATION",
+        "FORBIDDEN:MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH",
+        "INSUFFICIENT_WARRANT:PHYSICAL"
       ],
       "id": "rejects:MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH",
       "passed": true
     },
     {
       "detail": [
-        "MATH claim lacks admissible evidence (needs proof OR formal_proof OR exhaustive_computation)",
-        "forbidden promotion: ANCIENT_SYMBOL => MODERN_MATHEMATICS"
+        "FORBIDDEN:ANCIENT_SYMBOL => MODERN_MATHEMATICS",
+        "INSUFFICIENT_WARRANT:MATH"
       ],
       "id": "rejects:ANCIENT_SYMBOL => MODERN_MATHEMATICS",
       "passed": true
     },
     {
       "detail": [
-        "AI proposes; deterministic verification decides: AI suggestion alone warrants only SPECULATIVE",
-        "MATH claim lacks admissible evidence (needs proof OR formal_proof OR exhaustive_computation)",
-        "forbidden promotion: AI_DISCOVERY => PROOF"
+        "AI_ONLY",
+        "FORBIDDEN:AI_DISCOVERY => PROOF",
+        "INSUFFICIENT_WARRANT:MATH"
       ],
       "id": "rejects:AI_DISCOVERY => PROOF",
       "passed": true
     },
     {
       "detail": [
-        "THEOLOGICAL claim may interpret but cannot assert proof",
-        "forbidden promotion: MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF"
+        "FORBIDDEN:MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF",
+        "INTERPRETIVE_ASSERTS_PROOF:THEOLOGICAL"
       ],
       "id": "rejects:MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF",
       "passed": true
@@ -67,6 +67,33 @@
       "passed": true
     },
     {
+      "detail": [
+        "UPSTREAM_REJECTED:t4"
+      ],
+      "id": "rejects:upstream_rejection_propagates",
+      "passed": true
+    },
+    {
+      "detail": [
+        "UPSTREAM_REJECTED:p1"
+      ],
+      "id": "rejects:transitive_poisoning",
+      "passed": true
+    },
+    {
+      "detail": [],
+      "id": "accepts:accepted_upstream_does_not_poison",
+      "passed": true
+    },
+    {
+      "id": "poisoning.direct_only_reason",
+      "passed": true
+    },
+    {
+      "id": "poisoning.transitive",
+      "passed": true
+    },
+    {
       "id": "all_named_rules_exercised",
       "passed": true
     }
@@ -80,10 +107,11 @@
     ],
     "firewall": {
       "accepted": true,
+      "reason_codes": [],
       "reasons": []
     },
     "id": "FW.SELFTEST",
-    "statement": "The firewall rejects each named forbidden promotion and admits interpretation, speculation and warranted mathematics.",
+    "statement": "The firewall rejects each named forbidden promotion by name, propagates upstream rejection (directly and transitively), and admits interpretation, speculation, warranted mathematics and claims built on accepted upstream claims.",
     "type": "COMPUTATIONAL"
   },
   "domain": "firewall",
@@ -95,56 +123,206 @@
   "implementation": {
     "name": "smc-primary",
     "runtime": "CPython>=3.11, stdlib only",
-    "source_digest": "cd87d449b54b46fe5aef21c79256fa3b11b1002918ba3aefd5d6a6fb345d1c5e",
+    "source_digest": "efad5e0f18e545b5fb34144611db48469d5ecaea68441147eef9fc55cd156a86",
     "version": "0.1.0"
   },
   "invariants": {
     "cases": [
       {
         "accepted": false,
-        "case": "GEMATRIA_MATCH => DIVINE_INTENT"
+        "case": "GEMATRIA_MATCH => DIVINE_INTENT",
+        "claim": "t1",
+        "reason_codes": [
+          "FORBIDDEN:GEMATRIA_MATCH => DIVINE_INTENT",
+          "INTERPRETIVE_ASSERTS_PROOF:THEOLOGICAL"
+        ]
       },
       {
         "accepted": false,
-        "case": "GEOMETRIC_SIMILARITY => CAUSATION"
+        "case": "GEOMETRIC_SIMILARITY => CAUSATION",
+        "claim": "t2",
+        "reason_codes": [
+          "FORBIDDEN:GEOMETRIC_SIMILARITY => CAUSATION",
+          "FORBIDDEN:MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH",
+          "INSUFFICIENT_WARRANT:PHYSICAL"
+        ]
       },
       {
         "accepted": false,
-        "case": "MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH"
+        "case": "MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH",
+        "claim": "t3",
+        "reason_codes": [
+          "FORBIDDEN:GEOMETRIC_SIMILARITY => CAUSATION",
+          "FORBIDDEN:MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH",
+          "INSUFFICIENT_WARRANT:PHYSICAL"
+        ]
       },
       {
         "accepted": false,
-        "case": "ANCIENT_SYMBOL => MODERN_MATHEMATICS"
+        "case": "ANCIENT_SYMBOL => MODERN_MATHEMATICS",
+        "claim": "t4",
+        "reason_codes": [
+          "FORBIDDEN:ANCIENT_SYMBOL => MODERN_MATHEMATICS",
+          "INSUFFICIENT_WARRANT:MATH"
+        ]
       },
       {
         "accepted": false,
-        "case": "AI_DISCOVERY => PROOF"
+        "case": "AI_DISCOVERY => PROOF",
+        "claim": "t5",
+        "reason_codes": [
+          "AI_ONLY",
+          "FORBIDDEN:AI_DISCOVERY => PROOF",
+          "INSUFFICIENT_WARRANT:MATH"
+        ]
       },
       {
         "accepted": false,
-        "case": "MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF"
+        "case": "MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF",
+        "claim": "t6",
+        "reason_codes": [
+          "FORBIDDEN:MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF",
+          "INTERPRETIVE_ASSERTS_PROOF:THEOLOGICAL"
+        ]
       },
       {
         "accepted": true,
-        "case": "interpretation_permitted"
+        "case": "interpretation_permitted",
+        "claim": "ok1",
+        "reason_codes": []
       },
       {
         "accepted": true,
-        "case": "speculation_permitted"
+        "case": "speculation_permitted",
+        "claim": "ai",
+        "reason_codes": []
       },
       {
         "accepted": true,
-        "case": "math_with_exhaustive_computation"
+        "case": "math_with_exhaustive_computation",
+        "claim": "oct",
+        "reason_codes": []
+      },
+      {
+        "accepted": false,
+        "case": "upstream_rejection_propagates",
+        "claim": "p1",
+        "reason_codes": [
+          "UPSTREAM_REJECTED:t4"
+        ]
+      },
+      {
+        "accepted": false,
+        "case": "transitive_poisoning",
+        "claim": "p2",
+        "reason_codes": [
+          "UPSTREAM_REJECTED:p1"
+        ]
+      },
+      {
+        "accepted": true,
+        "case": "accepted_upstream_does_not_poison",
+        "claim": "p3",
+        "reason_codes": []
       }
-    ]
+    ],
+    "claims": {
+      "ai": {
+        "accepted": true,
+        "reason_codes": []
+      },
+      "gem": {
+        "accepted": true,
+        "reason_codes": []
+      },
+      "oct": {
+        "accepted": true,
+        "reason_codes": []
+      },
+      "ok1": {
+        "accepted": true,
+        "reason_codes": []
+      },
+      "p1": {
+        "accepted": false,
+        "reason_codes": [
+          "UPSTREAM_REJECTED:t4"
+        ]
+      },
+      "p2": {
+        "accepted": false,
+        "reason_codes": [
+          "UPSTREAM_REJECTED:p1"
+        ]
+      },
+      "p3": {
+        "accepted": true,
+        "reason_codes": []
+      },
+      "pent": {
+        "accepted": true,
+        "reason_codes": []
+      },
+      "sym": {
+        "accepted": true,
+        "reason_codes": []
+      },
+      "t1": {
+        "accepted": false,
+        "reason_codes": [
+          "FORBIDDEN:GEMATRIA_MATCH => DIVINE_INTENT",
+          "INTERPRETIVE_ASSERTS_PROOF:THEOLOGICAL"
+        ]
+      },
+      "t2": {
+        "accepted": false,
+        "reason_codes": [
+          "FORBIDDEN:GEOMETRIC_SIMILARITY => CAUSATION",
+          "FORBIDDEN:MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH",
+          "INSUFFICIENT_WARRANT:PHYSICAL"
+        ]
+      },
+      "t3": {
+        "accepted": false,
+        "reason_codes": [
+          "FORBIDDEN:GEOMETRIC_SIMILARITY => CAUSATION",
+          "FORBIDDEN:MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH",
+          "INSUFFICIENT_WARRANT:PHYSICAL"
+        ]
+      },
+      "t4": {
+        "accepted": false,
+        "reason_codes": [
+          "FORBIDDEN:ANCIENT_SYMBOL => MODERN_MATHEMATICS",
+          "INSUFFICIENT_WARRANT:MATH"
+        ]
+      },
+      "t5": {
+        "accepted": false,
+        "reason_codes": [
+          "AI_ONLY",
+          "FORBIDDEN:AI_DISCOVERY => PROOF",
+          "INSUFFICIENT_WARRANT:MATH"
+        ]
+      },
+      "t6": {
+        "accepted": false,
+        "reason_codes": [
+          "FORBIDDEN:MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF",
+          "INTERPRETIVE_ASSERTS_PROOF:THEOLOGICAL"
+        ]
+      }
+    }
   },
-  "invariants_digest": "e9bb9eea70fb7aa7210426ad05cc1daccbdfe903b29436103a0c15a70db079a5",
+  "invariants_digest": "74167860d4e9633eefb384d0dd794f88552892ccb1bd797029ad104323d3012b",
   "loom": [],
   "notes": [],
   "object_id": "FW.SELFTEST",
-  "receipt_digest": "479659b044b7afdf2c4a693016c4fc84bb82257fb314b09f17231308ccf286b4",
+  "receipt_digest": "03783194f211650779cba76554eaac03829cd40fa53db4884fcfb6c8cd6799a3",
   "receipt_version": "smc-receipt/0.1",
   "spec": {
+    "case_graph": "data/firewall_cases.json",
+    "case_graph_digest": "0016c4f48882ed3c8a27e31631ea2a0cae8017d8b7e59020428f4efc1fb52534",
     "rules": [
       "GEMATRIA_MATCH => DIVINE_INTENT",
       "GEOMETRIC_SIMILARITY => CAUSATION",

@@ -8,7 +8,7 @@ __version__ = "0.1.0"
 STATUS = {
     "architecture": "STRONG",
     "implementation": "PARTIAL (reference kernel v0.1)",
-    "formal_verification": "NOT ESTABLISHED (no machine-checked proofs in this kernel)",
+    "formal_verification": "PARTIAL (7 Lean 4 theorems, CI-checked; formal/MANIFEST.json)",
     "independent_reproduction": "NOT ESTABLISHED (R1 implementation-diverse internal witness only)",
     "authority": "O0",
     "production": "UNESTABLISHED",

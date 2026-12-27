@@ -98,22 +98,38 @@ about the group G₂.
 ### `EXM.DERIVATIONS.SEDENION` — MATH · witness AGREE
 dim Der(S) = 14, consistent with Der(S) ≅ Der(O) (Schafer 1954).
 
-*Witness:* independently derives the signed multiplication table from the witness package's
-Baez-convention sedenion product, builds the full derivation equations over Q, and computes
-their sparse exact row-echelon rank. No primary-kernel code is imported.
+*Witness:* diverse in **both** construction and linear algebra.
+* Algebra: sedenions from the Baez Cayley–Dickson convention, built on Fano-rule octonions.
+  The primary uses a different convention on Cayley–Dickson octonions.
+* Rank: fraction-free **Bareiss** elimination on a dense integer matrix (1005 distinct rows ×
+  256 columns, with every division asserted exact). The primary uses sparse elimination over
+  `Fraction` with pivots normalized to 1.
+
+Mutation check: flipping the sign of one structure constant drops the witness's dim Der(S)
+from 14 to 3. That is caught by the witness's own self-check, and by the comparator if the
+self-check is bypassed.
 
 ## Firewall
 
-### `FW.SELFTEST` — COMPUTATIONAL · 10/10 · witness AGREE
-Each of the six named forbidden promotions is rejected *by name*. Interpretation,
-speculation and warranted mathematics are accepted.
+### `FW.SELFTEST` — COMPUTATIONAL · 15/15 · witness AGREE
+Twelve cases from `data/firewall_cases.json`. Each of the six named forbidden promotions is
+rejected *by name*. Interpretation, speculation and warranted mathematics are accepted.
+Rejection propagates directly (`p1`: its own evidence is sufficient, and its **only** reason is
+`UPSTREAM_REJECTED:t4`) and transitively (`p2`). An accepted upstream claim poisons nothing (`p3`).
+The invariants record every claim's verdict **and its reason codes** (see CLAIM_FIREWALL.md).
+They also expose one limitation: `t2` and `t3` fire the same two rules.
 
-*Witness:* a separate compact policy evaluator re-expresses the public firewall rules
-without importing the primary firewall implementation and reproduces the nine case outcomes.
+*Witness:* evaluates the JSON claim graph iteratively in topological order, using declarative
+rule tables. It uses no `Claim` objects and no recursion. It reproduces all 15 claim verdicts
+with their reason codes. Mutation check: deleting the named-rule table leaves **every
+accept/reject boolean unchanged**, a fault the earlier boolean-only witness could not have
+seen. The reason codes expose it, and the comparator reports DISAGREE.
 
 ## Reproduction status
 
-The internal witness now reports:
+The internal witness now reports (R1 with strengthened semantics: every witnessed invariant
+includes *reasons* or *structure*, not just outcome booleans, and each witness has a mutation
+test proving it can disagree):
 
 * **9 AGREE**
 * **0 DISAGREE**
@@ -127,6 +143,7 @@ the regenerated `receipts/REPRODUCTION.json` to be byte-for-byte identical to th
 ## Not done (next candidates)
 
 * **R2 reproduction**: someone outside this project implements against `docs/RECEIPTS.md`
-* Lean 4 artifacts for the pentagon ratio and the Platonic classification
+* ~~Lean 4 artifacts for the pentagon ratio and the Platonic classification~~ done in core Lean
+  (see README, `formal/MANIFEST.json`); next: the same statements over ℝ, which needs Mathlib
 * a provenance-bearing corpus (an edition, a manuscript id) to replace DEMO-CORPUS/0
 * Penrose tilings (exact in Q(√5)), H₃(O) / Albert algebra, Spin(8) triality

@@ -5,12 +5,13 @@ objects that were left UNWITNESSED in the initial v0.1 handoff.
 """
 from __future__ import annotations
 
+import json
 from fractions import Fraction as F
 from itertools import product
 
-from .core import _e, _mS, digest
+from .core import DATA, _e, _mS, digest
 
-WITNESS_ID = "smc-witness-r1/0.2"
+WITNESS_ID = "smc-witness-r1/0.3"
 
 
 # ---------------------------------------------------------------------------
@@ -18,9 +19,10 @@ WITNESS_ID = "smc-witness-r1/0.2"
 #
 # The primary kernel builds its Cayley-Dickson table and performs sparse exact
 # elimination in smc.exceptional.derivations.  This witness instead uses the
-# witness package's independently written Baez-convention sedenion product,
-# derives a signed basis table from that product, and performs a separate
-# row-echelon calculation over Q.
+# witness package's independently written Baez-convention sedenion product
+# ((a,b)(c,d) = (ac - d b*, a* d + c b), built on Fano-rule octonions rather
+# than the primary's convention), derives a signed basis table from it, and
+# computes the rank by fraction-free Bareiss elimination over Z.
 
 def _basis_table_sedenions():
     d = 16
@@ -36,34 +38,41 @@ def _basis_table_sedenions():
     return table
 
 
-def _rank_sparse(rows):
-    """Exact row-echelon rank over Q using sparse dictionaries.
+def _rank_bareiss(rows, ncols):
+    """Rank over Q by fraction-free Bareiss elimination on an integer matrix.
 
-    Rows are normalized only when they become pivots.  Unlike the primary
-    implementation, this routine is local to the witness package and operates
-    on the signed basis table derived above.
+    Differs from the primary kernel in arithmetic domain and algorithm: the
+    primary performs sparse elimination over Fraction with pivot rows scaled
+    to 1; this works on dense rows of Python ints, never forms a fraction,
+    and uses Bareiss' exact division by the previous pivot (entries stay
+    equal to minors of the matrix).  Every division is asserted exact, so an
+    algorithmic slip fails loudly instead of producing a wrong rank.
     """
-    pivots = {}
-    rank = 0
-    for original in rows:
-        row = {c: F(v) for c, v in original.items() if v}
-        while row:
-            c = min(row)
-            pivot = pivots.get(c)
-            if pivot is None:
-                lead = row[c]
-                row = {cc: vv / lead for cc, vv in row.items()}
-                pivots[c] = row
-                rank += 1
-                break
-            factor = row[c]
-            for cc, vv in pivot.items():
-                nv = row.get(cc, F(0)) - factor * vv
-                if nv:
-                    row[cc] = nv
-                else:
-                    row.pop(cc, None)
-    return rank
+    M = [[r.get(c, 0) for c in range(ncols)] for r in rows]
+    n = len(M)
+    k, prev = 0, 1
+    for c in range(ncols):
+        piv = next((i for i in range(k, n) if M[i][c] != 0), None)
+        if piv is None:
+            continue
+        M[k], M[piv] = M[piv], M[k]
+        pk = M[k][c]
+        rowk = M[k]
+        for i in range(k + 1, n):
+            ri = M[i]
+            f = ri[c]
+            for j in range(c + 1, ncols):
+                num = pk * ri[j] - f * rowk[j]
+                q, rem = divmod(num, prev)
+                if rem:
+                    raise ArithmeticError("Bareiss division not exact")
+                ri[j] = q
+            ri[c] = 0
+        prev = pk
+        k += 1
+        if k == n:
+            break
+    return k
 
 
 def _sedenion_derivation_dimension():
@@ -97,7 +106,14 @@ def _sedenion_derivation_dimension():
             if row:
                 rows.append(row)
 
-    return d * d - _rank_sparse(rows)
+    # deduplicate (up to sign) before the dense integer elimination
+    uniq = {}
+    for r in rows:
+        items = sorted(r.items())
+        if items[0][1] < 0:
+            items = [(c, -v) for c, v in items]
+        uniq[tuple(items)] = dict(items)
+    return d * d - _rank_bareiss(list(uniq.values()), d * d)
 
 
 def witness_sedenion_derivations():
@@ -114,80 +130,91 @@ def witness_sedenion_derivations():
 # ---------------------------------------------------------------------------
 # Claim Firewall
 #
-# This is intentionally a different representation from smc.firewall.  The
-# witness models only the public policy surface required by FW.SELFTEST:
-# evidentiary claim types require admissible evidence; interpretive claims may
-# not assert proof; AI-only evidence is speculative.
+# Independent model of the policy in docs/CLAIM_FIREWALL.md.  Differences from
+# smc.firewall: no Claim objects or recursion - the JSON claim graph is
+# evaluated iteratively in dependency (topological) order, and each rule is a
+# row in a declarative table producing a reason code.  The case graph itself is
+# shared *data* (data/firewall_cases.json); the policy is re-stated here.
 
-_EVIDENCE_REQUIREMENTS = {
-    "MATH": (frozenset({"proof"}), frozenset({"formal_proof"}), frozenset({"exhaustive_computation"})),
-    "COMPUTATIONAL": (frozenset({"receipt"}),),
-    "PHYSICAL": (frozenset({"physical_theory"}), frozenset({"empirical_data"})),
-    "EMPIRICAL": (frozenset({"empirical_data"}),),
-    "HISTORICAL": (frozenset({"primary_source"}), frozenset({"secondary_scholarship"})),
-    "STATISTICAL": (
-        frozenset({"preregistration", "null_model", "multiple_testing_correction"}),
-    ),
+_WARRANT = {  # evidentiary type -> alternative admissible evidence sets
+    "MATH": [{"proof"}, {"formal_proof"}, {"exhaustive_computation"}],
+    "COMPUTATIONAL": [{"receipt"}],
+    "PHYSICAL": [{"physical_theory"}, {"empirical_data"}],
+    "EMPIRICAL": [{"empirical_data"}],
+    "HISTORICAL": [{"primary_source"}, {"secondary_scholarship"}],
+    "STATISTICAL": [{"preregistration", "null_model", "multiple_testing_correction"}],
 }
 _INTERPRETIVE = {"SYMBOLIC", "PHILOSOPHICAL", "THEOLOGICAL"}
+_NAMED = [  # (label, upstream source types, target type)
+    ("GEMATRIA_MATCH => DIVINE_INTENT", {"COMPUTATIONAL", "SYMBOLIC"}, "THEOLOGICAL"),
+    ("GEOMETRIC_SIMILARITY => CAUSATION", {"MATH", "SYMBOLIC", "COMPUTATIONAL"}, "PHYSICAL"),
+    ("MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH", {"MATH", "PHILOSOPHICAL"}, "PHYSICAL"),
+    ("ANCIENT_SYMBOL => MODERN_MATHEMATICS", {"SYMBOLIC", "HISTORICAL"}, "MATH"),
+    ("AI_DISCOVERY => PROOF", {"SPECULATIVE"}, "MATH"),
+    ("MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF", {"MATH"}, "THEOLOGICAL"),
+]
 
 
-def _policy_accepts(kind, evidence=(), *, asserts_proof=False):
-    evidence = frozenset(evidence)
-    if evidence == {"ai_suggestion"} and kind != "SPECULATIVE":
-        return False
-    if kind in _EVIDENCE_REQUIREMENTS:
-        if not any(req <= evidence for req in _EVIDENCE_REQUIREMENTS[kind]):
-            return False
-    if kind in _INTERPRETIVE and asserts_proof:
-        return False
-    return True
+def _topological(graph):
+    order, state = [], {}
+    for start in graph:
+        stack = [(start, False)]
+        while stack:
+            node, done = stack.pop()
+            if done:
+                if state.get(node) != 2:
+                    state[node] = 2
+                    order.append(node)
+                continue
+            if state.get(node) == 2:
+                continue
+            if state.get(node) == 1:
+                raise ValueError(f"cycle at {node}")
+            state[node] = 1
+            stack.append((node, True))
+            for up in graph[node].get("derived_from", []):
+                if state.get(up) != 2:
+                    stack.append((up, False))
+    return order
+
+
+def _evaluate(graph):
+    verdict = {}
+    for cid in _topological(graph):
+        n = graph[cid]
+        t, ev = n["type"], set(n.get("evidence", []))
+        ups = n.get("derived_from", [])
+        up_types = {graph[u]["type"] for u in ups}
+        codes = set()
+        violated = []  # which gate failed, to attach named-promotion codes
+        if ev == {"ai_suggestion"} and t != "SPECULATIVE":
+            codes.add("AI_ONLY")
+        if t in _WARRANT and not any(req <= ev for req in _WARRANT[t]):
+            codes.add(f"INSUFFICIENT_WARRANT:{t}")
+            violated.append(t)
+        if t in _INTERPRETIVE and n.get("asserts_proof", False):
+            codes.add(f"INTERPRETIVE_ASSERTS_PROOF:{t}")
+            violated.append(t)
+        if violated:
+            codes |= {f"FORBIDDEN:{lab}" for lab, src, dst in _NAMED if dst == t and up_types & src}
+        codes |= {f"UPSTREAM_REJECTED:{u}" for u in ups if not verdict[u]["accepted"]}
+        verdict[cid] = {"accepted": not codes, "reason_codes": sorted(codes)}
+    return verdict
 
 
 def witness_firewall():
-    cases = [
-        {
-            "case": "GEMATRIA_MATCH => DIVINE_INTENT",
-            "accepted": _policy_accepts("THEOLOGICAL", {"argument"}, asserts_proof=True),
-        },
-        {
-            "case": "GEOMETRIC_SIMILARITY => CAUSATION",
-            "accepted": _policy_accepts("PHYSICAL"),
-        },
-        {
-            "case": "MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH",
-            "accepted": _policy_accepts("PHYSICAL"),
-        },
-        {
-            "case": "ANCIENT_SYMBOL => MODERN_MATHEMATICS",
-            "accepted": _policy_accepts("MATH"),
-        },
-        {
-            "case": "AI_DISCOVERY => PROOF",
-            "accepted": _policy_accepts("MATH", {"ai_suggestion"}),
-        },
-        {
-            "case": "MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF",
-            "accepted": _policy_accepts("THEOLOGICAL", {"argument"}, asserts_proof=True),
-        },
-        {
-            "case": "interpretation_permitted",
-            "accepted": _policy_accepts("THEOLOGICAL", {"argument"}),
-        },
-        {
-            "case": "speculation_permitted",
-            "accepted": _policy_accepts("SPECULATIVE", {"ai_suggestion"}),
-        },
-        {
-            "case": "math_with_exhaustive_computation",
-            "accepted": _policy_accepts("MATH", {"exhaustive_computation"}),
-        },
-    ]
-    expected = [False, False, False, False, False, False, True, True, True]
-    invariants = {"cases": cases}
+    spec = json.loads((DATA / "firewall_cases.json").read_text(encoding="utf-8"))
+    v = _evaluate(spec["claims"])
+    cases = [{"case": c["case"], "claim": c["claim"], "accepted": v[c["claim"]]["accepted"],
+              "reason_codes": v[c["claim"]]["reason_codes"]} for c in spec["cases"]]
+    ok = all(row["accepted"] == (c["expect"] == "accept") for row, c in zip(cases, spec["cases"]))
+    # Expectations come from the case data, not from _NAMED, so a broken rule
+    # table cannot also weaken the check that is supposed to catch it.
+    ok = ok and all(f"FORBIDDEN:{row['case']}" in row["reason_codes"] for row in cases if " => " in row["case"])
+    invariants = {"cases": cases, "claims": dict(sorted(v.items()))}
     return {
         "witness": WITNESS_ID,
-        "self_checks_passed": [row["accepted"] for row in cases] == expected,
+        "self_checks_passed": ok,
         "invariants": invariants,
         "invariants_digest": digest(invariants),
     }

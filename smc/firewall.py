@@ -98,48 +98,83 @@ class Claim:
 class Verdict:
     claim_id: str
     accepted: bool
-    reasons: list[str] = field(default_factory=list)
+    reasons: list[str] = field(default_factory=list)   # human-readable
+    codes: set[str] = field(default_factory=set)       # spec-defined reason codes (docs/CLAIM_FIREWALL.md)
 
 
 def _covers(kinds: set[EvidenceKind], reqs: list[set[EvidenceKind]]) -> bool:
     return any(r <= kinds for r in reqs)
 
 
+def _fire_named(v: Verdict, claim: Claim, up_types: set) -> None:
+    for label, src, dst in FORBIDDEN_PROMOTIONS:
+        if dst is claim.type and up_types & src:
+            v.reasons.append(f"forbidden promotion: {label}")
+            v.codes.add(f"FORBIDDEN:{label}")
+
+
 def audit(claim: Claim) -> Verdict:
+    """Judge a claim.  Reason codes (stable, specified in docs/CLAIM_FIREWALL.md):
+
+    AI_ONLY                          evidence is only AI suggestion and type != SPECULATIVE
+    INSUFFICIENT_WARRANT:<TYPE>      evidentiary type lacks every admissible evidence set
+    INTERPRETIVE_ASSERTS_PROOF:<TYPE>
+    FORBIDDEN:<label>                named promotion; fires alongside the two codes above
+                                     when the target type matches and an upstream type is a source
+    UPSTREAM_REJECTED:<claim id>     a directly derived-from claim is itself rejected
+    """
     v = Verdict(claim.id, True)
     kinds = {e.kind for e in claim.evidence}
     up_types = {c.type for c in claim.derived_from}
 
     # 1. AI output is never warrant for anything except SPECULATIVE.
-    if EvidenceKind.AI_SUGGESTION in kinds and claim.type is not ClaimType.SPECULATIVE and kinds == {EvidenceKind.AI_SUGGESTION}:
+    if kinds == {EvidenceKind.AI_SUGGESTION} and claim.type is not ClaimType.SPECULATIVE:
         v.accepted = False
         v.reasons.append("AI proposes; deterministic verification decides: AI suggestion alone warrants only SPECULATIVE")
+        v.codes.add("AI_ONLY")
 
     # 2. Evidentiary claims must be warranted by admissible evidence of their own kind.
     if claim.type in REQUIREMENTS and not _covers(kinds, REQUIREMENTS[claim.type]):
         v.accepted = False
         need = " OR ".join("+".join(sorted(k.value for k in r)) for r in REQUIREMENTS[claim.type])
         v.reasons.append(f"{claim.type.value} claim lacks admissible evidence (needs {need})")
-        for label, src, dst in FORBIDDEN_PROMOTIONS:
-            if dst is claim.type and up_types & src:
-                v.reasons.append(f"forbidden promotion: {label}")
+        v.codes.add(f"INSUFFICIENT_WARRANT:{claim.type.value}")
+        _fire_named(v, claim, up_types)
 
     # 3. Interpretive claims are admissible as interpretation only; they may never
     #    be presented as proof, whatever they derive from.
     if claim.type in INTERPRETIVE and claim.asserts_proof:
         v.accepted = False
         v.reasons.append(f"{claim.type.value} claim may interpret but cannot assert proof")
-        for label, src, dst in FORBIDDEN_PROMOTIONS:
-            if dst is claim.type and up_types & src:
-                v.reasons.append(f"forbidden promotion: {label}")
+        v.codes.add(f"INTERPRETIVE_ASSERTS_PROOF:{claim.type.value}")
+        _fire_named(v, claim, up_types)
 
-    # 4. Upstream claims must themselves pass.
+    # 4. Upstream claims must themselves pass (applied recursively).
     for up in claim.derived_from:
         uv = audit(up)
         if not uv.accepted:
             v.accepted = False
             v.reasons.append(f"upstream claim {up.id} rejected: {'; '.join(uv.reasons)}")
+            v.codes.add(f"UPSTREAM_REJECTED:{up.id}")
     return v
+
+
+def claims_from_graph(graph: dict) -> dict[str, Claim]:
+    """Build Claim objects from the JSON claim-graph format of data/firewall_cases.json."""
+    built: dict[str, Claim] = {}
+
+    def build(cid: str) -> Claim:
+        if cid not in built:
+            n = graph[cid]
+            built[cid] = Claim(cid, ClaimType(n["type"]), n.get("statement", ""),
+                               tuple(Evidence(EvidenceKind(k), "-") for k in n.get("evidence", [])),
+                               tuple(build(u) for u in n.get("derived_from", [])),
+                               bool(n.get("asserts_proof", False)))
+        return built[cid]
+
+    for cid in graph:
+        build(cid)
+    return built
 
 
 def claim_record(claim: Claim) -> dict:
@@ -150,5 +185,6 @@ def claim_record(claim: Claim) -> dict:
         "type": claim.type.value,
         "statement": claim.statement,
         "evidence": [{"kind": e.kind.value, "ref": e.ref} for e in claim.evidence],
-        "firewall": {"accepted": verdict.accepted, "reasons": verdict.reasons},
+        "firewall": {"accepted": verdict.accepted, "reasons": verdict.reasons,
+                     "reason_codes": sorted(verdict.codes)},
     }

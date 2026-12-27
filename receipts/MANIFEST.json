@@ -5,70 +5,70 @@
       "claim_type": "MATH",
       "firewall_accepted": true,
       "invariants_digest": "63051131ea48e98d4d5f532e2e61e2f61e982cf6e2d796ccc5b225e8f3fc912a",
-      "receipt_digest": "34c0f8a9a2391b50291381bdcc2ec43045620d632068eab44425a1c3c3061688",
+      "receipt_digest": "a967392c0cd76484fb8f8349ae9fa4358595213a467283edd4b095b221d32e09",
       "status": "PASS"
     },
     "EXM.DERIVATIONS.SEDENION": {
       "claim_type": "MATH",
       "firewall_accepted": true,
       "invariants_digest": "b187d0af5c23cad5cdd1fdc56883580e863012286e53f7ef0bfda2dcf387b6e3",
-      "receipt_digest": "7c62118bb1b51ac47937bcb722cbb7f4d44add116e0d613f6acc3dfa128a6c94",
+      "receipt_digest": "b362aedc1e325231629e63747247375d4da149dbe1b65be6d2d700130a7218ac",
       "status": "PASS"
     },
     "EXM.HURWITZ_LADDER": {
       "claim_type": "MATH",
       "firewall_accepted": true,
       "invariants_digest": "73090ff810f0e15ea6fcc55e5b72ffd75b30a0163efac3defc15b62639211cb6",
-      "receipt_digest": "4030094c1684026613a58d07c2fe37ed125bfd8d9e24fd03f97a7d151cbef2ab",
+      "receipt_digest": "464cc55321603b74f4e49ad30d06befc7621a20dbd5c2d674c8d7d6ec4128af5",
       "status": "PASS"
     },
     "FW.SELFTEST": {
       "claim_type": "COMPUTATIONAL",
       "firewall_accepted": true,
-      "invariants_digest": "e9bb9eea70fb7aa7210426ad05cc1daccbdfe903b29436103a0c15a70db079a5",
-      "receipt_digest": "479659b044b7afdf2c4a693016c4fc84bb82257fb314b09f17231308ccf286b4",
+      "invariants_digest": "74167860d4e9633eefb384d0dd794f88552892ccb1bd797029ad104323d3012b",
+      "receipt_digest": "03783194f211650779cba76554eaac03829cd40fa53db4884fcfb6c8cd6799a3",
       "status": "PASS"
     },
     "GEC.HEBREW.SYSTEMS": {
       "claim_type": "COMPUTATIONAL",
       "firewall_accepted": true,
       "invariants_digest": "af60015c6a83a978b4bfa1fb3b1c8dc013bd7e7f373c3e69c12d62ede3691cc0",
-      "receipt_digest": "292b845ebd50d6702fed0a8b1385474e91c3a55889f269a2f01fd5f43fe6b0f2",
+      "receipt_digest": "96faf7b629d51b7a7f15a32cb6b18df60ea1d28e30476585ce0e76d7ffec666d",
       "status": "PASS"
     },
     "GEC.STATS.DEMO": {
       "claim_type": "STATISTICAL",
       "firewall_accepted": true,
       "invariants_digest": "8f8feb6d2290df91b21130822602ca02409fcaf53e6dcc470e0ec05abb23482f",
-      "receipt_digest": "e828996d5fa1b1a14653770293a04b02c9f725c98241c76c45e31a0090cacbf7",
+      "receipt_digest": "9afeca7771177425236306e6a0bd81b45f59e98fd97dfc5330a4152e0f6b59a7",
       "status": "PASS"
     },
     "SGC.PENTAGRAM.PHI": {
       "claim_type": "MATH",
       "firewall_accepted": true,
       "invariants_digest": "ee33dc4f495ff3c1ec4447e3f3be2177ec1077863f9277caf5cf1a84893e346f",
-      "receipt_digest": "2fb3d15368516d2eee13f949c9a0cde16d9b223f2bcdee116baafc6c345d9c9e",
+      "receipt_digest": "0470205778f546ca5bce55cfe9692b63b6be3a412a3718b7678d0769f620bf5a",
       "status": "PASS"
     },
     "SGC.PLATONIC": {
       "claim_type": "MATH",
       "firewall_accepted": true,
       "invariants_digest": "be3dde297a061780fa864bc7c87b899d0139da0f82823ea564c5516e52cff95d",
-      "receipt_digest": "a6c69964f1f5a0ffc06abcc28bfbf3ff1c4166499a16e65e3dff4de34a6ab2e4",
+      "receipt_digest": "e991118e29f7add124e1af9b020ffbf1a718aea0ad15464b1f8bec9e59cb907c",
       "status": "PASS"
     },
     "SGC.VESICA": {
       "claim_type": "MATH",
       "firewall_accepted": true,
       "invariants_digest": "deb850bcca0f97e888d2489bdfdc3805fe32b41d0ecbfff01ec8d504c6bc6ef7",
-      "receipt_digest": "78258044f77e35db09539397d2bc08804a043d4d7e67075f66fe3880ee5ffe3f",
+      "receipt_digest": "bdadd3608447911390622e7d7342e03ad9ef895a2b367b46961451be47f0b014",
       "status": "PASS"
     }
   },
   "status": {
     "architecture": "STRONG",
     "authority": "O0",
-    "formal_verification": "NOT ESTABLISHED (no machine-checked proofs in this kernel)",
+    "formal_verification": "PARTIAL (7 Lean 4 theorems, CI-checked; formal/MANIFEST.json)",
     "implementation": "PARTIAL (reference kernel v0.1)",
     "independent_reproduction": "NOT ESTABLISHED (R1 implementation-diverse internal witness only)",
     "production": "UNESTABLISHED",

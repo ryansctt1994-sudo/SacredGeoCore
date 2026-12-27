@@ -13,7 +13,8 @@ from math import comb
 from pathlib import Path
 
 from . import STATUS, __version__, data
-from .firewall import Claim, ClaimType, Evidence, EvidenceKind as EK, FORBIDDEN_PROMOTIONS, audit, claim_record
+from .firewall import (Claim, ClaimType, Evidence, EvidenceKind as EK, FORBIDDEN_PROMOTIONS, audit,
+                       claim_record, claims_from_graph)
 from .receipts import check, make_receipt, sha256
 
 ROOT = Path(__file__).resolve().parent
@@ -294,48 +295,34 @@ def r_derivations(n_values, object_id, witnessable=True):
 
 # ---------------------------------------------------------------- firewall
 def r_firewall():
-    receipt_ev = (Evidence(EK.RECEIPT, "GEC.HEBREW.SYSTEMS"),)
-    gem = Claim("gem", ClaimType.COMPUTATIONAL, "G(אחד)=G(אהבה)=13", receipt_ev)
-    pent = Claim("pent", ClaimType.MATH, "pentagram contains phi", (_exhaustive("SGC.PENTAGRAM.PHI"),))
-    sym = Claim("sym", ClaimType.SYMBOLIC, "the pentagram is an ancient emblem", (Evidence(EK.TRADITION, "-"),))
-    ai = Claim("ai", ClaimType.SPECULATIVE, "a model suggests a new identity", (Evidence(EK.AI_SUGGESTION, "-"),))
-    oct_ = Claim("oct", ClaimType.MATH, "O is alternative", (_exhaustive("EXM.HURWITZ_LADDER"),))
-    attempts = [
-        ("GEMATRIA_MATCH => DIVINE_INTENT",
-         Claim("t1", ClaimType.THEOLOGICAL, "the match proves divine intent", (Evidence(EK.ARGUMENT, "-"),), (gem,), True)),
-        ("GEOMETRIC_SIMILARITY => CAUSATION",
-         Claim("t2", ClaimType.PHYSICAL, "phi in shells is caused by the pentagram", (), (pent,))),
-        ("MATHEMATICAL_BEAUTY => PHYSICAL_TRUTH",
-         Claim("t3", ClaimType.PHYSICAL, "octonions must describe nature", (), (oct_,))),
-        ("ANCIENT_SYMBOL => MODERN_MATHEMATICS",
-         Claim("t4", ClaimType.MATH, "the ancients knew octonions", (), (sym,))),
-        ("AI_DISCOVERY => PROOF",
-         Claim("t5", ClaimType.MATH, "the model's identity is proven", (Evidence(EK.AI_SUGGESTION, "-"),), (ai,))),
-        ("MATHEMATICAL_TRUTH => THEOLOGICAL_PROOF",
-         Claim("t6", ClaimType.THEOLOGICAL, "phi proves God", (Evidence(EK.ARGUMENT, "-"),), (pent,), True)),
-    ]
-    allowed = [
-        ("interpretation_permitted",
-         Claim("ok1", ClaimType.THEOLOGICAL, "one may read אחד/אהבה homiletically", (Evidence(EK.ARGUMENT, "-"),), (gem,))),
-        ("speculation_permitted", ai),
-        ("math_with_exhaustive_computation", oct_),
-    ]
-    checks, results = [], []
-    for label, cl in attempts:
-        v = audit(cl)
-        named = any(label in r for r in v.reasons)
-        checks.append(check(f"rejects:{label}", (not v.accepted) and named, v.reasons))
-        results.append({"case": label, "accepted": v.accepted})
-    for label, cl in allowed:
-        v = audit(cl)
-        checks.append(check(f"accepts:{label}", v.accepted, v.reasons))
-        results.append({"case": label, "accepted": v.accepted})
-    checks.append(check("all_named_rules_exercised", {l for l, *_ in FORBIDDEN_PROMOTIONS} == {l for l, _ in attempts}))
-    c = Claim("FW.SELFTEST", ClaimType.COMPUTATIONAL, "The firewall rejects each named forbidden promotion and "
-              "admits interpretation, speculation and warranted mathematics.", (Evidence(EK.RECEIPT, "this receipt"),))
+    spec = data.firewall_cases()
+    claims = claims_from_graph(spec["claims"])
+    verdicts = {cid: audit(c) for cid, c in claims.items()}
+    checks, cases = [], []
+    for case in spec["cases"]:
+        label, v = case["case"], verdicts[case["claim"]]
+        ok = v.accepted == (case["expect"] == "accept")
+        if label in {l for l, *_ in FORBIDDEN_PROMOTIONS}:
+            ok = ok and f"FORBIDDEN:{label}" in v.codes   # rejected *by name*
+        checks.append(check(f"{case['expect']}s:{label}", ok, sorted(v.codes)))
+        cases.append({"case": label, "claim": case["claim"], "accepted": v.accepted,
+                      "reason_codes": sorted(v.codes)})
+    # Poisoning: p1 has sufficient evidence of its own and is rejected ONLY for its upstream.
+    checks.append(check("poisoning.direct_only_reason", verdicts["p1"].codes == {"UPSTREAM_REJECTED:t4"}))
+    checks.append(check("poisoning.transitive", verdicts["p2"].codes == {"UPSTREAM_REJECTED:p1"}))
+    checks.append(check("all_named_rules_exercised",
+                        {l for l, *_ in FORBIDDEN_PROMOTIONS} <=
+                        {code.split(":", 1)[1] for v in verdicts.values() for code in v.codes if code.startswith("FORBIDDEN:")}))
+    inv = {"cases": cases,
+           "claims": {cid: {"accepted": v.accepted, "reason_codes": sorted(v.codes)} for cid, v in sorted(verdicts.items())}}
+    c = Claim("FW.SELFTEST", ClaimType.COMPUTATIONAL, "The firewall rejects each named forbidden promotion by name, "
+              "propagates upstream rejection (directly and transitively), and admits interpretation, speculation, "
+              "warranted mathematics and claims built on accepted upstream claims.", (Evidence(EK.RECEIPT, "this receipt"),))
     return make_receipt(object_id="FW.SELFTEST", domain="firewall", claim=claim_record(c),
-                        implementation=implementation(), spec={"rules": [l for l, *_ in FORBIDDEN_PROMOTIONS]},
-                        checks=checks, invariants={"cases": results})
+                        implementation=implementation(),
+                        spec={"rules": [l for l, *_ in FORBIDDEN_PROMOTIONS], "case_graph": "data/firewall_cases.json",
+                              "case_graph_digest": sha256(spec)},
+                        checks=checks, invariants=inv)
 
 
 BUILDERS = [
