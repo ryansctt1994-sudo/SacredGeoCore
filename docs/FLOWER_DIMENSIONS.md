@@ -1,6 +1,6 @@
 # The Flower of Life in higher dimensions, and why E8 does not bend
 
-**Among all root lattices, E8 is the only one whose Flower has no way to bend.**
+**Among all (irreducible) root lattices from dimension 3 up, E8 is the only one whose endless Flower has no way to bend.**
 
 Status: research snapshot, not a v0.1 receipt and not R2. The proof below is by hand and has not been
 reviewed by a mathematician. Novelty is not claimed.
@@ -64,54 +64,25 @@ the 3D ball packing κ = 2/3 (triangular layers, 4 ways) or 1/2 (square layers, 
 
 ## Proof of the theorem
 
-Write R for the set of nearest-neighbour steps e, all of the same length, and W(p) for the velocity of point p.
-Differentiating "point c+e stays on sphere c" gives, for a vector L(c) and a number ρ(c),
-
-    e·W(c+e) = e·L(c) + ρ(c)   for every e in R.        (1)
-
-**Step 1: pure waves.** Suppose W, L and ρ are all multiplied by χ(e) when moving by e. Write u, l, r for their values at 0. Using (1)
-for e and −e,
-
-    (χ(e) − 1/χ(e)) e·u = 2r   and   (χ(e) + 1/χ(e)) e·u = 2 e·l.        (2)
-
-- *If r ≠ 0*, then e·u is never 0, and (2) gives χ(e) = (e·l + r)/(e·u) and (e·l)² − (e·u)² = r² for all e. The squares of
-  the steps span all quadratic forms, so the form (x·l)² − (x·u)² is a non-zero multiple of |x|². It has rank at most 2, so n ≤ 2.
-- *If r = 0 and u ≠ 0*, then χ(e) = ±1 whenever e·u ≠ 0. Such steps generate the lattice, because R is irreducible, so χ = ±1
-  everywhere. Call e even or odd by its sign. By (2), l − u is orthogonal to all even steps and l + u to all odd
-  ones. If all steps are even this is a translation. Otherwise the odd steps span the space, so l = −u, and u is orthogonal
-  to all even steps. The even steps span at least n−1 dimensions, so u is unique up to scale. This is a slide.
-- *If r = 0 and u = 0*, then l = 0.
-
-**Step 2: waves times polynomials.** Only finitely many χ occur. Equations (1) are linear and look the same everywhere, so their solutions
-form the dual of a finitely generated module over a Laurent polynomial ring, and finite support makes that module finite-dimensional.
-So every solution is a sum of terms χ × polynomial.
-
-- *χ = 1.* Subtracting (1) for −e from (1) for e gives e·(W(c+e) − W(c−e)) = 2ρ(c). In top degree, e·∂ₑW is the same for all
-  e. Since squares of steps span, the top part is a conformal Killing field, and for n ≥ 3 those have degree
-  at most 2 (Liouville). Then no third derivatives are left, so all of W is one. These are the sphere-preserving maps, and they satisfy (1).
-- *χ a slide.* Write W = χP. As in step 1, the top-degree part of P is f(c)u for a polynomial f. The even
-  steps then show that ρ has lower degree than ∂f, and the odd steps, none of which is
-  orthogonal to u, give ∂ₑf = 0. The odd steps span, so f is constant. ∎
-
-The finite facts used are checked by the program for each lattice in its table: squares of steps span the quadratic forms, the even steps
-span at least n−1 dimensions, and for every slide e·u is 0 on even steps and the same size on all odd ones. For general A_n and D_n they are standard.
+The proof is in [Why the E8 Flower cannot bend](E8_RIGID.md). It replaces an earlier and longer one that was on this page,
+and it no longer needs the finite facts that the program here checks lattice by lattice. Those checks remain as a test of the result.
 
 ## Independent checks
 
 - For patches of A3, A4, D4, D5 and E6 the program also solves the equations directly, without the
   theorem. The number of motions equals the number of known motions that can be told apart on the patch.
-- E7 and E8 were solved directly in scratch work that is not in the repository. E7 gave 64 = 36 + 28. A single E8 patch
-  of 241 spheres gave 53, eight too many. Those eight live only at the edge: they do not fit together with a
-  neighbouring patch, and exactly 45 motions do.
+- `python -m research.lab.e8_rigid` does the same for E7 and E8. E7 gives 64 = 36 + 28. An E8 patch of 241 spheres gives 53, eight
+  too many. Those eight live only at the edge, and two more spheres remove them. See [the page](E8_RIGID.md).
 
 ## Limits
 
-- Motions are to first order. Each slide by itself is a real bend. Mixtures of slides are not settled.
+- Motions are to first order. Each slide by itself is a real bend. Mixtures of slides are not settled. For E8, which has none,
+  [more is true](E8_RIGID.md).
 - The theorem is about endless Flowers. A finite piece can be looser at its edge.
 - Only root lattices are covered. The Leech lattice, for example, is not.
 - A related but different question, whether the balls touching a central ball can move, is treated in
-  [Rigidity of spherical codes](https://arxiv.org/abs/1102.5060). Only a search summary of it was read. No source for the
-  theorem above was found in one brief search, which is weak evidence either way.
+  [Rigidity of spherical codes](https://arxiv.org/abs/1102.5060). What is known and what may be new is
+  [listed here](E8_RIGID.md#what-is-known-and-what-may-be-new).
 
 ## Opinion
 

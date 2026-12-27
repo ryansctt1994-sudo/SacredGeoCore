@@ -166,7 +166,10 @@ numbers just as often. See [the notebook](docs/EXPLORATIONS.md).
 Build the endless Flower of Life from spheres around the points of a root lattice. From dimension 3 up, its only first-order motions
 are the sphere-preserving maps and one slide for each way to cut the lattice into suitable flat layers: 7 in the
 3D ball packing, 27 for E6, 28 for E7 and **none for E8**. E8 is the only lattice in the
-family whose Flower has no first-order way to bend. A finite piece can still be loose at its edge. The proof is by hand and unreviewed. See [the proof and limits](docs/FLOWER_DIMENSIONS.md).
+family whose Flower has no first-order way to bend. A finite piece can still be loose at its edge. See [the page](docs/FLOWER_DIMENSIONS.md).
+
+There are two separate arguments for E8: a short proof by hand, and an exact calculation showing that 243 of its spheres already hold
+each other in place. Neither has been reviewed by a mathematician. See [the proofs, and what was known before](docs/E8_RIGID.md).
 
 <p align="center"><img src="research/renders/flower_dimensions.svg" width="760"></p>
 
