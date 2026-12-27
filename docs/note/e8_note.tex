@@ -1,0 +1,135 @@
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=21mm,top=17mm,bottom=17mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{2.2pt}
+\linespread{0.98}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{questions}{Questions for the reader}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Nearest-neighbour spheres of root lattices, and why those of \(E_8\) are rigid}
+\date{27 December 2026. Draft for comment, not peer reviewed.}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+\vspace{-6mm}
+\begin{abstract}
+Around every point of a root lattice, draw the sphere through its nearest neighbours. We describe all first-order motions of points and
+spheres that keep these incidences. In dimension at least 3 they are the M\"obius motions together with one ``slide'' for each pair \(\pm u\) of
+minuscule vectors. Hence among irreducible root lattices of dimension at least 3 only \(E_8\) is rigid. Independently, an exact computation shows that 243 of
+the \(E_8\) spheres are already rigid.
+\end{abstract}
+
+\section{Setting and result}
+
+Let \(\Lambda\subset\R^n\), \(n\ge3\), be an irreducible root lattice and \(R\) its set of roots, scaled so that \(\ip ee=2\). The roots generate \(\Lambda\). For each
+\(c\in\Lambda\) let \(S_c\) be the sphere with centre \(c\) through the points \(c+e\), \(e\in R\). Points, centres and radii may all vary; the only condition is that
+\(c+e\) stays on \(S_c\). Write \(W(p)\) for the velocity of the point \(p\), \(L(c)\) for that of the centre of \(S_c\), and \(\rho(c)\) for half the derivative of its squared radius. To first order,
+\begin{equation}\label{flex}
+\ip e{W(c+e)}=\ip e{L(c)}+\rho(c)\qquad(c\in\Lambda,\ e\in R).
+\end{equation}
+A \emph{motion} is a solution \((W,L,\rho)\). Conformal Killing fields of \(\R^n\) give motions, the \emph{M\"obius motions}; they form a space of dimension \(\binom{n+2}2\).
+
+Call \(u\ne0\) \emph{minuscule} if \(\ip eu\in\{-1,0,1\}\) for all \(e\in R\). Then \(W(p)=(-1)^{\ip pu}u\), \(L=-W\), \(\rho=0\) is a motion, the \emph{slide} of \(\pm u\): if
+\(\ip eu=0\) both sides of \eqref{flex} vanish, and if \(\ip eu=\pm1\) then \(W(c+e)=-W(c)\). A slide moves alternate layers \(\{\ip pu=k\}\) in opposite directions. It integrates to a real
+deformation: if the gaps between layers become \(a,b,a,b,\dots\) with \(ab=\langle u,u\rangle^{-1}\), then all incidences persist, with all spheres of equal radius.
+
+\begin{theorem}\label{main}
+\textup{(a)} The space of motions is the direct sum of the M\"obius motions and the lines spanned by the slides, one for each pair \(\pm u\) of minuscule vectors.
+\textup{(b)} There are no minuscule vectors if and only if \(\Lambda\) is unimodular, that is, \(\Lambda=E_8\).
+\end{theorem}
+
+The number of slides is \(2^n-1\) for \(A_n\), \(n+2^{n-1}\) for \(D_n\), \(27\) for \(E_6\), \(28\) for \(E_7\) and \(0\) for \(E_8\).
+
+\section{Proof}
+
+\begin{lemma}\label{facts}
+\textup{(i)} Orthogonal roots \(e,f\) have a common neighbour: \(g\in R\) with \(\ip eg\ne0\ne\ip gf\).
+\textup{(ii)} A quadratic form that vanishes on \(R\) is zero.
+\textup{(iii)} Let \(0\ne u\in\C^n\) and \(O=\{e\in R:\ip eu\ne0\}\). Then \(O\) generates \(\Lambda\).
+\textup{(iv)} If moreover \(\chi\colon\Lambda\to\{\pm1\}\) is a character with \(\chi=-1\) on \(O\), then \(\ip eu\) is constant up to sign on \(O\).
+\end{lemma}
+\begin{proof}
+(i) By irreducibility there is a chain of successively non-orthogonal roots from \(e\) to \(f\). If \(e,g,h,k\) are consecutive in a shortest chain, one of \(g\pm h\) is a root, and it is
+not orthogonal to \(e\) or to \(k\); so the chain can be shortened.
+(ii) Let \(b\) be the bilinear form. If \(\ip ef=-1\), then \(e+f\in R\), so \(b(e,f)=0\). If \(\ip ef=0\), choose \(g\) as in (i), with signs of \(g,f\) such that \(\ip eg=\ip gf=-1\).
+Then \(e+g+f\in R\), so \(b(e,f)=0\).
+(iii) Let \(f\in R\setminus O\) and \(e\in O\). If \(\ip ef=\pm1\), then \(e\mp f\in O\), so \(f\in\langle O\rangle\). If \(\ip ef=0\), take \(g\) as in (i). If \(g\in O\), replace \(e\) by \(g\); if
+not, replace \(e\) by the root among \(e\pm g\), which lies in \(O\) and is not orthogonal to \(f\).
+(iv) Let \(e,f\in O\). If \(\ip ef=\pm1\), then \(\chi(e\mp f)=1\), so \(e\mp f\notin O\) and \(\ip eu=\pm\ip fu\). If \(\ip ef=0\), take \(g\) as in (i). If \(g\in O\), pass through \(g\); if
+not, replace \(e\) by the root among \(e\pm g\), which has the same product with \(u\) and is not orthogonal to \(f\).
+\end{proof}
+
+\noindent\textbf{Step 1: factor-periodic motions.} Work over \(\C\). Let \(\chi\colon\Lambda\to\C^*\) be a character and \((W,L,\rho)=\chi\cdot(u,l,r)\) a non-zero motion.
+Then \eqref{flex} for \(e\) and \(-e\) reads
+\[\chi(e)\ip eu=\ip el+r,\qquad \chi(e)^{-1}\ip eu=\ip el-r .\]
+Multiplying, the form \(\ip xl^2-\ip xu^2-\tfrac12r^2\ip xx\) vanishes on \(R\), hence identically by (ii). As \(n\ge3\), comparing ranks gives \(r=0\), and then \(l=\pm u\ne0\).
+If \(l=u\), then \(\chi=1\) on \(O\), so \(\chi=1\) by (iii), and the motion is a translation. If \(l=-u\), then \(\chi=-1\) on \(O\), so \(\chi\) takes values \(\pm1\) by (iii). By (iv) we may scale \(u\) so that
+\(\ip eu\in\{0,\pm1\}\) for all \(e\in R\). Thus \(u\) is minuscule, and \(\chi(p)=(-1)^{\ip pu}\) by (iii): a slide.
+
+\emph{The pair \(\pm u\) is determined by \(\chi\).} Let \(u,v\) be minuscule with the same \(\chi\), and \(\chi(e)=-1\) for some \(e\in R\). Then \(\ip eu,\ip ev\in\{\pm1\}\), so \(w=u\pm v\) has \(\ip ew=0\) for one
+sign. If \(w\ne0\), then \(\chi=-1\) on all roots not orthogonal to \(w\), so as above a multiple \(w'\) of \(w\) is minuscule with \(\chi(p)=(-1)^{\ip p{w'}}\). This contradicts \(\chi(e)=-1\), \(\ip e{w'}=0\).
+
+\smallskip\noindent\textbf{Step 2: all motions.} By Step 1 only finitely many \(\chi\) occur. The motions are dual to a finitely generated module over \(\C[\Lambda]\), whose support is therefore finite, so it has finite length. Hence
+every motion is a finite sum of motions of the form \(\chi\cdot(P,Q,\sigma)\) with \(P,Q,\sigma\) polynomial. This is the argument of Kastis and Power~\cite{KP} for bar-joint frameworks. Let \(d\) be the largest degree in \((P,Q,\sigma)\).
+Adding \eqref{flex} for \(e\) and for \(-e\),
+\begin{equation}\label{diff}
+\chi(e)\,\ip e{P(c+e)-P(c-e)}=2\sigma(c).
+\end{equation}
+
+\emph{Case \(\chi=1\).} In top degree \eqref{diff} says that \(\ip e{\partial_eP_d}\) is the same for all \(e\in R\). By (ii), \(P_d\) is a conformal Killing field, so \(d\le2\) by Liouville's theorem (\(n\ge3\)). Then
+\(P(c+e)-P(c-e)=2\partial_eP(c)\) exactly, and the same argument shows that \(P\) itself is a conformal Killing field. It determines \(Q\) and \(\sigma\).
+
+\emph{Case \(\chi\ne1\).} The top-degree part is, for each \(c\), a solution as in Step 1. So \(P_d=fu\) with \(u\) minuscule and \(f\) homogeneous of degree \(d\), and \(\sigma_d=0\). In degree \(d-1\), \eqref{diff}
+gives \(\chi(e)\ip eu\,\partial_ef=\sigma_{d-1}\) for all \(e\in R\). Some root is orthogonal to \(u\): take non-proportional \(e,f'\in O\). If \(\ip e{f'}=\pm1\), then \(e\mp f'\) is one, as in the proof of (iv). If
+\(\ip e{f'}=0\), take \(g\) as in (i); either \(g\) is one, or \(g\in O\) and we use the pair \(e,g\). Hence \(\sigma_{d-1}=0\) and \(\partial_ef=0\) for all \(e\in O\). These span, so \(d=0\). This proves (a).
+
+\smallskip\noindent\textbf{Step 3: part (b).} If \(\Lambda^*\ne\Lambda\), let \(u\) be a shortest vector of a coset of \(\Lambda\) in \(\Lambda^*\) other than \(\Lambda\). For \(e\in R\), \(|u-e|^2\ge|u|^2\) gives \(\ip eu\le1\), and likewise for \(-e\).
+So \(u\) is minuscule. If \(\Lambda^*=\Lambda\), a minuscule \(u\) lies in \(\Lambda\). Write \(u=e_1+\dots+e_k\) with \(e_i\in R\) and \(k\) minimal. Then \(\ip{e_i}{e_j}\ge0\) for all \(i,j\), as otherwise \(e_i+e_j\) is a root or zero. So
+\(\ip{e_1}u\ge2\), a contradiction. The determinants are \(n+1\) for \(A_n\), \(4\) for \(D_n\), and \(3,2,1\) for \(E_6,E_7,E_8\).\qed
+
+\section{A finite rigid piece of the \texorpdfstring{\(E_8\)}{E8} configuration}
+
+This section does not use the theorem. Let \(\Lambda=E_8\), and let \(p_1\ne\pm p_2\) be lattice vectors with \(\ip{p_i}{p_i}=4\). Consider the 243 spheres \(S_0\), \(S_e\) (\(e\in R\)), \(S_{p_1}\), \(S_{p_2}\), and the
+\(1+240+2160=2401\) lattice points \(p\) with \(\ip pp\le4\). Exact linear algebra on the corresponding equations \eqref{flex} gives the following.
+
+\begin{proposition}\label{finite}
+The motions of \(S_0\) and the \(S_e\) with these points form a space of dimension \(53=45+8\); with \(S_{p_1}\) added, \(46\); with \(S_{p_1}\) and \(S_{p_2}\) added, \(45\). So the 243 spheres have only M\"obius motions.
+\end{proposition}
+
+Ranks were computed modulo \(1009\), which can only overestimate the dimension of the space of motions, and the \(45\) M\"obius motions always exist. The eight extra motions of the smaller piece are
+explicit. For \(u\in\R^8\) take \(W(0)=2u\), \(W(e)=0\) for \(e\in R\), and \(W(p)=\ip pu\,p-2u\) for \(\ip pp=4\). The sphere \(S_{p_1}\) allows this only if \(u\in\R p_1\).
+
+\emph{Consequences.} (1) Every arrangement of these 243 spheres and 2401 points with the same incidences and close enough to the original is its image under a M\"obius map. Indeed, near the original the solution set lies in a 45-dimensional
+submanifold, and the M\"obius images already fill one. (2) Applying the proposition to all translates of the piece gives Theorem~\ref{main} for \(E_8\) again, since the pieces around neighbouring centres share the points \(0,e\) and all
+roots \(\pm f\perp e\), and only the zero conformal Killing field vanishes at all of these.
+
+\section{Relation to known results}
+
+We found no source for Theorem~\ref{main} or Proposition~\ref{finite}, but searched only arXiv and the open web. The following are related but different. In the sense of Baranovskii and Grishukhin~\cite{BG}, a lattice is rigid if no linear map other
+than a similarity preserves its Delaunay type; then \(D_n\) (\(n\ge4\)), \(E_6\), \(E_7\) and \(E_8\) are all rigid~\cite{DG}. The kissing configurations of the same lattices are infinitesimally jammed~\cite{CJKT}. Pinkall and
+Springborn~\cite{PS} prove a discrete Liouville theorem for triangulated domains, with conditions on edge lengths.
+
+\begin{questions}
+(1) Is Theorem~\ref{main} known, or a direct consequence of something known? (2) Is there a gap in Step 1 or Step 2? (3) Is there a proof of Proposition~\ref{finite} without a computer?
+\end{questions}
+
+\noindent\emph{How this was made.} The proof, the program and this text were written by an AI assistant in the SacredGeoCore project. No mathematician has checked them. The program
+\texttt{research/lab/e8\_rigid.py} needs only Python and takes about ten seconds. It is at \url{https://github.com/ryansctt1994-sudo/SacredGeoCore}.
+
+\begin{thebibliography}{9}\footnotesize
+\bibitem{BG} E.~P. Baranovskii, V.~P. Grishukhin, \emph{Non-rigidity degree of a lattice and rigid lattices}, European J. Combin. 22 (2001), 921--935. (Seen only through \cite{DG}.)
+\bibitem{CJKT} H. Cohn, Y. Jiao, A. Kumar, S. Torquato, \emph{Rigidity of spherical codes}, Geom. Topol. 15 (2011), 2235--2273.
+\bibitem{DG} M. Deza, V. Grishukhin, \emph{Non-rigidity degrees of root lattices and their duals}, arXiv:math/0202096.
+\bibitem{KP} E. Kastis, S.~C. Power, \emph{The first-order flexibility of a crystallographic framework}, J. Math. Anal. Appl. 504 (2021), 125404; arXiv:1802.00980.
+\bibitem{PS} U. Pinkall, B. Springborn, \emph{A discrete version of Liouville's theorem on conformal maps}, arXiv:1911.00966.
+\end{thebibliography}
+\end{document}
