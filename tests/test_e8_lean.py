@@ -1,0 +1,139 @@
+"""Tests around the Lean proof.  Lean itself runs in its own GitHub workflow (lean-e8.yml).
+
+Lean checks that the proof follows from the definitions.  These tests check, without Lean, that the
+definitions describe E8, and that the checking script cannot pass by mistake.
+"""
+import contextlib
+import io
+import re
+import tempfile
+import unittest
+from fractions import Fraction
+from pathlib import Path
+
+from research.lean import check
+
+TEXT = check.SOURCE.read_text(encoding="utf-8")
+STEPS = [tuple(int(i == j) for j in range(8)) for i in range(8)]
+
+
+def lean_dot():
+    """The inner product, read from the Lean file."""
+    body = re.search(r"def dot \(x y : Pt\) : Int :=\n(.*?)\n\n", TEXT, re.S)[1]
+    body = re.sub(r"([xy])\.x(\d)", lambda m: f"{m[1]}[{int(m[2]) - 1}]", body)
+    if re.sub(r"[xy]\[[0-7]\]|[-+*()\s2]", "", body):
+        raise AssertionError("unexpected text in the Lean definition of dot")
+    return eval(f"lambda x, y: ({body})")
+
+
+def determinant(matrix):
+    rows, value = [[Fraction(v) for v in row] for row in matrix], Fraction(1)
+    for i in range(len(rows)):
+        pivot = next((r for r in range(i, len(rows)) if rows[r][i]), None)
+        if pivot is None:
+            return 0
+        if pivot != i:
+            rows[i], rows[pivot], value = rows[pivot], rows[i], -value
+        value *= rows[i][i]
+        for r in range(i + 1, len(rows)):
+            factor = rows[r][i] / rows[i][i]
+            rows[r] = [a - factor * b for a, b in zip(rows[r], rows[i])]
+    return value
+
+
+def neighbours(dot):
+    found, todo = set(STEPS), list(STEPS)
+    while todo:
+        e = todo.pop()
+        for s in STEPS:
+            reflected = tuple(a - dot(e, s) * b for a, b in zip(e, s))
+            if reflected not in found:
+                found.add(reflected)
+                todo.append(reflected)
+    return found
+
+
+def good_cuts(steps, size):
+    """All non-zero numberings for which every step in the list jumps at most one layer."""
+    level = [()]
+    for k in range(size):
+        ready = [e for e in steps if e[k] and not any(e[k + 1:])]
+        level = [cut for start in level for v in (-1, 0, 1) for cut in [start + (v,)]
+                 if all(abs(sum(a * b for a, b in zip(cut, e))) <= 1 for e in ready)]
+    return [cut for cut in level if any(cut)]
+
+
+class TestLeanDefinitions(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.dot = staticmethod(lean_dot())
+        cls.steps = neighbours(cls.dot)
+
+    def test_the_lean_lattice_is_e8(self):
+        gram = [[self.dot(a, b) for b in STEPS] for a in STEPS]
+        self.assertEqual(gram, [list(column) for column in zip(*gram)])
+        self.assertEqual([gram[i][i] for i in range(8)], [2] * 8)
+        self.assertEqual(determinant(gram), 1)
+        self.assertEqual(len(self.steps), 240)
+        self.assertTrue(all(self.dot(e, e) == 2 for e in self.steps))
+
+    def test_direct_search_agrees_with_the_lean_results(self):
+        self.assertEqual(good_cuts(self.steps, 8), [])
+        e7 = good_cuts([e for e in self.steps if e[7] == 0], 7)
+        self.assertEqual(len(e7), 56)
+        self.assertIn((0, 0, 0, 0, 0, 0, 1), e7)
+
+    def test_statements_are_the_ones_described(self):
+        for statement in (
+            "def Step (e : Pt) : Prop := dot e e = 2\n",
+            "def Cut (f : Pt → Int) : Prop := ∀ x y, f (x + y) = f x + f y\n",
+            "def Good (f : Pt → Int) : Prop := ∀ x e, Step e → -1 ≤ f (x + e) - f x ∧ f (x + e) - f x ≤ 1\n",
+            "theorem no_good_cut {f : Pt → Int} (hf : Cut f) (good : Good f) : ∀ x, f x = 0 := by\n",
+            "theorem every_cut_has_a_bolt {f : Pt → Int} (hf : Cut f) {x : Pt} (hx : f x ≠ 0) :\n"
+            "    ∃ e, Step e ∧ 2 ≤ f e := by\n",
+        ):
+            self.assertEqual(TEXT.count(statement), 1, statement)
+
+
+class TestCheckFailsClosed(unittest.TestCase):
+    good = "\n".join(check.expected()) + "\n"
+
+    def test_problems(self):
+        self.assertEqual(check.problems(0, self.good), [])
+        gap = self.good.replace("[propext, Classical", "[propext, sorryAx, Classical", 1)
+        extra = "E8Cut.lean:1:1: warning: declaration uses `sorry`\n" + self.good
+        for code, output in ((1, self.good), (0, ""), (0, gap), (0, extra), (0, self.good + "x\n"),
+                             (0, "\n".join(check.expected()[:2]))):
+            with self.subTest(code=code, output=output[:60]):
+                self.assertTrue(check.problems(code, output))
+
+    def fake(self, folder, name, text):
+        path = Path(folder) / "bin" / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_text("#!/bin/sh\n" + text, encoding="utf-8")
+        path.chmod(0o755)
+
+    def run_main(self, *arguments):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            code = check.main(list(arguments))
+        return code, out.getvalue()
+
+    def test_exit_codes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(self.run_main("--toolchain", folder)[0], 1)
+            lines = "".join(f'echo "{line}"\n' for line in check.expected())
+            self.fake(folder, "lean", '[ "$1" = --version ] && exit 0\n' + lines)
+            code, out = self.run_main("--toolchain", folder)
+            self.assertEqual((code, "PASS" in out), (0, True))
+            code, out = self.run_main("--toolchain", folder, "--second-checker")
+            self.assertEqual((code, "PASS" in out), (1, False))
+            self.fake(folder, "leanexport", "exit 0\n")
+            self.fake(folder, "nanoda_bin", 'echo "Checked 0 declarations with no errors"\n')
+            code, out = self.run_main("--toolchain", folder, "--second-checker")
+            self.assertEqual((code, "PASS" in out), (1, False))
+            self.fake(folder, "lean", '[ "$1" = --version ] && exit 0\n' + lines + "exit 3\n")
+            self.assertEqual(self.run_main("--toolchain", folder)[0], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

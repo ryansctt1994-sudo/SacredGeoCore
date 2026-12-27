@@ -10,7 +10,8 @@ that share nothing: a proof by hand for all root lattices, and an exact calculat
 For a mathematician: [a two-page note](note/e8_note.pdf) ([source](note/e8_note.tex)). For everyone else: [the idea in plain words](E8_PLAIN.md).
 
     python -m research.lab.e8_rigid
-    python -m unittest tests.test_e8_rigid
+    python -m unittest tests.test_e8_rigid tests.test_e8_lean
+    python -m research.lean.check --toolchain DIR      # DIR: an unpacked Lean 4 release
 
 ## Setting
 
@@ -92,6 +93,28 @@ A root lattice of determinant 1 is its own dual. The determinants are n + 1 for 
 
 The number of slides is half the number of minuscule vectors: 2ⁿ − 1 for A_n, n + 2ⁿ⁻¹ for D_n, 27 for E6, 28 for E7, 0 for E8.
 
+## What Lean has checked
+
+[Lean](https://lean-lang.org) is a program that accepts a proof only if every step follows. **It has checked that E8 has no minuscule vector**, which is
+the half of part 2 that matters for E8. The proof is in [`research/lean/E8Cut.lean`](../research/lean/E8Cut.lean). It uses no library, and it follows the argument above:
+
+| Lean name | what it says |
+|---|---|
+| `self_dual` | E8 is its own dual: every additive numbering f of its points by whole numbers is f(x) = u·x for a point u of E8 |
+| `nearest` | no point other than 0 is closer to 0 than the points e with e·e = 2 |
+| `isSum`, `merge`, `bolt_of_sum` | every point is a sum of roots, and in a shortest sum no two roots have a negative product |
+| `every_cut_has_a_bolt` | if an additive f is not zero everywhere, some root e has f(e) ≥ 2 |
+| `no_good_cut` | if f(x + e) and f(x) never differ by more than 1, then f is zero everywhere |
+| `e7_has_a_good_cut` | a check on the definitions: for E7 such an f exists |
+
+A minuscule vector u would give f(x) = x·u. This f is additive, and it takes whole values because the roots generate E8. So `no_good_cut` rules it out.
+
+The file passes on Lean 4.15.0 and 4.35.0 and rests only on Lean's three standard axioms. nanoda, a checker written separately from Lean's own, accepts it too.
+The definitions are the part a reader still has to trust, and a test compares them with E8 without using Lean.
+
+**Lean has not checked** the rest of the theorem: Steps 1 and 2 (every motion is a sphere-preserving motion plus slides), the statement about the other
+lattices, and the 243-sphere calculation. Steps 1 and 2 are the harder part.
+
 ## A separate argument: 243 spheres are enough
 
 This part uses none of the above. Take the E8 sphere around 0, those around its 240 neighbours, and two more, around two non-opposite points of the second
@@ -140,7 +163,7 @@ The search covered arXiv and the open web, in two sessions. Books and paywalled 
 ## Limits
 
 - No mathematician has checked the hand proof. The same AI assistant wrote the proof, the program and the tests.
-- The program checks the counts and the finite pieces. It does not check the hand proof.
+- The program checks the counts and the finite pieces. Lean checks that E8 has no minuscule vector. Nothing but reading checks Steps 1 and 2.
 - "Close enough" in the consequences is not made explicit. Nothing is claimed about arrangements far from the original.
 - 243 is enough. It is not claimed to be the smallest number.
 - Only root lattices are treated.
