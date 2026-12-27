@@ -95,8 +95,10 @@ The number of slides is half the number of minuscule vectors: 2ⁿ − 1 for A_n
 
 ## What Lean has checked
 
-[Lean](https://lean-lang.org) is a program that accepts a proof only if every step follows. **It has checked that E8 has no minuscule vector**, which is
-the half of part 2 that matters for E8. The proof is in [`research/lean/E8Cut.lean`](../research/lean/E8Cut.lean). It uses no library, and it follows the argument above:
+[Lean](https://lean-lang.org) is a program that accepts a proof only if every step follows. For E8 it has checked **Step 1** (the only pure waves are translations)
+and **the half of part 2 that matters** (there is no minuscule vector). It has not checked Step 2. The proofs use no library and follow the argument above.
+
+**No minuscule vector**, in [`research/lean/E8Cut.lean`](../research/lean/E8Cut.lean):
 
 | Lean name | what it says |
 |---|---|
@@ -109,11 +111,26 @@ the half of part 2 that matters for E8. The proof is in [`research/lean/E8Cut.le
 
 A minuscule vector u would give f(x) = x·u. This f is additive, and it takes whole values because the roots generate E8. So `no_good_cut` rules it out.
 
-The file passes on Lean 4.15.0 and 4.35.0 and rests only on Lean's three standard axioms. nanoda, a checker written separately from Lean's own, accepts it too.
-The definitions are the part a reader still has to trust, and a test compares them with E8 without using Lean.
+**Step 1**, in [`research/lean/Waves.lean`](../research/lean/Waves.lean):
 
-**Lean has not checked** the rest of the theorem: Steps 1 and 2 (every motion is a sphere-preserving motion plus slides), the statement about the other
-lattices, and the 243-sphere calculation. Steps 1 and 2 are the harder part.
+| Lean name | what it says |
+|---|---|
+| `Wave` | the definition: equation (1) for a motion multiplied by χ(e) when moving by e. `U e` stands for e·u and `V e` for e·l |
+| `common`, `Wave.no_growth`, `Wave.sign`, `Wave.level` | Fact 0; r = 0; l = u or l = −u; Fact 3 |
+| `Wave.shift_or_slide` | every wave has r = 0 and is a translation or the slide of a good cut (or nothing moves) |
+| `slide`, `shift` | the converse: every good cut does give a slide, and a translation is a wave |
+| `same_parity` | different pairs ±u have different χ |
+| `e8_only_shifts` | for E8, the only waves are translations |
+| `e7_has_a_slide`, `e8_has_a_shift` | checks on the definitions: E7 has a slide that moves something, and E8 has a translation that does |
+
+These hold with numbers from any field of characteristic 0, such as the complex numbers. `Wave.shift_or_slide` is proved from a list of properties, `RootLattice`. **Lean has checked that E8 has them,
+but not yet that A_n, D_n, E6 and E7 do.**
+
+The proofs rest only on Lean's three standard axioms. Both files pass on Lean 4.35.0, where nanoda, a checker written separately from Lean's own, accepts them too. The first file also passes
+on Lean 4.15.0. The definitions are the part a reader still has to trust. A test compares the lattice with E8 without using Lean; the definition of a wave has to be compared with (1) and (2) by eye.
+
+**Lean has not checked** Step 2 (every motion is a sum of waves times polynomials, and what follows), the statement about the other lattices, and the 243-sphere calculation.
+So the theorem as a whole is not machine-checked, not even for E8.
 
 ## A separate argument: 243 spheres are enough
 
@@ -163,7 +180,7 @@ The search covered arXiv and the open web, in two sessions. Books and paywalled 
 ## Limits
 
 - No mathematician has checked the hand proof. The same AI assistant wrote the proof, the program and the tests.
-- The program checks the counts and the finite pieces. Lean checks that E8 has no minuscule vector. Nothing but reading checks Steps 1 and 2.
+- The program checks the counts and the finite pieces. Lean checks Step 1 and the absence of minuscule vectors, for E8. Nothing but reading checks Step 2.
 - "Close enough" in the consequences is not made explicit. Nothing is claimed about arrangements far from the original.
 - 243 is enough. It is not claimed to be the smallest number.
 - Only root lattices are treated.

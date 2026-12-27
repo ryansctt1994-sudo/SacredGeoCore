@@ -53,7 +53,7 @@ placed around every point, so the whole pattern is locked too.
 | What did you find? | Among one classical family of patterns, only E8's spheres are locked. The others can bend. |
 | Is it new? | We don't know. We found no source, but we only searched arXiv and the open web. A specialist may know it. |
 | Who proved it? | An AI assistant wrote the proof and the program in this project. No mathematician has checked them. |
-| Has a computer checked the proof? | Only part of it. Lean, a program that checks every step, accepts the proof that E8 has no good cut (point 2 above). It has not checked point 1. |
+| Has a computer checked the proof? | Only part of it. Lean, a program that checks every step, accepts the proof that E8 has no good cut (point 2 above). It also accepts the first half of point 1 for E8: a motion that repeats in a regular way is a shift of the whole pattern. It has not checked the other half, about motions that do not repeat. |
 | What was known before? | That E8 is its own dual, and that it is rigid in some other senses. One step uses a theorem of Kastis and Power. |
 | Can nothing move at all? | Moving, turning, resizing and inverting the whole picture is always allowed. For the endless pattern, no other movement can start, in the sense of first-order motions. |
 | Does it hold for a small piece? | For the 243 spheres, yes, and more strongly: every arrangement close enough to the original is only a moved, turned, resized or inverted copy. For the 241-sphere piece, no: its edge is loose. |
