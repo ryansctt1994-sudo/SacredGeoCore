@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "project": {
+      "const": "SacredGeoCore"
+    },
+    "registry_id": {
+      "const": "SGC.EXTERNAL.RESEARCH"
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "const": "pinned-adapter-only"
+        },
+        "default_status": {
+          "const": "QUARANTINED"
+        },
+        "fail_closed": {
+          "const": true
+        },
+        "kernel_mutation": {
+          "const": false
+        },
+        "automatic_promotion": {
+          "const": false
+        },
+        "license_audit_required": {
+          "const": true
+        },
+        "provenance_required": {
+          "const": true
+        }
+      },
+      "required": [
+        "policy",
+        "default_status",
+        "fail_closed",
+        "kernel_mutation",
+        "automatic_promotion",
+        "license_audit_required",
+        "provenance_required"
+      ]
+    },
+    "dependencies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*(\\.[A-Z0-9]+)+$"
+          },
+          "repo": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "register": {
+            "enum": [
+              "FORMAL_LOGIC",
+              "GEOMETRIC_CONSTRUCTION",
+              "HISTORICAL_TAXONOMY",
+              "PHILOLOGICAL_DATA",
+              "RESOURCE_DISCOVERY"
+            ]
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "license_status": {
+            "enum": [
+              "AUDIT_REQUIRED",
+              "DATA_AUDIT_REQUIRED",
+              "AUDITED"
+            ]
+          },
+          "status": {
+            "const": "QUARANTINED"
+          },
+          "toolchain": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "repo",
+          "commit",
+          "register",
+          "license",
+          "license_status",
+          "status"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "project",
+    "registry_id",
+    "governance",
+    "dependencies"
+  ]
+}
