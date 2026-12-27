@@ -163,10 +163,10 @@ numbers just as often. See [the notebook](docs/EXPLORATIONS.md).
 
 ## Exploration: the Flower in higher dimensions, and why E8 does not bend
 
-Build the Flower of Life from spheres around the points of a root lattice. From dimension 3 up, its only motions
+Build the endless Flower of Life from spheres around the points of a root lattice. From dimension 3 up, its only first-order motions
 are the sphere-preserving maps and one slide for each way to cut the lattice into suitable flat layers: 7 in the
 3D ball packing, 27 for E6, 28 for E7 and **none for E8**. E8 is the only lattice in the
-family whose Flower does not bend. The proof is by hand and unreviewed. See [the proof and limits](docs/FLOWER_DIMENSIONS.md).
+family whose Flower has no first-order way to bend. A finite piece can still be loose at its edge. The proof is by hand and unreviewed. See [the proof and limits](docs/FLOWER_DIMENSIONS.md).
 
 <p align="center"><img src="research/renders/flower_dimensions.svg" width="760"></p>
 
@@ -189,16 +189,18 @@ Flowers of Life that swell from ring to ring; the five-petal one is built on the
 ## Exploration: squares, crosses and the four quarters of the view
 
 People who see patterns in flickering light also draw crosses, diamonds and nested squares, which the usual model of the
-visual brain cannot explain. Cut the model into the four quarters that parts of the real brain use, let the
-quarters copy each other a little, and it draws them. Two favourite spacings give squares at √2 and ten-fold stars at the
-golden ratio. See [the page](docs/SQUARES.md).
+visual brain does not explain. In a toy model cut into the four quarters that parts of the real brain use, such figures can
+appear if the quarters copy each other mirror-wise. That copying is an assumption; no measurement of it was found. Separately, two favourite
+spacings favour squares at √2 and ten-fold stars at the golden ratio, when settings and space allow; stripes and mixtures often win
+instead. See [the page](docs/SQUARES.md).
 
 <p align="center"><img src="research/renders/four_quarters.svg" width="640"></p>
 
 ## Exploration: the symmetries of the Albert algebra are F₄
 
 The 3 × 3 octonion matrices have a 52-dimensional algebra of symmetries. An exact check of its bracket, not just its dimension,
-shows that it is the compact exceptional Lie algebra f₄, a classical theorem. See [the page](docs/ALBERT_F4.md).
+shows that it is the compact exceptional Lie algebra f₄, a classical theorem. A certificate comes with a separate checker
+that shares no code with the program: `python research/check_albert_f4.py`. See [the page](docs/ALBERT_F4.md).
 
 ## Additional assurance checks (non-promoting)
 

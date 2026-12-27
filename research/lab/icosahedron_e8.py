@@ -19,6 +19,7 @@ from itertools import combinations, product
 from math import cos, isqrt, pi, sqrt
 from pathlib import Path
 
+from research.lab import gate
 from smc.exceptional.cayley_dickson import fano_lines, table
 from smc.geometry.polyhedra import solid_vertices
 
@@ -538,11 +539,11 @@ def main(argv=None):
         print(__doc__)
         return 2
     doc = run()
-    if argv:
+
+    def save():
         RESULT.write_text(dumps(doc), encoding="utf-8")
         RENDER.write_text(svg(), encoding="utf-8")
-    print(dumps(doc), end="")
-    return 0 if doc["status"] == "PASS" else 1
+    return gate.finish(dumps(doc), gate.not_pass(doc), save if argv else None)
 
 
 if __name__ == "__main__":

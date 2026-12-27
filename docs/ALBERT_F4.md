@@ -7,7 +7,8 @@ Status: research snapshot. The theorem is classical (Chevalley and Schafer, 1950
 this repository's own octonions. Not a v0.1 receipt and not R2.
 
     python -m research.lab.albert_f4
-    python -m unittest tests.test_albert_f4
+    python research/check_albert_f4.py
+    python -m unittest tests.test_albert_f4 tests.test_albert_f4_certificate
 
 ## The question
 
@@ -35,6 +36,22 @@ one, so "independent" and "at most" stay true.
 
 As a cross-check, a separate floating-point run, not in the repository, found 48 roots: 24 long and 24 short, with squared
 lengths in the ratio 2 : 1. That is the root system of F₄.
+
+## The certificate
+
+You do not have to trust the program. It writes a [certificate](../research/results/albert_f4_certificate_v0.1.json): an octonion
+table, the 52 matrices, and the bracket of every two of them. `research/check_albert_f4.py` checks it with none of
+this repository's code. It trusts nothing in the file:
+
+- **The octonions.** It checks that lengths multiply and that there is a unit. By Hurwitz's theorem that is enough for a real
+  8-dimensional algebra to be the octonions, whatever signs were chosen.
+- **The rest.** It builds the Albert product itself, then checks the product rule, independence, the bound of 52, every bracket, the
+  Killing form and the rank. It uses another elimination method and another prime (2,147,483,647).
+
+Both programs exit with an error when any step fails. Forged certificates are part of the tests.
+
+**What this is not.** The same author, an AI assistant, wrote both programs. That guards against slips in the code, not against a shared
+misunderstanding. An independent reproduction would be someone else writing their own checker from this page.
 
 ## Where it sits
 

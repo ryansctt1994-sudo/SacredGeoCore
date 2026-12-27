@@ -21,6 +21,8 @@ from pathlib import Path
 from smc.exact import PHI, Q5
 from smc.geometry.polyhedra import analyse, crs, dot, solid_vertices, sub
 
+from research.lab import gate
+
 RESEARCH = Path(__file__).resolve().parents[1]
 RESULT = RESEARCH / "results" / "metatron_cube_v0.1.json"
 RENDERS = RESEARCH / "renders"
@@ -443,18 +445,18 @@ SVGS = {"flower_of_life.svg": flower_svg, "metatron_platonic.svg": metatron_svg}
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv not in ([], ["--write"]):
+        print(__doc__)
+        return 2
     doc = run()
-    if argv == ["--write"]:
+
+    def save():
         RESULT.parent.mkdir(exist_ok=True)
         RENDERS.mkdir(exist_ok=True)
         RESULT.write_text(dumps(doc), encoding="utf-8")
         for name, render in SVGS.items():
             (RENDERS / name).write_text(render(), encoding="utf-8")
-    elif argv:
-        print(__doc__)
-        return 2
-    print(dumps(doc), end="")
-    return 0 if doc["status"] == "PASS" else 1
+    return gate.finish(dumps(doc), gate.not_pass(doc), save if argv else None)
 
 
 if __name__ == "__main__":

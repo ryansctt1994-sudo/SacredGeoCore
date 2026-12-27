@@ -18,7 +18,7 @@ from math import acos, atan2, cos, degrees, exp, hypot, log, radians, sin, sqrt
 from pathlib import Path
 from random import Random
 
-from research.lab import sriyantra as sy, vision as v
+from research.lab import gate, sriyantra as sy, vision as v
 
 RESEARCH = Path(__file__).resolve().parents[1]
 RESULT = RESEARCH / "results" / "squares_v0.1.json"
@@ -275,18 +275,34 @@ def svg_quarters():
     return page(955, 545, "A view made of four quarters", out)
 
 
+def problems(doc):
+    """What docs/SQUARES.md says the model does, as conditions.  They concern the model, not real brains."""
+    spacings, cut = doc["two_spacings"], {r["share"]: r for r in doc["four_quarters"]["rows"]}
+    return gate.unmet({
+        "every diamond grid has the angle of the rule": all(
+            abs(g - rule(RATIOS[r["ratio"]])) < 6 for r in spacings["rows"] for g in r["grown"] if isinstance(g, int)),
+        "the ratio sqrt 2 grew squares": any(isinstance(g, int) for r in spacings["rows"] if r["ratio"] == "sqrt 2"
+                                            for g in r["grown"]),
+        "ten- and twelve-fold stars grew, eight-fold did not":
+            {k: s["stars"] for k, s in spacings["stars in a box that fits"].items()}
+            == {"golden": 4, "2 cos 15": 4, "2 cos 22.5": 0},
+        "separate quarters do not match": max(cut[0]["common"]) < .6 and max(cut[0]["turned"]) < .2,
+        "quarters that copy each other become equal": min(cut[.05]["common"]) == 1})
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv not in ([], ["--write"]):
         print(__doc__)
         return 2
-    text = sy.dumps(run())
-    if argv:
+    doc = run()
+    text = sy.dumps(doc)
+
+    def save():
         RESULT.write_text(text, encoding="utf-8")
         for file, draw in RENDERS.items():
             (RESEARCH / "renders" / file).write_text(draw(), encoding="utf-8")
-    print(text, end="")
-    return 0
+    return gate.finish(text, problems(doc), save if argv else None)
 
 
 if __name__ == "__main__":
