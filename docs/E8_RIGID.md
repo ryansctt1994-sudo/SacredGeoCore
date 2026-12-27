@@ -7,6 +7,8 @@ Of all irreducible root lattices from dimension 3 up, only E8 has this property.
 Status: research snapshot, not a v0.1 receipt and not R2. No mathematician has reviewed it. This page contains two arguments
 that share nothing: a proof by hand for all root lattices, and an exact calculation for E8 alone.
 
+For a mathematician: [a two-page note](note/e8_note.pdf) ([source](note/e8_note.tex)). For everyone else: [the idea in plain words](E8_PLAIN.md).
+
     python -m research.lab.e8_rigid
     python -m unittest tests.test_e8_rigid
 
@@ -75,7 +77,7 @@ The maps χ and (−1)^(p·w′) agree on the roots not orthogonal to w, so by F
 of terms χ × polynomial, and the space of motions is finite-dimensional. (Their theorem is stated for bars and joints. The reason is general: the motions are dual to a finitely generated
 module over the Laurent polynomials, which here has finite support and so finite length.) Look at one such term, with top degree d.
 
-- *χ = 1.* Subtracting (1) for −e from (1) for e gives e·(W(c+e) − W(c−e)) = 2ρ(c). In top degree, e·∂ₑW is the same for all roots e. By Fact 1 the top part of W is a conformal Killing
+- *χ = 1.* Adding (1) for e and for −e gives e·(W(c+e) − W(c−e)) = 2ρ(c). In top degree, e·∂ₑW is the same for all roots e. By Fact 1 the top part of W is a conformal Killing
   field. For n ≥ 3 those have degree at most 2 (Liouville), so d ≤ 2. Then W(c+e) − W(c−e) = 2∂ₑW(c) exactly, and all of W is a conformal Killing field: a sphere-preserving
   motion. W determines L and ρ.
 - *χ a slide with vector u.* Write W = χP, L = χQ, ρ = χσ, and let d be the largest degree in P, Q and σ. In degree d the equations are those of Step 1, so the top part of P is f u with a polynomial f, and σ has degree below d. Then

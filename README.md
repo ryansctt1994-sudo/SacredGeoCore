@@ -169,7 +169,9 @@ are the sphere-preserving maps and one slide for each way to cut the lattice int
 family whose Flower has no first-order way to bend. A finite piece can still be loose at its edge. See [the page](docs/FLOWER_DIMENSIONS.md).
 
 There are two separate arguments for E8: a short proof by hand, and an exact calculation showing that 243 of its spheres already hold
-each other in place. Neither has been reviewed by a mathematician. See [the proofs, and what was known before](docs/E8_RIGID.md).
+each other in place. Neither has been reviewed by a mathematician. See
+[the idea in plain words](docs/E8_PLAIN.md), [a two-page note for mathematicians](docs/note/e8_note.pdf), or
+[the proofs, and what was known before](docs/E8_RIGID.md).
 
 <p align="center"><img src="research/renders/flower_dimensions.svg" width="760"></p>
 
