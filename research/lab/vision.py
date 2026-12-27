@@ -17,7 +17,7 @@ from math import acosh, atan2, cos, cosh, exp, hypot, log, sin, sqrt
 from pathlib import Path
 from random import Random
 
-from research.lab import sriyantra as sy
+from research.lab import gate, sriyantra as sy
 
 RESEARCH = Path(__file__).resolve().parents[1]
 RESULT = RESEARCH / "results" / "vision_v0.1.json"
@@ -306,18 +306,33 @@ def svg_flowers():
             '<rect width="100%" height="100%" fill="#fbf8f1"/>\n' + "\n".join(out) + "\n</svg>\n")
 
 
+def problems(doc):
+    """What docs/VISION.md says the model does, as conditions.  They concern the model, not real brains."""
+    rows, swelling = doc["simulation"]["rows"], doc["swelling_flower"]
+    dots = [r for r in rows if r["bias"] >= .5 and r["drive"] == 1.1]
+    return gate.unmet({
+        "no bias gives stripes": all(max(r["islands"]) < 20 for r in rows if r["bias"] == 0),
+        "bias and gentle drive give dots": len(dots) == 3 and all(min(r["islands"]) > 35 for r in dots),
+        "the dots are six-fold, not four-fold": all(s > .55 and s > f for r in dots
+                                                    for s, f in zip(r["sixness"], r["fourness"])),
+        "swelling circles pass through six neighbours": all(s["worst error"] == "below 1e-9"
+                                                            for s in swelling["spirals"]),
+        "a small swelling is the motion z^3 - conj(z)": doc["mismatch with the motion z^3 - conj(z)"]["0.01"] < 1e-3})
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv not in ([], ["--write"]):
         print(__doc__)
         return 2
-    text = sy.dumps(run())
-    if argv:
+    doc = run()
+    text = sy.dumps(doc)
+
+    def save():
         RESULT.write_text(text, encoding="utf-8")
         for name, draw in RENDERS.items():
             (RESEARCH / "renders" / name).write_text(draw(), encoding="utf-8")
-    print(text, end="")
-    return 0
+    return gate.finish(text, problems(doc), save if argv else None)
 
 
 if __name__ == "__main__":

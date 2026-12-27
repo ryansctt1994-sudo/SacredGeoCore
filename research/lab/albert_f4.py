@@ -1,22 +1,24 @@
 """The symmetries of the Albert algebra are the compact Lie algebra f4: an exact check.
 
     python -m research.lab.albert_f4            # recompute and print (a few seconds)
-    python -m research.lab.albert_f4 --write    # rewrite the snapshot
+    python -m research.lab.albert_f4 --write    # rewrite the snapshot and the certificate
 
 The Albert algebra is the 27-dimensional space of 3 x 3 Hermitian octonion matrices with the
 product (XY + YX)/2.  Whole numbers and fractions only.  The argument is in docs/ALBERT_F4.md.
 """
 from __future__ import annotations
 
+import json
 import sys
 from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
 
-from research.lab import sriyantra as sy
+from research.lab import gate, sriyantra as sy
 from smc.exceptional.cayley_dickson import table
 
 RESULT = Path(__file__).resolve().parents[1] / "results" / "albert_f4_v0.1.json"
+CERTIFICATE = RESULT.with_name("albert_f4_certificate_v0.1.json")
 DIM, PRIME = 27, 1_000_003
 PLACES = ((0, 1), (0, 2), (1, 2))
 
@@ -220,16 +222,48 @@ def run():
     }
 
 
+def problems(doc):
+    """Every step of the argument, as a condition."""
+    d, k = doc["derivations"], doc["killing form"]
+    return gate.unmet({
+        "52 independent derivations": d["independent ones found"] == 52,
+        "no more than 52": d["at most"] == 52,
+        "the product rule": d["all of them obey the product rule"],
+        "negative definite Killing form": k["negative pivots"] == k["of"] == 52,
+        "rank at most 4": doc["commuting with one element, at most"] <= 4})
+
+
+def certificate():
+    """Everything research/check_albert_f4.py needs to confirm the result without this program."""
+    flat = lambda m: [[r, c, v] for (r, c), v in sorted(m.items())]
+    ad, brackets = structure(), []
+    for a in range(len(ad)):
+        parts = {}
+        for (c, b), v in sorted(ad[a].items()):
+            if b < a:
+                if (2 * v) != int(2 * v):
+                    raise ArithmeticError("a structure constant is not a multiple of 1/2")
+                parts.setdefault(b, []).append([c, int(2 * v)])
+        brackets += [[a, b, p] for b, p in sorted(parts.items())]
+    return {"format": "albert-f4-certificate/1", "octonions": [[list(x) for x in row] for row in table(3)],
+            "derivations": [flat(d) for d in basis()], "twice_brackets": brackets}
+
+
+def certificate_text():
+    return json.dumps(certificate(), sort_keys=True, separators=(",", ":")) + "\n"
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv not in ([], ["--write"]):
         print(__doc__)
         return 2
-    text = sy.dumps(run())
-    if argv:
-        RESULT.write_text(text, encoding="utf-8")
-    print(text, end="")
-    return 0
+    doc = run()
+
+    def save():
+        RESULT.write_text(sy.dumps(doc), encoding="utf-8")
+        CERTIFICATE.write_text(certificate_text(), encoding="utf-8")
+    return gate.finish(sy.dumps(doc), problems(doc), save if argv else None)
 
 
 if __name__ == "__main__":

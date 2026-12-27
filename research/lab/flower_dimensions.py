@@ -19,7 +19,7 @@ from itertools import combinations, product
 from math import cos, pi, sin, sqrt
 from pathlib import Path
 
-from research.lab import sriyantra as sy
+from research.lab import gate, sriyantra as sy
 from research.lab.explorations import PRIME, rank
 
 RESEARCH = Path(__file__).resolve().parents[1]
@@ -309,11 +309,11 @@ def main(argv=None):
         print(__doc__)
         return 2
     doc = run()
-    if argv:
+
+    def save():
         RESULT.write_text(sy.dumps(doc), encoding="utf-8")
         RENDER.write_text(svg(), encoding="utf-8")
-    print(sy.dumps(doc), end="")
-    return 0 if doc["status"] == "PASS" else 1
+    return gate.finish(sy.dumps(doc), gate.not_pass(doc), save if argv else None)
 
 
 if __name__ == "__main__":

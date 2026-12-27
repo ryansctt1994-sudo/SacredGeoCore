@@ -14,7 +14,7 @@ from itertools import combinations
 from math import atan2, cos, hypot, pi, sin, sqrt
 from pathlib import Path
 
-from research.lab import sriyantra as sy
+from research.lab import gate, sriyantra as sy
 from research.lab.explorations import flower, squarefree
 
 RESEARCH = Path(__file__).resolve().parents[1]
@@ -214,17 +214,29 @@ def svg():
             "Corners are rounded to show the turns.</text>\n</svg>\n")
 
 
+def problems(doc):
+    """What docs/SOUND_AND_LINE.md says about lines and chords, as conditions."""
+    lines, sound = doc["lines"], doc["sound"]
+    single = lambda f: f["every_edge_once"] is True and f["loops_needed"] == 1 and f["odd_points"] == 0
+    return gate.unmet({
+        "the Sri Yantra is one closed line": single(lines["sri_yantra"]),
+        "the Flower of Life is one closed line": single(lines["flower_of_life"]),
+        "Metatron's Cube is not": lines["metatron_cube"]["odd_points"] > 2,
+        "the major chord first appears at d = 5": sound["smallest_d_with_major_chord_4_5_6"] == 5,
+        "with the octave, at d = 71": sound["smallest_d_with_major_chord_and_octave"] == 71})
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv not in ([], ["--write"]):
         print(__doc__)
         return 2
     doc = run()
-    if argv:
+
+    def save():
         RESULT.write_text(sy.dumps(doc), encoding="utf-8")
         RENDER.write_text(svg(), encoding="utf-8")
-    print(sy.dumps(doc), end="")
-    return 0
+    return gate.finish(sy.dumps(doc), problems(doc), save if argv else None)
 
 
 if __name__ == "__main__":

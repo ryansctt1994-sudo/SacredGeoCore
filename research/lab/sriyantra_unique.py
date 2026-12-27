@@ -25,7 +25,7 @@ from operator import add
 from pathlib import Path
 from struct import iter_unpack
 
-from research.lab import sriyantra as sy
+from research.lab import gate, sriyantra as sy
 
 RESEARCH = Path(__file__).resolve().parents[1]
 RESULT = RESEARCH / "results" / "sriyantra_unique_v0.1.json"
@@ -684,11 +684,11 @@ def main(argv=None):
         print(__doc__)
         return 2
     doc = run()
-    if argv:
+
+    def save():
         RESULT.write_text(sy.dumps(doc), encoding="utf-8")
         RENDER.write_text(svg(), encoding="utf-8")
-    print(sy.dumps(doc), end="")
-    return 0 if doc["status"] == "PASS" else 1
+    return gate.finish(sy.dumps(doc), gate.not_pass(doc), save if argv else None)
 
 
 if __name__ == "__main__":

@@ -21,6 +21,8 @@ from functools import cmp_to_key
 from math import isqrt, lcm
 from pathlib import Path
 
+from research.lab import gate
+
 RESEARCH = Path(__file__).resolve().parents[1]
 RESULT = RESEARCH / "results" / "sriyantra_v0.1.json"
 RENDER = RESEARCH / "renders" / "sriyantra_exact.svg"
@@ -289,11 +291,11 @@ def main(argv=None):
         print(__doc__)
         return 2
     doc = run()
-    if argv:
+
+    def save():
         RESULT.write_text(dumps(doc), encoding="utf-8")
         RENDER.write_text(svg(), encoding="utf-8")
-    print(dumps(doc), end="")
-    return 0 if doc["status"] == "PASS" else 1
+    return gate.finish(dumps(doc), gate.not_pass(doc), save if argv else None)
 
 
 if __name__ == "__main__":
