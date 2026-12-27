@@ -1,10 +1,10 @@
-"""Check the Lean proofs about E8: it has no good cut, and its only waves are shifts.
+"""Check the Lean proofs about E8, above all that the endless E8 Flower cannot bend.
 
     python -m research.lean.check --toolchain DIR [--cut-only] [--second-checker]
 
 DIR is an unpacked Lean 4 release, with the programs in DIR/bin.  Lean accepts a file with an
 unfinished proof and only warns about it, so this compares the axioms behind each result with the
-expected list.  --cut-only leaves out Waves.lean, which needs a recent Lean.  --second-checker also
+expected list.  --cut-only checks only E8Cut.lean, because the others need a recent Lean.  --second-checker also
 passes the finished proofs to nanoda, a checker written separately from Lean's own; it comes with
 recent Lean releases.  Any problem ends with exit code 1.
 """
@@ -32,9 +32,20 @@ WAVES = {
     "Waves.e7_has_a_slide": STANDARD,
     "Waves.e8_has_a_shift": STANDARD,
 }
-# In this order, because Waves.lean uses E8Cut.lean.
-FILES = {"E8Cut": CUT, "Waves": WAVES}
-MEANING = {"E8Cut": "E8 has no good cut", "Waves": "every wave is a shift or a slide, and E8 has only shifts"}
+RIGID = {
+    "Rigid.e8_rigid": STANDARD,
+    "Rigid.rigid_of_odd": STANDARD,
+    "Rigid.all_occur": STANDARD,
+    "Rigid.good_cut_bends": STANDARD,
+}
+# In this order, because each file may use the ones before it.
+FILES = {"E8Cut": CUT, "Waves": WAVES, "Certificate": {}, "Rigid": RIGID}
+MEANING = {
+    "E8Cut": "E8 has no good cut",
+    "Waves": "every wave is a shift or a slide, and E8 has only shifts",
+    "Certificate": "the list of equations used by Rigid.lean can be read",
+    "Rigid": "every first-order motion of the endless E8 Flower is sphere-preserving",
+}
 
 
 def expected(results):

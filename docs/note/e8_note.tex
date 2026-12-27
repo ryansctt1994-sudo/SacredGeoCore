@@ -25,7 +25,7 @@
 Around every point of a root lattice, draw the sphere through its nearest neighbours. We describe all first-order motions of points and
 spheres that keep these incidences. In dimension at least 3 they are the M\"obius motions together with one ``slide'' for each pair \(\pm u\) of
 minuscule vectors. Hence among irreducible root lattices of dimension at least 3 only \(E_8\) is rigid. Independently, an exact computation shows that 243 of
-the \(E_8\) spheres are already rigid.
+the \(E_8\) spheres are already rigid. The rigidity of the infinite \(E_8\) configuration has been verified in Lean.
 \end{abstract}
 
 \section{Setting and result}
@@ -122,8 +122,8 @@ Springborn~\cite{PS} prove a discrete Liouville theorem for triangulated domains
 (1) Is Theorem~\ref{main} known, or a direct consequence of something known? (2) Is there a gap in Step 1 or Step 2? (3) Is there a proof of Proposition~\ref{finite} without a computer?
 \end{questions}
 
-\noindent\emph{How this was made.} The proof, the program and this text were written by an AI assistant in the SacredGeoCore project. No mathematician has checked them. The proof assistant Lean~4 has verified Step 1 for \(E_8\), and that \(E_8\) has no minuscule vectors
-(\texttt{research/lean}); it has not verified Step 2. The program
+\noindent\emph{How this was made.} The proof, the program and this text were written by an AI assistant in the SacredGeoCore project. No mathematician has checked them. The proof assistant Lean~4 has verified that all motions of the infinite \(E_8\) configuration are M\"obius motions
+(\texttt{research/lean/Rigid.lean}), by a direct proof that avoids Step 2 and is written out in \texttt{docs/E8\_RIGID.md}. It has not verified the statement for other lattices, or Proposition~\ref{finite}. The program
 \texttt{research/lab/e8\_rigid.py} needs only Python and takes about ten seconds. It is at \url{https://github.com/ryansctt1994-sudo/SacredGeoCore}.
 
 \begin{thebibliography}{9}\footnotesize
