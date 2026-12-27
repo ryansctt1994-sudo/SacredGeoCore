@@ -168,9 +168,9 @@ are the sphere-preserving maps and one slide for each way to cut the lattice int
 3D ball packing, 27 for E6, 28 for E7 and **none for E8**. E8 is the only lattice in the
 family whose Flower has no first-order way to bend. A finite piece can still be loose at its edge. See [the page](docs/FLOWER_DIMENSIONS.md).
 
-There are two separate arguments for E8: a short proof by hand, and an exact calculation showing that 243 of its spheres already hold
-each other in place. Neither has been reviewed by a mathematician. The proof checker Lean has verified
-[two of the three steps of the first](docs/E8_RIGID.md#what-lean-has-checked) for E8, but not the remaining one. See
+For the endless E8 Flower, the proof checker Lean has verified
+[a complete proof](docs/E8_RIGID.md#what-lean-has-checked). There is also a proof by hand that covers the other lattices, and an exact calculation showing
+that 243 of the E8 spheres already hold each other in place. No mathematician has reviewed any of this. See
 [the idea in plain words](docs/E8_PLAIN.md), [a two-page note for mathematicians](docs/note/e8_note.pdf), or
 [the proofs, and what was known before](docs/E8_RIGID.md).
 

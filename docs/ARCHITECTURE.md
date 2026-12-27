@@ -70,7 +70,7 @@ These questions are related, but none of them answers another automatically.
 | Gematria Core | defined | **6 named systems + normalization** | R1 witness |
 | Gematria statistics | strong | **null models, BH/Bonferroni, look-elsewhere** | demo corpus only |
 | Exceptional mathematics | strong map | **CD ladder, Fano, Der dims** | exhaustive exact; G₂ *group* not verified |
-| Lean / formal verification | roadmap | none for the kernel; part of one research proof, [two of three steps for E8](E8_RIGID.md#what-lean-has-checked) | NOT ESTABLISHED for the kernel |
+| Lean / formal verification | roadmap | none for the kernel; one research theorem, [the endless E8 Flower cannot bend](E8_RIGID.md#what-lean-has-checked) | NOT ESTABLISHED for the kernel |
 | Independent reproduction | defined | R1 only | **R2 NOT ESTABLISHED** |
 | Theology / metaphysics | rich | LOOM notes | interpretive, never evidentiary |
 

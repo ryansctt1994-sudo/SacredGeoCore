@@ -15,6 +15,8 @@ from research.lean import check
 
 TEXT = (check.FOLDER / "E8Cut.lean").read_text(encoding="utf-8")
 WAVES = (check.FOLDER / "Waves.lean").read_text(encoding="utf-8")
+RIGID = (check.FOLDER / "Rigid.lean").read_text(encoding="utf-8")
+CERTIFICATE = (check.FOLDER / "Certificate.lean").read_text(encoding="utf-8")
 STEPS = [tuple(int(i == j) for j in range(8)) for i in range(8)]
 
 
@@ -115,9 +117,58 @@ class TestLeanDefinitions(unittest.TestCase):
             self.assertEqual(WAVES.count(statement), 1, statement)
 
 
+class TestRigid(unittest.TestCase):
+    """The theorem itself: every first-order motion of the endless E8 Flower is sphere-preserving."""
+
+    def test_statements_are_the_ones_described(self):
+        for statement in (
+            "structure Motion (P K : Type) [RootLattice P] [Field K] where\n"
+            "  W : P → P → K\n  L : P → P → K\n  r : P → K\n"
+            "  addW : ∀ p, Additive (W p)\n  addL : ∀ c, Additive (L c)\n"
+            "  keeps : ∀ c e, Step e → W (c + e) e = L c e + r c\n\n",
+            "def SpherePreserving (M : Motion P K) : Prop :=\n"
+            "  ∃ (t k : P → K) (s : K) (A : P → P → K), Additive t ∧ Additive k ∧\n"
+            "    (∀ p, Additive (A p)) ∧ (∀ x, Additive fun p => A p x) ∧ (∀ p, A p p = 0) ∧\n"
+            "    (∀ p x, M.W p x = t x + s * (dot p x : K) + A p x + 2 * k p * (dot p x : K) - (dot p p : K) * k x) ∧\n"
+            "    (∀ c x, M.L c x = M.W c x + 2 * k x) ∧ ∀ c, M.r c = 2 * s + 4 * k c\n",
+            "variable {K : Type} [Field K] [IsCharP K 0]\n\ndef same",
+            "theorem e8_rigid (M : Motion E8.Pt K) : SpherePreserving M :=\n",
+        ):
+            self.assertEqual(RIGID.count(statement), 1, statement)
+
+    def test_the_certificate_adds_up_without_lean(self):
+        dot = lean_dot()
+        body = CERTIFICATE.split(":= [", 1)[1].split("end Rigid")[0]
+        for old, new in (("⟨", "("), ("⟩", ")")):
+            body = body.replace(old, new)
+        if re.sub(r"[-0-9(),\[\]\s]", "", body):
+            raise AssertionError("unexpected text in the certificate")
+        certificate = eval("[" + body)
+        self.assertEqual(sum(len(equations) for _, equations in certificate), 238)
+        left = {}
+
+        def put(key, number, vector):
+            old = left.get(key, (0,) * len(vector))
+            left[key] = tuple(a + number * b for a, b in zip(old, vector))
+        for sign in (1, -1):
+            for centre, equations in certificate:
+                for number, step in equations:
+                    self.assertEqual(dot(step, step), 2)
+                    c, e, v = [sign * a for a in centre], [sign * a for a in step], sign * number
+                    put(("W", *(a + b for a, b in zip(c, e))), v, e)
+                    put(("L", *c), -v, e)
+                    put(("r", *c), -v, (1,))
+        middle = (0,) * 8
+        left = {key: value for key, value in left.items() if any(value) and key[1:] != middle}
+        top = (2, 3, 4, 6, 5, 4, 3, 2)                       # and 4 times the product with the second basic step
+        self.assertEqual(dot(top, top), 2)
+        answer = (0, 4, 0, 0, 0, 0, 0, 0)
+        self.assertEqual(left, {("W", *top): answer, ("W", *(-a for a in top)): answer})
+
+
 class TestCheckFailsClosed(unittest.TestCase):
     def test_problems(self):
-        for results in check.FILES.values():
+        for results in filter(None, check.FILES.values()):
             lines = check.expected(results)
             good = "\n".join(lines) + "\n"
             self.assertEqual(check.problems(0, good, results), [])
@@ -152,14 +203,15 @@ class TestCheckFailsClosed(unittest.TestCase):
             both, cut = ("--toolchain", folder), ("--toolchain", folder, "--cut-only")
             self.assertEqual(self.run_main(*both), (1, 0))
             self.fake_lean(folder)
-            self.assertEqual(self.run_main(*both), (0, 2))
+            self.assertEqual(self.run_main(*both), (0, len(check.FILES)))
             self.assertEqual(self.run_main(*cut), (0, 1))
             self.assertEqual(self.run_main(*both, "--second-checker"), (1, 0))
             self.fake(folder, "leanexport", "exit 0\n")
             self.fake(folder, "nanoda_bin", 'echo "Checked 0 declarations with no errors"\n')
             self.assertEqual(self.run_main(*both, "--second-checker"), (1, 0))
-            self.fake_lean(folder, skip="Waves")
-            self.assertEqual(self.run_main(*both), (1, 0))
+            for name in ("Waves", "Rigid"):
+                self.fake_lean(folder, skip=name)
+                self.assertEqual(self.run_main(*both), (1, 0))
             self.assertEqual(self.run_main(*cut), (0, 1))
             self.fake_lean(folder, skip="E8Cut")
             self.assertEqual(self.run_main(*cut), (1, 0))

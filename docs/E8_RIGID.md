@@ -4,8 +4,8 @@
 grow or shrink, as long as every sphere keeps its points. Then nothing can move except by maps that turn all spheres into spheres.
 Of all irreducible root lattices from dimension 3 up, only E8 has this property.**
 
-Status: research snapshot, not a v0.1 receipt and not R2. No mathematician has reviewed it. This page contains two arguments
-that share nothing: a proof by hand for all root lattices, and an exact calculation for E8 alone.
+Status: research snapshot, not a v0.1 receipt and not R2. No mathematician has reviewed it. This page contains three arguments:
+a proof by hand for all root lattices, a direct proof for E8 that Lean has checked completely, and an exact calculation for a finite piece of E8.
 
 For a mathematician: [a two-page note](note/e8_note.pdf) ([source](note/e8_note.tex)). For everyone else: [the idea in plain words](E8_PLAIN.md).
 
@@ -93,12 +93,52 @@ A root lattice of determinant 1 is its own dual. The determinants are n + 1 for 
 
 The number of slides is half the number of minuscule vectors: 2ⁿ − 1 for A_n, n + 2ⁿ⁻¹ for D_n, 27 for E6, 28 for E7, 0 for E8.
 
+## A direct proof for E8, checked by Lean
+
+This second proof is for E8 only. It uses neither waves nor the theorems of Kastis–Power and Liouville, and **Lean has checked all of it**. All products are with lattice points, so x·W(p) stands for a number.
+
+**A. Make the middle stand still.** Subtract the sphere-preserving motion with t = W(0), k = (L(0) − W(0))/2, s = ρ(0)/2 (formula below). Now W(0) = L(0) = 0 and ρ(0) = 0. Call such a motion *still*.
+
+**B. In E8, W(−e) = −W(e) for every root e.** Let θ be the highest root and b₂ the second simple root. An explicit sum of 238 equations (1) and their mirror images under p → −p
+gives 4 b₂·(W(θ) + W(−θ)) = 0; everything else cancels. A computer search found it, and it is written out in [`Certificate.lean`](../research/lean/Certificate.lean). Reflections that fix θ carry b₂ to b₁, …, b₇. Also
+θ·W(±θ) = 0, by (1) at the middle. As b₁, …, b₇ and θ span the space, W(θ) + W(−θ) = 0. Reflections carry θ to every root. *This is the only step that needs E8. A slide breaks it.*
+
+**C. The neighbours of the middle only rotate: e·W(f) = −f·W(e) for all roots e, f.** Let a, b be roots with a·b = −1, so that d = a + b is a root.
+1. *f·L(c) = −c·W(f) if c·f = ±1, and ρ(c) = c·L(c).* This is (1) for the sphere around c and the points 0 and ±f. So L(−c) = −L(c) and ρ(−c) = ρ(c).
+2. *ρ = 0 on the roots.* By 1, ρ(a) + ρ(b) + ρ(a+b) = 0. For a chain a, g, c this gives ρ(a) = ρ(c), so orthogonal roots have equal ρ. Take a root orthogonal to a and b: all four values are equal, so they are 0. Then ρ is 0 on every root.
+3. *L(c) = W(c) for every root c.* Let σ(x, y) = y·L(x) + x·L(y). By 1, y·(L(x) − W(x)) = σ(x, y) if x·y = ±1, and x·(L(x) − W(x)) = 0. In the triangle a, b, d this gives σ(a,d) = σ(a,b), σ(b,d) = σ(a,b) and σ(a,d) + σ(b,d) = 0. So σ(a,b) = 0.
+4. If e·f = ±1, the claim is 1 and 3. If e·f = 0, then (1) for the spheres around e and f gives (e+f)·W(e+f) = f·W(e) + e·W(f). The left side is the same for every way of writing e + f as a sum of two orthogonal roots. In a chain e, g, f there are three such points, and with
+   the signs from B the common value equals its own negative.
+
+By C, e → x·W(e) is additive on the roots, for every x.
+
+**D. The rotation spreads.** Suppose W(c+e) = W(c) + W(e) for all roots e, and let a be a root. The spheres around c and c + a share the points c + a + e with e·a = −1 and the point c. By (1) these give L(c+a) = W(c+a) and ρ(c+a) = 0.
+So the motion seen from c + a is still, and B and C apply to it. Its rotation agrees with the first one on the roots e with e·a = −1, which generate the lattice. So it is the same rotation. As the roots generate E8, W is additive everywhere, with p·W(p) = 0. ∎
+
+Together with A this is the complete list of motions, with t, k vectors, s a number and A antisymmetric:
+
+    W(p) = t + s p + A p + 2(k·p) p − (p·p) k,     L(c) = W(c) + 2k,     ρ(c) = 2s + 4 k·c
+
+They have 8 + 8 + 1 + 28 = 45 parameters.
+
 ## What Lean has checked
 
-[Lean](https://lean-lang.org) is a program that accepts a proof only if every step follows. For E8 it has checked **Step 1** (the only pure waves are translations)
-and **the half of part 2 that matters** (there is no minuscule vector). It has not checked Step 2. The proofs use no library and follow the argument above.
+[Lean](https://lean-lang.org) is a program that accepts a proof only if every step follows. The proofs use no library.
 
-**No minuscule vector**, in [`research/lean/E8Cut.lean`](../research/lean/E8Cut.lean):
+**The theorem for the endless E8 Flower**, in [`research/lean/Rigid.lean`](../research/lean/Rigid.lean), by the direct proof above:
+
+| Lean name | what it says |
+|---|---|
+| `Motion` | the definition: equation (1). `W p x` stands for x·W(p) and `L c x` for x·L(c) |
+| `SpherePreserving` | the formulas for W, L and ρ above |
+| **`e8_rigid`** | **every motion of the endless E8 Flower is sphere-preserving** |
+| `rigid_of_odd` | A, C and D for any root lattice with enough room, if B holds there |
+| `certificate_sum` | the sum in B |
+| `all_occur`, `good_cut_bends` | checks on the definitions: all these motions do occur, and a lattice with a good cut has a motion that is not of this form |
+
+Lean has also checked these parts of the first proof:
+
+**E8 has no minuscule vector**, in [`research/lean/E8Cut.lean`](../research/lean/E8Cut.lean):
 
 | Lean name | what it says |
 |---|---|
@@ -111,7 +151,7 @@ and **the half of part 2 that matters** (there is no minuscule vector). It has n
 
 A minuscule vector u would give f(x) = x·u. This f is additive, and it takes whole values because the roots generate E8. So `no_good_cut` rules it out.
 
-**Step 1**, in [`research/lean/Waves.lean`](../research/lean/Waves.lean):
+**Step 1 for E8**, in [`research/lean/Waves.lean`](../research/lean/Waves.lean):
 
 | Lean name | what it says |
 |---|---|
@@ -126,11 +166,10 @@ A minuscule vector u would give f(x) = x·u. This f is additive, and it takes wh
 These hold with numbers from any field of characteristic 0, such as the complex numbers. `Wave.shift_or_slide` is proved from a list of properties, `RootLattice`. **Lean has checked that E8 has them,
 but not yet that A_n, D_n, E6 and E7 do.**
 
-The proofs rest only on Lean's three standard axioms. Both files pass on Lean 4.35.0, where nanoda, a checker written separately from Lean's own, accepts them too. The first file also passes
-on Lean 4.15.0. The definitions are the part a reader still has to trust. A test compares the lattice with E8 without using Lean; the definition of a wave has to be compared with (1) and (2) by eye.
+The proofs rest only on Lean's three standard axioms. All files pass on Lean 4.35.0, where nanoda, a checker written separately from Lean's own, accepts them too. The first one, `E8Cut.lean`, also passes
+on Lean 4.15.0. **The definitions are the part a reader still has to trust.** Tests compare the lattice with E8 and add up the certificate without using Lean; `Motion` and `SpherePreserving` have to be compared with (1) and the formulas by eye.
 
-**Lean has not checked** Step 2 (every motion is a sum of waves times polynomials, and what follows), the statement about the other lattices, and the 243-sphere calculation.
-So the theorem as a whole is not machine-checked, not even for E8.
+**Lean has not checked** Step 2 of the first proof, the statement about the other lattices, the 243-sphere calculation, or the consequences drawn from it. The theorem is about first-order motions; Lean says nothing about large ones.
 
 ## A separate argument: 243 spheres are enough
 
@@ -179,8 +218,8 @@ The search covered arXiv and the open web, in two sessions. Books and paywalled 
 
 ## Limits
 
-- No mathematician has checked the hand proof. The same AI assistant wrote the proof, the program and the tests.
-- The program checks the counts and the finite pieces. Lean checks Step 1 and the absence of minuscule vectors, for E8. Nothing but reading checks Step 2.
+- No mathematician has checked any of this. The same AI assistant wrote the proofs, the Lean files, the program and the tests.
+- Lean checks the theorem for the endless E8 Flower. The program checks the counts and the finite pieces. For the other lattices, nothing but reading checks the hand proof.
 - "Close enough" in the consequences is not made explicit. Nothing is claimed about arrangements far from the original.
 - 243 is enough. It is not claimed to be the smallest number.
 - Only root lattices are treated.
