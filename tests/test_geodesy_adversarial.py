@@ -8,7 +8,7 @@ orientation study (SG-001 H3) a fabricated bearing is evidence contamination.
 import math
 import unittest
 
-from sacredgeo.site import SiteRecord, angular_difference_deg, great_circle_km, initial_bearing_deg
+from sacredgeo.site import EARTH_MEAN_RADIUS_KM, SiteRecord, angular_difference_deg, great_circle_km, initial_bearing_deg
 
 
 class TestDegenerateBearings(unittest.TestCase):
@@ -32,6 +32,18 @@ class TestDegenerateBearings(unittest.TestCase):
         # every direction is a great circle to the antipode; bearing is undefined
         with self.assertRaises(ValueError): 
             initial_bearing_deg(0, 0, 0, 180)
+
+
+    def test_distance_near_the_antipode_keeps_small_gaps(self):
+        # asin(sqrt(a)) rounded gaps of up to about 13 cm to nothing
+        half_turn = math.pi * EARTH_MEAN_RADIUS_KM
+        self.assertAlmostEqual(great_circle_km(0, 0, 0, 180), half_turn, delta=1e-11)
+        for e in (1e-7, 1.2e-6, 1e-5, 1e-3, 0.5):
+            for lat1, lon1, lat2, lon2, gap in (
+                    (0, 0, 0, 180 - e, 180 - (180 - e)), (0, 0, e, 180, e),
+                    (30, 20, -30 + e, -160, (-30 + e) + 30), (90, 0, -90 + e, 7, (-90 + e) + 90)):
+                expected = math.radians(gap) * EARTH_MEAN_RADIUS_KM
+                self.assertAlmostEqual(half_turn - great_circle_km(lat1, lon1, lat2, lon2), expected, delta=1e-10)
 
 
     def test_polar_origin_and_destination(self):

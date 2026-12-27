@@ -41,6 +41,13 @@ def _copy_regular(source: Path, destination: Path) -> None:
     destination.chmod(0o644)
 
 
+def _open_directories(stage: Path) -> None:
+    """Let the container's non-root user in, whatever umask the host has."""
+    for path in (stage, *stage.rglob("*")):
+        if path.is_dir():
+            path.chmod(0o755)
+
+
 def stage_forge(root: Path, stage: Path) -> None:
     """Stage a consciously limited set of files; reject symlinked source trees."""
     root = Path(root).resolve()
@@ -67,6 +74,7 @@ def stage_forge(root: Path, stage: Path) -> None:
         for filename in sorted(names):
             _copy_regular(directory / filename, stage / dirname / filename)
     _copy_regular(root / "audits" / "runtime_probe.py", stage / "runtime_probe.py")
+    _open_directories(stage)
 
 
 def docker_command(stage: Path, image: str) -> list[str]:

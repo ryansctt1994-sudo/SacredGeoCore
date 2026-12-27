@@ -1,4 +1,6 @@
 """Host-side adversarial tests of the staged FORGE-only container inputs."""
+import os
+import stat
 import tempfile
 import unittest
 from pathlib import Path
@@ -39,6 +41,20 @@ class TestRuntimeIsolationStage(unittest.TestCase):
             self.assertEqual(files, expected)
             self.assertFalse((target / "research").exists())
             self.assertFalse((target / "candidate_protocols").exists())
+
+    def test_restrictive_umask_leaves_stage_readable(self):
+        with tempfile.TemporaryDirectory() as td:
+            parent = Path(td)
+            source, target = parent / "source", parent / "stage"
+            self.make_source(source)
+            old = os.umask(0o077)
+            try:
+                stage_forge(source, target)
+            finally:
+                os.umask(old)
+            for path in (target, *target.rglob("*")):
+                mode = stat.S_IMODE(path.stat().st_mode)
+                self.assertEqual(mode, 0o755 if path.is_dir() else 0o644, path)
 
     def test_symlinked_source_is_rejected(self):
         with tempfile.TemporaryDirectory() as td:

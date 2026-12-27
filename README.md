@@ -195,6 +195,11 @@ golden ratio. See [the page](docs/SQUARES.md).
 
 <p align="center"><img src="research/renders/four_quarters.svg" width="640"></p>
 
+## Exploration: the symmetries of the Albert algebra are F₄
+
+The 3 × 3 octonion matrices have a 52-dimensional algebra of symmetries. An exact check of its bracket, not just its dimension,
+shows that it is the compact exceptional Lie algebra f₄, a classical theorem. See [the page](docs/ALBERT_F4.md).
+
 ## Additional assurance checks (non-promoting)
 
 The committed historical receipt verification remains authoritative for the

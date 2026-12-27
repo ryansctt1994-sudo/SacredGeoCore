@@ -1,0 +1,18 @@
+{
+  "commuting with one element, at most": 4,
+  "derivations": {
+    "all of them obey the product rule": true,
+    "at most": 52,
+    "independent ones found": 52
+  },
+  "does_not_establish": [
+    "novelty",
+    "independent reproduction",
+    "anything about physics"
+  ],
+  "killing form": {
+    "negative pivots": 52,
+    "of": 52
+  },
+  "standing": "RESEARCH_SNAPSHOT_NOT_A_RECEIPT"
+}
