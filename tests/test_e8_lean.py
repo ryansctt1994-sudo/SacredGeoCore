@@ -1,4 +1,4 @@
-"""Tests around the Lean proof.  Lean itself runs in its own GitHub workflow (lean-e8.yml).
+"""Tests around the Lean proofs.  Lean itself runs in its own GitHub workflow (lean-e8.yml).
 
 Lean checks that the proof follows from the definitions.  These tests check, without Lean, that the
 definitions describe E8, and that the checking script cannot pass by mistake.
@@ -13,7 +13,8 @@ from pathlib import Path
 
 from research.lean import check
 
-TEXT = check.SOURCE.read_text(encoding="utf-8")
+TEXT = (check.FOLDER / "E8Cut.lean").read_text(encoding="utf-8")
+WAVES = (check.FOLDER / "Waves.lean").read_text(encoding="utf-8")
 STEPS = [tuple(int(i == j) for j in range(8)) for i in range(8)]
 
 
@@ -94,18 +95,38 @@ class TestLeanDefinitions(unittest.TestCase):
         ):
             self.assertEqual(TEXT.count(statement), 1, statement)
 
+    def test_wave_statements_are_the_ones_described(self):
+        for statement in (
+            "variable {K : Type} [Field K] [IsCharP K 0]\n",
+            "def Step (e : P) : Prop := dot e e = 2\n",
+            "def Additive (U : P → K) : Prop := ∀ x y, U (x + y) = U x + U y\n",
+            "  mult : ∀ x y, χ (x + y) = χ x * χ y\n  one : χ zero = 1\n  addU : Additive U\n  addV : Additive V\n"
+            "  motion : ∀ c e, Step e → χ (c + e) * U e = χ c * V e + χ c * r\n\n",
+            "def Cut (f : P → Int) : Prop := ∀ x y, f (x + y) = f x + f y\n",
+            "def Good (f : P → Int) : Prop := ∀ e, Step e → -1 ≤ f e ∧ f e ≤ 1\n",
+            "def alternate (f : P → Int) (x : P) : K := if f x % 2 = 0 then 1 else -1\n",
+            "theorem Wave.shift_or_slide {χ U V : P → K} {r : K} (w : Wave χ U V r) :\n    r = 0 ∧\n"
+            "    (((∀ x, V x = U x) ∧ ((∀ x, U x = 0) ∨ ∀ x, χ x = 1)) ∨\n"
+            "     ∃ (f : P → Int) (s : K), Cut f ∧ Good f ∧ s ≠ 0 ∧ (∃ e, Step e ∧ f e ≠ 0) ∧\n"
+            "       (∀ x, U x = s * (f x : K)) ∧ (∀ x, V x = -(s * (f x : K))) ∧ ∀ x, χ x = alternate f x) := by\n",
+            "theorem e8_only_shifts {χ U V : E8.Pt → K} {r : K} (w : Wave χ U V r) :\n"
+            "    r = 0 ∧ (∀ x, V x = U x) ∧ ((∀ x, U x = 0) ∨ ∀ x, χ x = 1) := by\n",
+        ):
+            self.assertEqual(WAVES.count(statement), 1, statement)
+
 
 class TestCheckFailsClosed(unittest.TestCase):
-    good = "\n".join(check.expected()) + "\n"
-
     def test_problems(self):
-        self.assertEqual(check.problems(0, self.good), [])
-        gap = self.good.replace("[propext, Classical", "[propext, sorryAx, Classical", 1)
-        extra = "E8Cut.lean:1:1: warning: declaration uses `sorry`\n" + self.good
-        for code, output in ((1, self.good), (0, ""), (0, gap), (0, extra), (0, self.good + "x\n"),
-                             (0, "\n".join(check.expected()[:2]))):
-            with self.subTest(code=code, output=output[:60]):
-                self.assertTrue(check.problems(code, output))
+        for results in check.FILES.values():
+            lines = check.expected(results)
+            good = "\n".join(lines) + "\n"
+            self.assertEqual(check.problems(0, good, results), [])
+            gap = good.replace("[propext, Classical", "[propext, sorryAx, Classical", 1)
+            extra = "x.lean:1:1: warning: declaration uses `sorry`\n" + good
+            for code, output in ((1, good), (0, ""), (0, gap), (0, extra), (0, good + "x\n"),
+                                 (0, "\n".join(lines[:-1]))):
+                with self.subTest(code=code, output=output[:60]):
+                    self.assertTrue(check.problems(code, output, results))
 
     def fake(self, folder, name, text):
         path = Path(folder) / "bin" / name
@@ -113,26 +134,35 @@ class TestCheckFailsClosed(unittest.TestCase):
         path.write_text("#!/bin/sh\n" + text, encoding="utf-8")
         path.chmod(0o755)
 
+    def fake_lean(self, folder, skip=None):
+        """A pretend Lean that prints the expected lines, except for the file named in skip."""
+        text = '[ "$1" = --version ] && exit 0\ncase "$3" in\n'
+        for name, results in check.FILES.items():
+            lines = [] if name == skip else check.expected(results)
+            text += f"*/{name}.lean)\n" + "".join(f'echo "{line}"\n' for line in lines) + ";;\n"
+        self.fake(folder, "lean", text + "esac\n")
+
     def run_main(self, *arguments):
         with contextlib.redirect_stdout(io.StringIO()) as out:
             code = check.main(list(arguments))
-        return code, out.getvalue()
+        return code, out.getvalue().count("PASS")
 
     def test_exit_codes(self):
         with tempfile.TemporaryDirectory() as folder:
-            self.assertEqual(self.run_main("--toolchain", folder)[0], 1)
-            lines = "".join(f'echo "{line}"\n' for line in check.expected())
-            self.fake(folder, "lean", '[ "$1" = --version ] && exit 0\n' + lines)
-            code, out = self.run_main("--toolchain", folder)
-            self.assertEqual((code, "PASS" in out), (0, True))
-            code, out = self.run_main("--toolchain", folder, "--second-checker")
-            self.assertEqual((code, "PASS" in out), (1, False))
+            both, cut = ("--toolchain", folder), ("--toolchain", folder, "--cut-only")
+            self.assertEqual(self.run_main(*both), (1, 0))
+            self.fake_lean(folder)
+            self.assertEqual(self.run_main(*both), (0, 2))
+            self.assertEqual(self.run_main(*cut), (0, 1))
+            self.assertEqual(self.run_main(*both, "--second-checker"), (1, 0))
             self.fake(folder, "leanexport", "exit 0\n")
             self.fake(folder, "nanoda_bin", 'echo "Checked 0 declarations with no errors"\n')
-            code, out = self.run_main("--toolchain", folder, "--second-checker")
-            self.assertEqual((code, "PASS" in out), (1, False))
-            self.fake(folder, "lean", '[ "$1" = --version ] && exit 0\n' + lines + "exit 3\n")
-            self.assertEqual(self.run_main("--toolchain", folder)[0], 1)
+            self.assertEqual(self.run_main(*both, "--second-checker"), (1, 0))
+            self.fake_lean(folder, skip="Waves")
+            self.assertEqual(self.run_main(*both), (1, 0))
+            self.assertEqual(self.run_main(*cut), (0, 1))
+            self.fake_lean(folder, skip="E8Cut")
+            self.assertEqual(self.run_main(*cut), (1, 0))
 
 
 if __name__ == "__main__":
