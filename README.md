@@ -186,6 +186,15 @@ Flowers of Life that swell from ring to ring; the five-petal one is built on the
 
 <p align="center"><img src="research/renders/swelling_flower.svg" width="560"></p>
 
+## Exploration: squares, crosses and the four quarters of the view
+
+People who see patterns in flickering light also draw crosses, diamonds and nested squares, which the usual model of the
+visual brain cannot explain. Cut the model into the four quarters that parts of the real brain use, let the
+quarters copy each other a little, and it draws them. Two favourite spacings give squares at √2 and ten-fold stars at the
+golden ratio. See [the page](docs/SQUARES.md).
+
+<p align="center"><img src="research/renders/four_quarters.svg" width="640"></p>
+
 ## Additional assurance checks (non-promoting)
 
 The committed historical receipt verification remains authoritative for the

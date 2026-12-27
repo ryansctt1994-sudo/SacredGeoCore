@@ -1,0 +1,331 @@
+{
+  "does_not_establish": [
+    "how real brains work",
+    "that the quarters of a real brain copy each other this way",
+    "why anyone finds these figures sacred",
+    "novelty"
+  ],
+  "four_quarters": {
+    "rows": [
+      {
+        "common": [
+          0.18,
+          0.26,
+          0.17,
+          0.28,
+          0.51,
+          0.24,
+          0.44,
+          0.31,
+          0.09,
+          0.19,
+          0.14,
+          0.26,
+          0.12,
+          0.27,
+          0.35,
+          0.24
+        ],
+        "rings": [
+          0.15,
+          0.24,
+          0.13,
+          0.23,
+          0.48,
+          0.23,
+          0.36,
+          0.2,
+          0.04,
+          0.17,
+          0.01,
+          0.09,
+          0.02,
+          0.21,
+          0.06,
+          0.05
+        ],
+        "share": 0,
+        "turned": [
+          -0.03,
+          -0.7,
+          0.0,
+          -0.65,
+          -0.48,
+          -0.03,
+          -0.31,
+          0.1,
+          -0.27,
+          -0.21,
+          -0.07,
+          -0.07,
+          -0.25,
+          -0.21,
+          0.17,
+          -0.0
+        ]
+      },
+      {
+        "common": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rings": [
+          0.92,
+          0.92,
+          0.9,
+          0.9,
+          0.95,
+          0.95,
+          0.67,
+          0.67,
+          0.92,
+          0.95,
+          0.23,
+          0.19,
+          0.05,
+          0.93,
+          0.05,
+          0.31
+        ],
+        "share": 0.05,
+        "turned": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.03,
+          0.42,
+          -0.42,
+          -0.41,
+          0.95,
+          -0.19,
+          0.92,
+          0.18
+        ]
+      }
+    ],
+    "settings [waves round, bias, drive, seed]": [
+      [
+        4,
+        0.5,
+        1.3,
+        1
+      ],
+      [
+        4,
+        0.5,
+        1.3,
+        2
+      ],
+      [
+        4,
+        1.0,
+        1.3,
+        1
+      ],
+      [
+        4,
+        1.0,
+        1.3,
+        2
+      ],
+      [
+        6,
+        0.5,
+        1.3,
+        1
+      ],
+      [
+        6,
+        0.5,
+        1.3,
+        2
+      ],
+      [
+        6,
+        1.0,
+        1.3,
+        1
+      ],
+      [
+        6,
+        1.0,
+        1.3,
+        2
+      ],
+      [
+        8,
+        0.5,
+        1.3,
+        1
+      ],
+      [
+        8,
+        0.5,
+        1.3,
+        2
+      ],
+      [
+        8,
+        1.0,
+        1.3,
+        1
+      ],
+      [
+        8,
+        1.0,
+        1.3,
+        2
+      ],
+      [
+        10,
+        0.5,
+        1.3,
+        1
+      ],
+      [
+        10,
+        0.5,
+        1.3,
+        2
+      ],
+      [
+        10,
+        1.0,
+        1.3,
+        1
+      ],
+      [
+        10,
+        1.0,
+        1.3,
+        2
+      ]
+    ]
+  },
+  "standing": "RESEARCH_SNAPSHOT_NOT_A_RECEIPT",
+  "two_spacings": {
+    "box": "9 to 12 waves each way, lopsided",
+    "rows": [
+      {
+        "angle expected": 60.0,
+        "grown": [
+          "six-fold",
+          "six-fold",
+          "six-fold",
+          "six-fold",
+          "mixed",
+          "mixed"
+        ],
+        "ratio": "1"
+      },
+      {
+        "angle expected": 77.4,
+        "grown": [
+          77,
+          77,
+          79,
+          "stripes",
+          "stripes",
+          "mixed"
+        ],
+        "ratio": "5/4"
+      },
+      {
+        "angle expected": 90.0,
+        "grown": [
+          89,
+          90,
+          90,
+          "stripes",
+          "stripes",
+          86
+        ],
+        "ratio": "sqrt 2"
+      },
+      {
+        "angle expected": 72.0,
+        "grown": [
+          "stripes",
+          71,
+          "stripes",
+          70,
+          69,
+          69
+        ],
+        "ratio": "golden"
+      },
+      {
+        "angle expected": 60.0,
+        "grown": [
+          "stripes",
+          58,
+          "stripes",
+          "mixed",
+          "stripes",
+          58
+        ],
+        "ratio": "sqrt 3"
+      },
+      {
+        "angle expected": 45.0,
+        "grown": [
+          "stripes",
+          50,
+          "stripes",
+          "mixed",
+          "mixed",
+          "mixed"
+        ],
+        "ratio": "2 cos 22.5"
+      },
+      {
+        "angle expected": 30.0,
+        "grown": [
+          "mixed",
+          "mixed",
+          "mixed",
+          "mixed",
+          "mixed",
+          "stripes"
+        ],
+        "ratio": "2 cos 15"
+      }
+    ],
+    "stars in a box that fits": {
+      "2 cos 15": {
+        "fold": 12,
+        "of": 4,
+        "stars": 4
+      },
+      "2 cos 22.5": {
+        "fold": 8,
+        "of": 4,
+        "stars": 0
+      },
+      "golden": {
+        "fold": 10,
+        "of": 4,
+        "stars": 4
+      }
+    }
+  }
+}

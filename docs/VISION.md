@@ -94,7 +94,7 @@ here. My guess is that this is no accident and that the third motion is theirs t
 - The Flower of Life and the mandala may be one figure: the same grid, flat on paper and swelling in the eye.
 - "Sacred" patterns that are centred and grow outward feel like *looking*, because that is the shape of looking.
 - The fours are the best clue. A model that explains why people see crosses and squares would teach more than one more
-  model that makes hexagons.
+  model that makes hexagons. Two tries at one are in [Squares and crosses](SQUARES.md).
 
 ## Limits
 
