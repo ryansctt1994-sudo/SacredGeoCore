@@ -5,10 +5,10 @@
 
 Take a root lattice (A_n, D_n, E6, E7, E8).  Round every lattice point put the sphere through
 its nearest neighbours.  A motion moves points and spheres, to first order, so that every
-sphere keeps its points.  docs/FLOWER_DIMENSIONS.md proves that from dimension 3 up the only
+sphere keeps its points.  docs/E8_RIGID.md proves that from dimension 3 up the only
 motions are the sphere-preserving maps and one slide for each way to cut the lattice into flat
 layers with all neighbours in the same or the next layer.  This file counts those ways, checks
-the finite facts used in the proof, compares with direct counts on patches, and checks that
+finite facts that an earlier proof used, compares with direct counts on patches, and checks that
 every slide is a real bend.  Exact arithmetic; floats appear only in the SVG.
 """
 from __future__ import annotations
@@ -251,7 +251,7 @@ def run():
         "checks": checks,
         "status": "PASS" if all(v for c in checks.values() for v in c.values()) else "FAIL",
         "does_not_establish": [
-            "the theorem itself, which is proved by hand in docs/FLOWER_DIMENSIONS.md and is unreviewed",
+            "the theorem itself, which is proved by hand in docs/E8_RIGID.md and is unreviewed",
             "rigidity for finite patches, which can have extra motions at their edge",
             "that mixtures of slides extend to finite bends",
             "novelty",

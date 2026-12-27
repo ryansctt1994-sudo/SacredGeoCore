@@ -21,6 +21,7 @@ def spoil(*path, value):
 
 VERDICT = [spoil("status", value="FAIL")]
 SPOILED = {
+    "e8_rigid": VERDICT,
     "explorations": VERDICT, "flower_dimensions": VERDICT, "icosahedron_e8": VERDICT, "metatron_cube": VERDICT,
     "sriyantra": VERDICT, "sriyantra_unique": VERDICT,
     "sound_and_line": [spoil("lines", "sri_yantra", "loops_needed", value=2),

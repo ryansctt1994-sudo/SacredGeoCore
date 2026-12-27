@@ -1,0 +1,143 @@
+{
+  "checks": {
+    "A2": {
+      "as_many_pairs_as_slides_found_by_parity": true,
+      "minuscule_vectors_come_in_opposite_pairs": true,
+      "none_exactly_when_the_lattice_is_its_own_dual": true
+    },
+    "A3": {
+      "as_many_pairs_as_slides_found_by_parity": true,
+      "minuscule_vectors_come_in_opposite_pairs": true,
+      "none_exactly_when_the_lattice_is_its_own_dual": true
+    },
+    "A4": {
+      "as_many_pairs_as_slides_found_by_parity": true,
+      "minuscule_vectors_come_in_opposite_pairs": true,
+      "none_exactly_when_the_lattice_is_its_own_dual": true
+    },
+    "A5": {
+      "as_many_pairs_as_slides_found_by_parity": true,
+      "minuscule_vectors_come_in_opposite_pairs": true,
+      "none_exactly_when_the_lattice_is_its_own_dual": true
+    },
+    "D4": {
+      "as_many_pairs_as_slides_found_by_parity": true,
+      "minuscule_vectors_come_in_opposite_pairs": true,
+      "none_exactly_when_the_lattice_is_its_own_dual": true
+    },
+    "D5": {
+      "as_many_pairs_as_slides_found_by_parity": true,
+      "minuscule_vectors_come_in_opposite_pairs": true,
+      "none_exactly_when_the_lattice_is_its_own_dual": true
+    },
+    "D6": {
+      "as_many_pairs_as_slides_found_by_parity": true,
+      "minuscule_vectors_come_in_opposite_pairs": true,
+      "none_exactly_when_the_lattice_is_its_own_dual": true
+    },
+    "E6": {
+      "as_many_pairs_as_slides_found_by_parity": true,
+      "minuscule_vectors_come_in_opposite_pairs": true,
+      "none_exactly_when_the_lattice_is_its_own_dual": true
+    },
+    "E7": {
+      "as_many_pairs_as_slides_found_by_parity": true,
+      "minuscule_vectors_come_in_opposite_pairs": true,
+      "none_exactly_when_the_lattice_is_its_own_dual": true
+    },
+    "E8": {
+      "as_many_pairs_as_slides_found_by_parity": true,
+      "minuscule_vectors_come_in_opposite_pairs": true,
+      "none_exactly_when_the_lattice_is_its_own_dual": true
+    },
+    "pieces": {
+      "E7_has_36_and_28": true,
+      "E8_has_45_and_8_at_the_edge": true,
+      "one_more_sphere_leaves_1_of_them": true,
+      "the_8_are_the_edge_motions": true,
+      "two_more_spheres_leave_none": true
+    }
+  },
+  "claim_type": "MATH",
+  "does_not_establish": [
+    "the hand arguments in docs/E8_RIGID.md, which no mathematician has reviewed",
+    "novelty: only a limited search was made, and most ingredients are known",
+    "anything about lattices other than root lattices",
+    "any theological or physical claim",
+    "independent reproduction (R2)"
+  ],
+  "lattices": {
+    "A2": {
+      "determinant": 3,
+      "minuscule_vectors": 6,
+      "slides": 3
+    },
+    "A3": {
+      "determinant": 4,
+      "minuscule_vectors": 14,
+      "slides": 7
+    },
+    "A4": {
+      "determinant": 5,
+      "minuscule_vectors": 30,
+      "slides": 15
+    },
+    "A5": {
+      "determinant": 6,
+      "minuscule_vectors": 62,
+      "slides": 31
+    },
+    "D4": {
+      "determinant": 4,
+      "minuscule_vectors": 24,
+      "slides": 12
+    },
+    "D5": {
+      "determinant": 4,
+      "minuscule_vectors": 42,
+      "slides": 21
+    },
+    "D6": {
+      "determinant": 4,
+      "minuscule_vectors": 76,
+      "slides": 38
+    },
+    "E6": {
+      "determinant": 3,
+      "minuscule_vectors": 54,
+      "slides": 27
+    },
+    "E7": {
+      "determinant": 2,
+      "minuscule_vectors": 56,
+      "slides": 28
+    },
+    "E8": {
+      "determinant": 1,
+      "minuscule_vectors": 0,
+      "slides": 0
+    }
+  },
+  "motions_of_pieces": {
+    "E7, 127 spheres": {
+      "motions": 64,
+      "pinned_points": 127
+    },
+    "E8, 241 spheres": {
+      "motions": 53,
+      "pinned_points": 2401
+    },
+    "E8, 242 spheres": {
+      "motions": 46,
+      "pinned_points": 2401
+    },
+    "E8, 243 spheres": {
+      "motions": 45,
+      "pinned_points": 2401
+    }
+  },
+  "object_id": "LAB.E8.RIGID",
+  "standing": "RESEARCH_SNAPSHOT_NOT_A_RECEIPT",
+  "status": "PASS",
+  "version": "0.1"
+}

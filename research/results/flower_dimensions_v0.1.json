@@ -74,7 +74,7 @@
   },
   "claim_type": "MATH",
   "does_not_establish": [
-    "the theorem itself, which is proved by hand in docs/FLOWER_DIMENSIONS.md and is unreviewed",
+    "the theorem itself, which is proved by hand in docs/E8_RIGID.md and is unreviewed",
     "rigidity for finite patches, which can have extra motions at their edge",
     "that mixtures of slides extend to finite bends",
     "novelty",
