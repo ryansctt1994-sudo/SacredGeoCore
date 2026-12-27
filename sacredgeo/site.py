@@ -9,7 +9,7 @@ measurement uncertainty must remain explicit in the data record.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import asin, atan2, cos, degrees, isfinite, radians, sin, sqrt
+from math import atan2, cos, degrees, isfinite, radians, sin, sqrt
 from typing import Optional
 
 EARTH_MEAN_RADIUS_KM = 6371.0088
@@ -112,8 +112,10 @@ def great_circle_km(
     dlat = radians(lat2_deg - lat1_deg)
     dlon = radians(_longitude_delta(lon1_deg, lon2_deg))
     a = sin(dlat / 2.0) ** 2 + cos(lat1) * cos(lat2) * sin(dlon / 2.0) ** 2
-    a = min(1.0, max(0.0, a))
-    return 2.0 * radius_km * asin(sqrt(a))
+    # 1 - a, written as the same formula measured to the antipode.  Subtracting
+    # from 1 would round away gaps of several centimetres near the antipode.
+    b = sin(radians(lat1_deg + lat2_deg) / 2.0) ** 2 + cos(lat1) * cos(lat2) * cos(dlon / 2.0) ** 2
+    return 2.0 * radius_km * atan2(sqrt(max(0.0, a)), sqrt(max(0.0, b)))
 
 
 def initial_bearing_deg(
