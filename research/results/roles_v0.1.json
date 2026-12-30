@@ -1,0 +1,422 @@
+{
+  "added afterwards, perfect Flower, worlds 21-40": {
+    "learning and competition, own place": {
+      "fated": 0.79,
+      "individuality": 0.139,
+      "lasting": 0.93,
+      "regrowth, own old role": 0.817,
+      "regrowth, role in another life": 0.73,
+      "telling events apart": 0.744
+    },
+    "learning and competition, same place": {
+      "fated": 0.319,
+      "individuality": 0.432,
+      "lasting": 0.75,
+      "regrowth, own old role": 0.398,
+      "regrowth, role in another life": 0.278,
+      "telling events apart": 0.572
+    },
+    "learning and competition, same place: worlds where reset points return to their own old role": 12,
+    "learning and competition: worlds more individual when hearing the same place": 20,
+    "learning, own place": {
+      "fated": 0.94,
+      "individuality": 0.011,
+      "lasting": 0.951,
+      "regrowth, own old role": 0.935,
+      "regrowth, role in another life": 0.913,
+      "telling events apart": 0.675
+    },
+    "learning, same place": {
+      "fated": 0.969,
+      "individuality": 0.004,
+      "lasting": 0.973,
+      "regrowth, own old role": 0.945,
+      "regrowth, role in another life": 0.957,
+      "telling events apart": 0.31
+    },
+    "learning, same place: worlds where reset points return to their own old role": 7,
+    "learning: worlds more individual when hearing the same place": 8
+  },
+  "favourite events in world 21, three lives with competition": {
+    "own place": [
+      [
+        2,
+        1,
+        7,
+        1,
+        7,
+        1,
+        4,
+        7,
+        4,
+        1,
+        7,
+        7,
+        6,
+        1,
+        7,
+        2,
+        7,
+        4,
+        1,
+        6,
+        4,
+        1,
+        1,
+        7,
+        6,
+        1,
+        7,
+        1,
+        2,
+        4,
+        7,
+        4,
+        1,
+        1,
+        7,
+        1,
+        7
+      ],
+      [
+        2,
+        1,
+        7,
+        1,
+        7,
+        2,
+        4,
+        7,
+        4,
+        1,
+        1,
+        7,
+        8,
+        1,
+        7,
+        1,
+        7,
+        4,
+        1,
+        6,
+        4,
+        7,
+        1,
+        7,
+        8,
+        1,
+        7,
+        1,
+        1,
+        4,
+        7,
+        4,
+        1,
+        7,
+        1,
+        1,
+        7
+      ],
+      [
+        2,
+        1,
+        7,
+        1,
+        1,
+        7,
+        4,
+        7,
+        4,
+        7,
+        1,
+        7,
+        6,
+        1,
+        7,
+        1,
+        1,
+        4,
+        1,
+        6,
+        4,
+        7,
+        7,
+        7,
+        6,
+        1,
+        7,
+        1,
+        1,
+        4,
+        7,
+        4,
+        2,
+        7,
+        1,
+        5,
+        1
+      ]
+    ],
+    "same place": [
+      [
+        1,
+        1,
+        7,
+        1,
+        1,
+        7,
+        2,
+        5,
+        1,
+        7,
+        1,
+        1,
+        7,
+        2,
+        2,
+        1,
+        7,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        7,
+        1,
+        7,
+        1,
+        7,
+        2,
+        1,
+        1,
+        2,
+        1,
+        7,
+        2,
+        7
+      ],
+      [
+        1,
+        1,
+        7,
+        2,
+        7,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        7,
+        1,
+        7,
+        1,
+        1,
+        7,
+        2,
+        1,
+        2,
+        7,
+        1,
+        1,
+        7,
+        2,
+        1,
+        2,
+        1,
+        7,
+        2,
+        7,
+        1,
+        7,
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        7,
+        2,
+        7,
+        1,
+        7,
+        7,
+        5,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        7,
+        1,
+        5,
+        7,
+        7,
+        1,
+        1,
+        1,
+        2,
+        2,
+        7,
+        2,
+        7,
+        1,
+        1,
+        1,
+        1,
+        2,
+        7
+      ]
+    ]
+  },
+  "guesses": {
+    "1. a nudge of 1e-12 breaks the symmetry": {
+      "holds": true,
+      "worlds": 20
+    },
+    "2. learning alone gives no individuality": {
+      "holds": true,
+      "mean": {
+        "Flower": 0.059,
+        "Flower, two cuts": 0.037,
+        "random, same degrees": 0.001
+      }
+    },
+    "3. competition gives more individuality": {
+      "holds": false,
+      "worlds": {
+        "Flower": 10,
+        "Flower, two cuts": 16,
+        "random, same degrees": 13
+      }
+    },
+    "4. perfect Flower more individual than two cuts": {
+      "holds": false,
+      "worlds": 8
+    },
+    "5. reset points return to their own old role": {
+      "holds": false,
+      "worlds": 14
+    },
+    "6. competition tells events apart better": {
+      "holds": true,
+      "worlds": {
+        "Flower": 18,
+        "Flower, two cuts": 18,
+        "random, same degrees": 18
+      }
+    }
+  },
+  "means over 20 worlds": {
+    "Flower": {
+      "learning": {
+        "fated": 0.906,
+        "individuality": 0.059,
+        "lasting": 0.965,
+        "regrowth, own old role": 0.908,
+        "regrowth, role in another life": 0.89,
+        "telling events apart": 0.684
+      },
+      "learning and competition": {
+        "fated": 0.875,
+        "individuality": 0.078,
+        "lasting": 0.953,
+        "regrowth, own old role": 0.902,
+        "regrowth, role in another life": 0.866,
+        "telling events apart": 0.726
+      },
+      "no learning": {
+        "fated": 1.0,
+        "individuality": 0.0,
+        "lasting": 1.0,
+        "telling events apart": 0.568
+      }
+    },
+    "Flower, two cuts": {
+      "learning": {
+        "fated": 0.916,
+        "individuality": 0.037,
+        "lasting": 0.954,
+        "regrowth, own old role": 0.956,
+        "regrowth, role in another life": 0.922,
+        "telling events apart": 0.699
+      },
+      "learning and competition": {
+        "fated": 0.878,
+        "individuality": 0.08,
+        "lasting": 0.958,
+        "regrowth, own old role": 0.893,
+        "regrowth, role in another life": 0.848,
+        "telling events apart": 0.744
+      },
+      "no learning": {
+        "fated": 1.0,
+        "individuality": 0.0,
+        "lasting": 1.0,
+        "telling events apart": 0.58
+      }
+    },
+    "random, same degrees": {
+      "learning": {
+        "fated": 0.941,
+        "individuality": 0.001,
+        "lasting": 0.942,
+        "regrowth, own old role": 0.938,
+        "regrowth, role in another life": 0.939,
+        "telling events apart": 0.753
+      },
+      "learning and competition": {
+        "fated": 0.914,
+        "individuality": 0.032,
+        "lasting": 0.946,
+        "regrowth, own old role": 0.823,
+        "regrowth, role in another life": 0.821,
+        "telling events apart": 0.78
+      },
+      "no learning": {
+        "fated": 1.0,
+        "individuality": 0.0,
+        "lasting": 1.0,
+        "telling events apart": 0.62
+      }
+    }
+  },
+  "perfect symmetry, no noise: different weights at the end": {
+    "learning": {
+      "most seen": 6,
+      "no nudge": {
+        "6": 20
+      },
+      "nudged point of kind 1 to 6, worlds with more than 6": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "learning and competition": {
+      "most seen": 28,
+      "no nudge": {
+        "6": 20
+      },
+      "nudged point of kind 1 to 6, worlds with more than 6": [
+        0,
+        0,
+        20,
+        0,
+        0,
+        20
+      ]
+    }
+  }
+}

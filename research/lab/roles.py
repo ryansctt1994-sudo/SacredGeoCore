@@ -1,6 +1,6 @@
 """Can points that start the same grow different roles, and what does it take: flaws, learning or competition?
 
-    python -m research.lab.roles            # recompute everything and print it (under a minute on 4 cores)
+    python -m research.lab.roles            # recompute everything and print it (about 30 seconds on 4 cores)
     python -m research.lab.roles --write    # rewrite the snapshot and the picture
 
 The guesses were committed before this program existed.  See docs/ROLES.md.
@@ -21,6 +21,7 @@ RESULT = RESEARCH / "results" / "roles_v0.1.json"
 EVENTS, STEPS, NOISE, RATE, FAIR, HANDICAP = 8, 8, 0.2, 0.05, 1 / 6, 0.02
 TEST_NOISE = 1.0                                          # 0.2 at first: too easy, see docs/ROLES.md
 LIFE, REGROWTH, RESET, LIVES, TESTS, WORLDS = 2000, 1000, 9, 3, 400, range(1, 21)
+LATER = range(21, 41)
 SHAPES = {"Flower": lambda world: me.flower(3), "Flower, two cuts": lambda world: me.two_cuts(me.flower(3), world),
           "random, same degrees": lambda world: me.rewired(me.flower(3), world)}
 ARMS = {"no learning": (False, False), "learning": (True, False), "learning and competition": (True, True)}
@@ -33,7 +34,8 @@ def wave_step(near, scale, psi):
     n = len(near)
     term = total = psi
     for order in range(1, 30):
-        lap = [scale * (len(near[i]) * u[i] - sum(u[j] for j in near[i])) for u in (term[:n], term[n:]) for i in range(n)]
+        lap = [scale * (len(near[i]) * u[i] - sum(u[j] for j in near[i]))
+               for u in (term[:n], term[n:]) for i in range(n)]
         term = [-1j / order * (lap[i] + me.KAPPA * term[n + i]) for i in range(n)] + \
                [-1j / order * (me.KAPPA * term[i] - lap[n + i]) for i in range(n)]
         total = [a + b for a, b in zip(total, term)]
@@ -98,7 +100,7 @@ def roles(weights, heard):
 def alike(one, two):
     """Mean over points of the correlation between two lists of roles.
 
-    A point that answers no event at all is silent.  Two silent roles are the same (1); a silent one and another are not (0).
+    A point that answers no event at all is silent.  Two silent roles are the same (1), a silent one and another are not (0).
     """
     total = 0
     for a, b in zip(one, two):
@@ -120,11 +122,36 @@ def telling_apart(weights, heard, rng):
     return good / TESTS
 
 
-def study(job):
-    """One shape in one world, in all three arms: the numbers defined in docs/ROLES.md."""
-    shape, world = job
+def setting(shape, world, same_place):
     graph = SHAPES[shape](world)
-    near, heard, out = me.neighbours(graph), hearing(graph, world), {}
+    near, heard = me.neighbours(graph), hearing(graph, world)
+    if same_place:
+        place = Random(f"place {world}").randrange(len(near))
+        heard = [[event[place]] * len(near) for event in heard]
+    return near, heard
+
+
+def favourites(same_place, world=LATER[0]):
+    """The event, 1 to 8, that each point of the perfect Flower answers most after each of its lives (0: silent)."""
+    near, heard = setting("Flower", world, same_place)
+    out = []
+    for life in range(LIVES):
+        mind, rng = newborn(len(near)), Random(f"life {world} {life}")
+        for _ in range(2):
+            live(near, heard, mind, rng, LIFE // 2, True)
+        rows = zip(*(responses(mind[0], event) for event in heard))
+        out.append([row.index(max(row)) + 1 if max(row) else 0 for row in rows])
+    return out
+
+
+def study(job):
+    """One shape in one world, in all three arms: the numbers defined in docs/ROLES.md.
+
+    With same_place, every point hears what one point, drawn at random, would hear.
+    """
+    shape, world, same_place = job
+    near, heard = setting(shape, world, same_place)
+    out = {}
     for arm, (learning, competing) in ARMS.items():
         half, end, minds = [], [], []
         for life in range(LIVES if learning else 1):
@@ -211,15 +238,35 @@ def judge(found, nudged):
         "6. competition tells events apart better": {"worlds": use, "holds": min(use.values()) >= need}}
 
 
+def placeless(after):
+    """Added after seeing the comparison: what if every point hears the wave from the same place?"""
+    out = {}
+    for arm in list(ARMS)[1:]:
+        for same, name in ((False, "own place"), (True, "same place")):
+            rows = [after["Flower", w, same][arm] for w in LATER]
+            out[f"{arm}, {name}"] = {key: round(sum(row[key] for row in rows) / len(rows), 3) for key in rows[0]}
+        out[f"{arm}: worlds more individual when hearing the same place"] = sum(
+            after["Flower", w, True][arm]["individuality"] > after["Flower", w, False][arm]["individuality"]
+            for w in LATER)
+        out[f"{arm}, same place: worlds where reset points return to their own old role"] = sum(
+            after["Flower", w, True][arm]["regrowth, own old role"]
+            > after["Flower", w, True][arm]["regrowth, role in another life"] for w in LATER)
+    return out
+
+
 def run():
-    jobs = [(shape, world) for world in WORLDS for shape in SHAPES]
+    jobs = [(shape, world, False) for world in WORLDS for shape in SHAPES]
+    later = [("Flower", world, same) for world in LATER for same in (False, True)]
     with ProcessPoolExecutor() as pool:
-        nudged = pool.map(nudge, WORLDS)
-        found = dict(zip(jobs, pool.map(study, jobs)))
-        nudged = dict(zip(WORLDS, nudged))
+        nudged, after = pool.map(nudge, WORLDS), pool.map(study, later)
+        found = {job[:2]: row for job, row in zip(jobs, pool.map(study, jobs))}
+        nudged, after = dict(zip(WORLDS, nudged)), dict(zip(later, after))
     means = {shape: {arm: {key: round(sum(found[shape, w][arm][key] for w in WORLDS) / len(WORLDS), 3)
                            for key in found[shape, WORLDS[0]][arm]} for arm in ARMS} for shape in SHAPES}
-    return {"means over 20 worlds": means, "guesses": judge(found, nudged),
+    return {"added afterwards, perfect Flower, worlds 21-40": placeless(after),
+            "favourite events in world 21, three lives with competition":
+                {"own place": favourites(False), "same place": favourites(True)},
+            "means over 20 worlds": means, "guesses": judge(found, nudged),
             "perfect symmetry, no noise: different weights at the end": {arm: {
                 "no nudge": me.tally([nudged[w][arm][0] for w in WORLDS]),
                 "nudged point of kind 1 to 6, worlds with more than 6":
@@ -227,5 +274,69 @@ def run():
                 "most seen": max(max(nudged[w][arm][1:]) for w in WORLDS)} for arm in list(ARMS)[1:]}}
 
 
+# ------------------------------------------------------------ the picture
+def svg(doc):
+    ink, line, blue, red, unit = "#22333b", "#8a8577", "#2f6fb0", "#b5452c", 36
+    graph, spots = me.flower(3), me.places(3)
+    text = lambda x, y, words, size=14, colour=ink, anchor="middle": (
+        f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" fill="{colour}">{words}</text>')
+    out = [text(460, 34, "Three lives in the same world", 20),
+           text(460, 56, "the number is the event a point answers most; red: not the same as in the first life", 14)]
+    rows = (("own place", "Each point hears the wave at its own place"),
+            ("same place", "Every point hears the wave from one and the same place"))
+    for k, (key, title) in enumerate(rows):
+        lives, cy = doc["favourite events in world 21, three lives with competition"][key], 235 + 320 * k
+        out.append(text(460, cy - 134, title, 17))
+        for j, life in enumerate(lives):
+            cx = 160 + 300 * j
+            at = [(cx + unit * x, cy - unit * y) for x, y in spots]
+            for a, b in sorted(graph[1]):
+                out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s"/>' % (*at[a], *at[b], line))
+            for (x, y), mine, first in zip(at, life, lives[0]):
+                out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="12" fill="{blue if mine == first else red}" '
+                           'stroke="#fbf8f1" stroke-width="2"/>' + text(x, y + 4.5, mine or "–", 13, "#ffffff"))
+            changed = sum(a != b for a, b in zip(life, lives[0]))
+            out.append(text(cx, cy + 142, "first life" if j == 0 else
+                            f"{('second', 'third')[j - 1]} life: {changed} of 37 changed"))
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 720" width="920" height="720" '
+            'font-family="Georgia, serif">\n<title>Roles decided by place, and roles decided by life</title>\n'
+            '<rect width="100%" height="100%" fill="#fbf8f1"/>\n' + "\n".join(out) + "\n</svg>\n")
+
+
+def problems(doc):
+    """What docs/ROLES.md says, as conditions; that includes the guesses that failed."""
+    held = {name[0]: row["holds"] for name, row in doc["guesses"].items()}
+    still, later = doc["perfect symmetry, no noise: different weights at the end"], doc[
+        "added afterwards, perfect Flower, worlds 21-40"]
+    split = still["learning and competition"]["nudged point of kind 1 to 6, worlds with more than 6"]
+    return gate.unmet({
+        "guesses 1, 2 and 6 held": all(held[k] is True for k in "126"),
+        "guesses 3, 4 and 5 failed": all(held[k] is False for k in "345"),
+        "without a nudge there are 6 kinds for ever": all(row["no nudge"] == {"6": 20} for row in still.values()),
+        "a nudge matters only for points linked to a copy": split == [0, 0, 20, 0, 0, 20],
+        "a nudge without competition does nothing": still["learning"]["most seen"] == 6,
+        "place decides most of a role": all(
+            row[arm]["fated"] > .85 for row in doc["means over 20 worlds"].values() for arm in row),
+        "hearing the same place frees competing points":
+            later["learning and competition: worlds more individual when hearing the same place"] == 20,
+        "it does not free points that only learn": later["learning, same place"]["individuality"] < .05,
+        "it costs them skill": later["learning and competition, same place"]["telling events apart"]
+            < later["learning and competition, own place"]["telling events apart"] - .1})
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv not in ([], ["--write"]):
+        print(__doc__)
+        return 2
+    doc = run()
+    text = sy.dumps(doc)
+
+    def save():
+        RESULT.write_text(text, encoding="utf-8")
+        (RESEARCH / "renders" / "roles.svg").write_text(svg(doc), encoding="utf-8")
+    return gate.finish(text, problems(doc), save if argv else None)
+
+
 if __name__ == "__main__":
-    print(sy.dumps(run()))
+    raise SystemExit(main())

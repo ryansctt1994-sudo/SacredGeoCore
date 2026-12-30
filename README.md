@@ -211,6 +211,15 @@ an overfull memory, until there are too many of them and everything is lost. See
 
 <p align="center"><img src="research/renders/mercurius.svg" width="640"></p>
 
+## Exploration: can points that start the same grow different roles?
+
+37 identical points hear waves, learn and sometimes compete. Three of six guesses failed. Roles are mostly decided by where a point sits, in
+every network tried, and the Flower's shape makes no difference. Learning alone can never break the Flower's symmetry; competition can, but only
+between neighbours that are copies of each other. When every point hears the same thing, roles become far more individual, at a cost in skill.
+See [the page](docs/ROLES.md).
+
+<p align="center"><img src="research/renders/roles.svg" width="640"></p>
+
 ## Exploration: the symmetries of the Albert algebra are F₄
 
 The 3 × 3 octonion matrices have a 52-dimensional algebra of symmetries. An exact check of its bracket, not just its dimension,
