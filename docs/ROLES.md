@@ -45,6 +45,10 @@ A guess holds if its direction is seen in at least 16 of 20 worlds (chance of th
 
 Worlds 101–103 may be used to find mistakes in the program. Any change to the numbers above will be listed. The comparison is run on worlds 1–20.
 
+**Changed after worlds 101–103, before worlds 1–20 were run.** (a) Events are told apart at noise 1.0, not 0.2, where nearly every answer was right.
+(b) A point that answers no event at all has no role to correlate. Two such silent roles now count as the same, and a silent one and another as
+unrelated. (c) Not stated above: the handicap moves by 0.02 × (won − 1/6) per event, and in guess 1 a point of each of the 6 kinds is nudged in turn.
+
 ## What would count against it
 
 If roles without competition are just as individual, or if roles do not last, or if they are no use for telling events apart.
