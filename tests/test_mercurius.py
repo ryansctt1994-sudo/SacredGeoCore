@@ -68,6 +68,32 @@ class TestDimensions(unittest.TestCase):
                 rows.append(times(lap, rows[-1]))
             self.assertEqual(rank(rows), m.reach(graph, start))
 
+    def test_every_cut_in_whole_numbers(self):
+        small = m.flower(2)
+        links = sorted(small[1])
+
+        def exact(cuts):
+            lap, v, rows = laplacian(m.cut(small, *cuts)), [int(i == 0) for i in range(19)], []
+            for _ in range(19):
+                rows.append(v)
+                v = times(lap, v)
+            r, last = 0, 1                                       # elimination without fractions (Bareiss)
+            for c in range(19):
+                p = next((i for i in range(r, 19) if rows[i][c]), None)
+                if p is not None:
+                    rows[r], rows[p] = rows[p], rows[r]
+                    for i in range(r + 1, 19):
+                        f = rows[i][c]
+                        rows[i] = [(rows[r][c] * x - f * y) // last for x, y in zip(rows[i], rows[r])]
+                    last, r = rows[r][c], r + 1
+            return r
+        found = SNAPSHOT["dimensions"]["19-point Flower"]
+        self.assertEqual(exact(()), 4)
+        self.assertEqual(m.tally([exact((e,)) for e in links]),
+                         found["from the centre after one cut, by number of cuts"])
+        self.assertEqual(m.tally([exact(pair) for pair in m.combinations(links, 2)]),
+                         found["from the centre after two cuts, by number of pairs"])
+
     def test_square_of_the_two_halves(self):
         lap, k = laplacian(m.flower(2)), 3
         n = len(lap)

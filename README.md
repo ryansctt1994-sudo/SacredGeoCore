@@ -206,7 +206,7 @@ instead. See [the page](docs/SQUARES.md).
 
 Mercurius asks whether consciousness can emerge from mathematics and memory. That cannot be tested here, but its parts can. A wave
 started at the centre of a perfect 19-point Flower of Life can use only 4 of its 19 dimensions. After cutting one link it can use at most 13;
-after two, all 19. Random networks remember more than the Flower does. Dreams that weaken what they find rescue
+after two, all 19. Random networks remember more than the Flower does. In one simple model, dreams that weaken what they find rescue
 an overfull memory, until there are too many of them and everything is lost. See [the page](docs/MERCURIUS.md).
 
 <p align="center"><img src="research/renders/mercurius.svg" width="640"></p>

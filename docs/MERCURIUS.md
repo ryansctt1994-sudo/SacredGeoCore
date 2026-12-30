@@ -40,7 +40,8 @@ combination is perpendicular to v. It is still a pattern of the cut Flower, with
 6 patterns stay out of reach, and 19 − 6 = 13. ∎
 
 Of the 42 links, 24 reach that limit. Of the 861 pairs of links, 552 free all 19 dimensions, and so do at least 97 of 100 random networks with
-the same number of links at each point. These counts are made modulo a large prime, which can only make them too small.
+the same number of links at each point. The program counts modulo a large prime, which can only make a count too small. For the 904 Flowers
+with no, one or two cuts, a test repeats the count in whole numbers and gets the same.
 
 So the part of Mercurius that "embraces imperfection" has solid mathematics behind it: symmetry makes the parts of a system redundant, and flaws
 make them different.
@@ -101,7 +102,10 @@ dreams, 800, was chosen on 10 other runs.
 | weaken random states that never settled | 51% |
 
 A crowded memory mostly dreams mixtures: only 11% of its first dreams are a real memory (or its exact opposite). Strengthening
-lets the mixtures take over, and weakening clears them away. At 1600 dreams the memories are gone as well: 0%. For Mercurius this means that replaying dreams back into the memory, the obvious design, is the harmful one.
+lets the mixtures take over, and weakening clears them away. At 1600 dreams the memories are gone as well: 0%. So in an overfull memory of this kind, learning from one's own dreams is harmful.
+
+That is all it says. These dreams start from random states and are mostly mixtures. Replaying *real* experiences was not tested, and it can
+help: one [later method](https://arxiv.org/abs/2405.08777) strengthens the true memories while weakening what the dreams find.
 
 This is a known effect. Crick and Mitchison suggested in 1983 that we dream in order to forget, and
 [Hopfield, Feinstein and Palmer (1983)](https://doi.org/10.1038/304158a0) showed it in this kind of network, with the warning about overdoing it.
