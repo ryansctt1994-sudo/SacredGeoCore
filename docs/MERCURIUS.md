@@ -123,8 +123,9 @@ to think that it feels anything.
   itself. It would say such things whatever the machinery behind it does.
 - **Naming a point "Shadow" does not make it one.** In the perfect Flower, points of the same kind cannot even behave differently when the wave starts
   at the centre. If roles appear by themselves after flaws and experience, that would be worth seeing.
-- A serious list of signs to look for, taken from theories of consciousness, is in [Butlin, Long and colleagues (2023)](https://arxiv.org/abs/2308.08708). They
-  judged that no AI system of that time was conscious, and saw no obvious technical barrier to building one with those signs.
+- A serious list of signs to look for, taken from theories of consciousness, is in [Butlin, Long and colleagues (2023)](https://arxiv.org/abs/2308.08708). Their
+  analysis suggested that no AI system of that time was conscious, and that there was no obvious technical barrier to building one with those signs.
+  They add that showing the signs would not mean that a system is definitely conscious.
 
 ## Limits
 
