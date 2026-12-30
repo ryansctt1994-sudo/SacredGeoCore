@@ -202,6 +202,24 @@ instead. See [the page](docs/SQUARES.md).
 
 <p align="center"><img src="research/renders/four_quarters.svg" width="640"></p>
 
+## Exploration: Mercurius, or what flaws and dreams do for a memory
+
+Mercurius asks whether consciousness can emerge from mathematics and memory. That cannot be tested here, but its parts can. A wave
+started at the centre of a perfect 19-point Flower of Life can use only 4 of its 19 dimensions. After cutting one link it can use at most 13;
+after two, all 19. Random networks remember more than the Flower does. In one simple model, dreams that weaken what they find rescue
+an overfull memory, until there are too many of them and everything is lost. See [the page](docs/MERCURIUS.md).
+
+<p align="center"><img src="research/renders/mercurius.svg" width="640"></p>
+
+## Exploration: can points that start the same grow different roles?
+
+37 identical points hear waves, learn and sometimes compete. Three of six guesses failed. Roles are mostly decided by where a point sits, in
+every network tried, and the Flower's shape makes no difference. Learning alone can never break the Flower's symmetry; competition can, but only
+between neighbours that are copies of each other. When every point hears the same thing, roles become far more individual, at a cost in skill.
+See [the page](docs/ROLES.md).
+
+<p align="center"><img src="research/renders/roles.svg" width="640"></p>
+
 ## Exploration: the symmetries of the Albert algebra are F₄
 
 The 3 × 3 octonion matrices have a 52-dimensional algebra of symmetries. An exact check of its bracket, not just its dimension,

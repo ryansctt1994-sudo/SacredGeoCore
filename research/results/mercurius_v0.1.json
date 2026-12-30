@@ -1,0 +1,240 @@
+{
+  "dimensions": {
+    "19-point Flower": {
+      "both halves, from the centre of one": 8,
+      "from each point": {
+        "11": 12,
+        "12": 6,
+        "4": 1
+      },
+      "from the centre after one cut, by number of cuts": {
+        "12": 12,
+        "13": 24,
+        "4": 6
+      },
+      "from the centre after two cuts, by number of pairs": {
+        "10": 42,
+        "11": 36,
+        "12": 54,
+        "13": 24,
+        "15": 24,
+        "18": 96,
+        "19": 552,
+        "4": 15,
+        "7": 18
+      },
+      "random graphs with the same degrees": {
+        "18": 3,
+        "19": 97
+      }
+    },
+    "rings, points, kinds of point, reached from the centre": [
+      [
+        1,
+        7,
+        2,
+        2
+      ],
+      [
+        2,
+        19,
+        4,
+        4
+      ],
+      [
+        3,
+        37,
+        6,
+        6
+      ],
+      [
+        4,
+        61,
+        9,
+        9
+      ],
+      [
+        5,
+        91,
+        12,
+        12
+      ],
+      [
+        6,
+        127,
+        16,
+        16
+      ]
+    ]
+  },
+  "dreams": {
+    "at the chosen number, seeds 11-30": {
+      "strengthen": {
+        "seeds better": 0,
+        "seeds worse": 20
+      },
+      "weaken": {
+        "seeds better": 20,
+        "seeds worse": 0
+      },
+      "weaken random states": {
+        "seeds better": 7,
+        "seeds worse": 4
+      }
+    },
+    "chosen on seeds 1-10": 800,
+    "dreams tried": [
+      0,
+      50,
+      100,
+      200,
+      400,
+      800,
+      1600
+    ],
+    "share of first dreams that are a memory or its opposite, seeds 11-30": 0.111,
+    "share recalled, seeds 1-10, weaken": [
+      0.567,
+      0.758,
+      0.883,
+      0.983,
+      0.992,
+      1.0,
+      0.0
+    ],
+    "share recalled, seeds 11-30": {
+      "strengthen": [
+        0.492,
+        0.312,
+        0.208,
+        0.088,
+        0.033,
+        0.008,
+        0.004
+      ],
+      "weaken": [
+        0.492,
+        0.713,
+        0.883,
+        0.987,
+        1.0,
+        0.996,
+        0.0
+      ],
+      "weaken random states": [
+        0.492,
+        0.533,
+        0.517,
+        0.492,
+        0.492,
+        0.508,
+        0.438
+      ]
+    }
+  },
+  "roughest pattern of the 37-point Flower: share that crosses": 0.075,
+  "wave memory, 37 points": {
+    "Flower": {
+      "dimensions reached, both halves": {
+        "12": 1
+      },
+      "noise 0.001": {
+        "least": 12.0,
+        "mean": 12.0,
+        "most": 12.0
+      },
+      "noise 0.01": {
+        "least": 11.86,
+        "mean": 11.86,
+        "most": 11.86
+      },
+      "noise 0.1": {
+        "least": 7.58,
+        "mean": 7.58,
+        "most": 7.58
+      }
+    },
+    "Flower, two cuts": {
+      "dimensions reached, both halves": {
+        "12": 1,
+        "44": 1,
+        "50": 1,
+        "72": 1,
+        "74": 16
+      },
+      "noise 0.001": {
+        "least": 12.0,
+        "mean": 38.32,
+        "most": 43.23
+      },
+      "noise 0.01": {
+        "least": 11.86,
+        "mean": 24.03,
+        "most": 26.86
+      },
+      "noise 0.1": {
+        "least": 7.57,
+        "mean": 9.5,
+        "most": 10.51
+      }
+    },
+    "random, same degrees": {
+      "dimensions reached, both halves": {
+        "74": 20
+      },
+      "noise 0.001": {
+        "least": 44.44,
+        "mean": 47.17,
+        "most": 48.78
+      },
+      "noise 0.01": {
+        "least": 27.54,
+        "mean": 30.14,
+        "most": 31.35
+      },
+      "noise 0.1": {
+        "least": 10.2,
+        "mean": 11.25,
+        "most": 12.0
+      }
+    },
+    "square grid": {
+      "dimensions reached, both halves": {
+        "16": 1
+      },
+      "noise 0.001": {
+        "least": 15.99,
+        "mean": 15.99,
+        "most": 15.99
+      },
+      "noise 0.01": {
+        "least": 15.5,
+        "mean": 15.5,
+        "most": 15.5
+      },
+      "noise 0.1": {
+        "least": 8.55,
+        "mean": 8.55,
+        "most": 8.55
+      }
+    }
+  },
+  "wave memory, mean over all places (not guessed beforehand)": {
+    "Flower": {
+      "noise 0.01": 24.64,
+      "noise 0.1": 10.24
+    },
+    "Flower, two cuts": {
+      "noise 0.01": 27.34,
+      "noise 0.1": 10.44
+    },
+    "random, same degrees": {
+      "noise 0.01": 29.65,
+      "noise 0.1": 10.96
+    },
+    "square grid": {
+      "noise 0.01": 27.38,
+      "noise 0.1": 11.07
+    }
+  }
+}
