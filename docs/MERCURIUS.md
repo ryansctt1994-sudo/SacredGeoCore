@@ -1,37 +1,130 @@
-# Mercurius: guesses, written before any code
+# Mercurius: what flaws and dreams do for a memory
 
-Question: can consciousness emerge from mathematics and memory? That cannot be tested here. What can be tested is what the
-proposed parts do. This version of the page is committed before the program exists; the results will replace it.
+An exploration. Mercurius is an idea for a mind built from a Flower of Life, two counter-rotating halves, memory and dreams. It asks:
+**can consciousness emerge from mathematics and memory?** Nothing here can answer that. But the parts can be
+built and tested, and they do some things nobody would guess from the picture.
 
-## The parts, as proposed
+Status: research snapshot, not a v0.1 receipt and not R2. Toy models. Novelty is not claimed.
+The guesses were [committed](https://github.com/ryansctt1994-sudo/SacredGeoCore/commit/c10d56398f74bc3cfd2ba62157b54277a05130dd) before the
+program was written.
 
-- A Flower of Life: the N = 3k(k+1)+1 centres within k rings, each linked to its nearest neighbours. L is its graph Laplacian.
-- Two halves with counter-rotating waves: i dψ/dt = Hψ with H = [[L, κ], [κ, −L]].
-- Memory by association: M = Σ x xᵀ.  Dreams: the memory running with no input.
+    python -m research.lab.mercurius
+    python -m unittest tests.test_mercurius
 
-## Worked out by hand, to be checked exactly
+![What flaws and dreams do](../research/renders/mercurius.svg)
 
-- A. H² = L² + κ² on both halves. A pattern with roughness λ (LV = λV) that starts in one half never gets further
-  into the other than the share κ²/(λ²+κ²). If both halves turn the same way, every pattern crosses completely.
-- B. The equation keeps every distance between states. Alone it cannot settle, forget or learn.
-- C. From one point, at most 13 of the 19 dimensions of one half can be reached; from the centre at most 4.
-  After cutting one link the centre reaches at most 13. So one flaw is not enough.
+## What came out
 
-## Guesses
+| guess | result |
+|---|---|
+| 1. From the centre: 4 dimensions of 19, at most 13 after one cut, all 19 after some pairs of cuts | yes, exactly |
+| 2. Memory heard from the centre: Flower < square grid < Flower with two cuts < random network | yes, at all three noise levels |
+| 3. Dreams help when they weaken what they find and hurt when they strengthen it | yes, in all 20 test runs each way |
 
-1. Some single cut reaches those 13, and some pair of cuts reaches all 19.
-2. **The perfect Flower heard from its centre remembers least.** 37 points, both halves, L divided by its mean degree,
-   κ = 1/2, one time unit per step, each step multiplied by 0.95, unit input, noise of 0.1, 0.01 and 0.001 added per step.
-   Score: Jaeger's memory capacity, computed without simulation. Compared: the Flower; the Flower with two random cuts;
-   a square grid of 37 points (x²+y² ≤ 10); random graphs with the Flower's degrees. Order guessed at every noise level:
-   Flower < square grid < two cuts < random. With noise 0.1 I expect two cuts to win back less than half of what
-   counting dimensions promises.
-3. **Dreams help when they weaken what they find, and hurt when they strengthen it.** 61 cells, all linked, ±1 states, 12 random memories
-   (more than the usual limit of 0.138 per cell). A dream starts from a random state, settles, and adds ∓0.01·s sᵀ/61.
-   Four arms: no dreams; weakening; strengthening; weakening random states that never settled. Score: share of memories
-   recovered to 95% from a copy with 10% of cells flipped. The number of dreams is chosen on seeds 1–10 and
-   the comparison is made once, on seeds 11–30.
+Two things were not guessed. Too many dreams erase everything. And the Flower's handicap is mostly a matter of
+**where you listen**: see below.
 
-## What would count against the idea that geometry matters
+## 1. A perfect Flower cannot use itself
 
-If random graphs with the same degrees do as well or better, the Flower's shape is not what makes memory good.
+Start a wave at the centre. Turning or mirroring the Flower changes nothing, so points that are copies of each other must
+always do the same. The 19-point Flower has only 4 kinds of point, so the wave lives in 4 dimensions, whatever happens later. With 127 points
+it is 16.
+
+**Claim.** One cut link is never enough to free all 19. From the centre it gives at most 13.
+
+*Proof.* Let L be the Laplacian of the links. Sort its patterns by how they behave under the Flower's 12 turns and mirrorings. Counting
+the points each of these leaves in place gives 4 + 0 + 2 + 1 patterns of the four simple types, and 3 + 3 pairs of the two
+paired types. The two patterns of a pair have the same frequency. All of the pairs are zero at the centre, because the centre is
+its own copy under every turn. Cutting a link changes L to L − vvᵀ for one vector v. In each of the 6 pairs some
+combination is perpendicular to v. It is still a pattern of the cut Flower, with the same frequency, and is still zero at the centre. So
+6 patterns stay out of reach, and 19 − 6 = 13. ∎
+
+Of the 42 links, 24 reach that limit. Of the 861 pairs of links, 552 free all 19 dimensions, and so do at least 97 of 100 random networks with
+the same number of links at each point. These counts are made modulo a large prime, which can only make them too small.
+
+So the part of Mercurius that "embraces imperfection" has solid mathematics behind it: symmetry makes the parts of a system redundant, and flaws
+make them different.
+
+## 2. But the Flower is not special, and more dimensions are not more memory
+
+Now send in a stream of random inputs, add noise, and ask how many past inputs can still be read off the state. (37 points in each
+half; this is Jaeger's memory capacity.)
+
+| network | dimensions | noise 0.1 | noise 0.01 | noise 0.001 |
+|---|---|---|---|---|
+| perfect Flower | 12 | 7.6 | 11.9 | 12.0 |
+| square grid | 16 | 8.6 | 15.5 | 16.0 |
+| Flower, two random cuts | mostly 74 | 9.5 | 24.0 | 38.3 |
+| random, same degrees | 74 | 11.3 | 30.1 | 47.2 |
+
+- **The Flower of Life came last.** What helps is being irregular, not being sacred. This was the test named beforehand as counting against the
+  idea that this geometry matters.
+- **Counting dimensions promises too much.** Two cuts add 56 dimensions on average, but with noise of 0.1 they add only 1.9 remembered inputs.
+
+**A fairer look, taken after seeing this table.** The centre is the worst place to listen to a Flower. Averaged over all 37 places:
+
+| network | noise 0.1 | noise 0.01 |
+|---|---|---|
+| perfect Flower | 10.2 | 24.6 |
+| square grid | 11.1 | 27.4 |
+| Flower, two random cuts | 10.4 | 27.3 |
+| random, same degrees | 11.0 | 29.7 |
+
+The Flower is still last, but not by much, and with loud noise the square grid is level with the random networks. Moving off the centre helps
+the perfect Flower about as much as breaking it does.
+
+## 3. What the two halves do
+
+The proposed equation is i dψ/dt = Hψ with H = [[L, κ], [κ, −L]]. Two facts, by hand:
+
+- **H² = L² + κ².** The cross terms cancel because the halves turn opposite ways. So a pattern with roughness λ never gets more than
+  κ²/(λ² + κ²) of itself into the other half. Smooth patterns cross completely; at κ = 1/2 the roughest one crosses by at most 7.5%. If both halves turned the
+  same way, everything would cross. Counter-rotation alone makes "partially disconnected hemispheres": they share the
+  broad outline and keep the details to themselves.
+- **This wave cannot learn.** It keeps the distance between any two states for ever. It never settles, forgets or prefers
+  anything. If the wave also fades, the difference between two histories fades with it. Lasting individuality has to come from the memory, not the wave.
+
+The proposed memory has a gap too. Repeating r = Mx with nothing else just turns every x towards the single strongest direction of M, so
+all other memories are lost. A yes-or-no response in each cell fixes that, and is used below.
+
+## 4. Dreams
+
+61 cells hold 12 random memories, more than they can manage: only 49% come back from a slightly damaged copy. Then the network
+"dreams": it starts from a random state, settles into something, and that something is made slightly weaker or stronger. The number of
+dreams, 800, was chosen on 10 other runs.
+
+| after 800 dreams | recalled |
+|---|---|
+| no dreams | 49% |
+| dreams weaken what they find | 99.6% |
+| dreams strengthen what they find | 0.8% |
+| weaken random states that never settled | 51% |
+
+A crowded memory mostly dreams mixtures: only 11% of its first dreams are a real memory (or its exact opposite). Strengthening
+lets the mixtures take over, and weakening clears them away. At 1600 dreams the memories are gone as well: 0%. For Mercurius this means that replaying dreams back into the memory, the obvious design, is the harmful one.
+
+This is a known effect. Crick and Mitchison suggested in 1983 that we dream in order to forget, and
+[Hopfield, Feinstein and Palmer (1983)](https://doi.org/10.1038/304158a0) showed it in this kind of network, with the warning about overdoing it.
+[Eigenvector Dreaming (2023)](https://arxiv.org/abs/2308.13445) studies why it works. That symmetry limits what one point can steer is
+known too: [Rahmani, Ji, Mesbahi and Egerstedt (2009)](https://doi.org/10.1137/060674909).
+
+## So, can consciousness emerge?
+
+Nobody knows, and this page does not change that. It does show how little the usual signs prove. This program remembers, dreams, gets better by sleeping, and
+has two halves that share some things and keep others private. It is a few hundred lines of arithmetic, and I see no reason
+to think that it feels anything.
+
+- **A part that sounds like a mind is not evidence of one.** Neither is a test that a program this small can pass.
+- **Words are the weakest evidence.** If Mercurius speaks through a language model, that model learned from people how a mind talks about
+  itself. It would say such things whatever the machinery behind it does.
+- **Naming a point "Shadow" does not make it one.** In the perfect Flower, points of the same kind cannot even behave differently when the wave starts
+  at the centre. If roles appear by themselves after flaws and experience, that would be worth seeing.
+- A serious list of signs to look for, taken from theories of consciousness, is in [Butlin, Long and colleagues (2023)](https://arxiv.org/abs/2308.08708). They
+  judged that no AI system of that time was conscious, and saw no obvious technical barrier to building one with those signs.
+
+## Limits
+
+- The equations are one reading of the idea, proposed in a chat. No code from Mercurius itself was available.
+- One size, one coupling, one fading rate and one load of memories were tried. The waves and the dreams were tested separately, never together.
+- The wave and its reading-out are linear. Networks that respond non-linearly could rank differently.
+- Self-prediction was not tested. Any plain pendulum can be predicted perfectly from its own state, so that test needs a better design first.
